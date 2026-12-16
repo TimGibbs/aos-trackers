@@ -11,6 +11,7 @@ window.GG_DATA = {
   // army ids each one covers.
   sources: [
     { name: "Battletome: Gloomspite Gitz (2025)", covers: "Battle traits, the Bad Moon, warscrolls, and the Da King's Gitz and Droggz's Gitmob Armies of Renown", where: "Printed book", for: ["battletome", "kings-gitz", "droggz"] },
+    { name: "Scourge of Ghyran: Gloomspite Gitz", covers: "Sunbiter Pack and Gittish Tide battle formations, the Lore of Frazzlegit spell lore, and the Loonsmasha Fanatics and Sporesplatta Fanatics warscrolls", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "Trugg's Troggherd", where: "Free download from Warhammer Community", download: true, for: ["trugg"] },
     { name: "Spearhead: Bad Moon Madmob", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
@@ -102,6 +103,20 @@ window.GG_DATA = {
     name: "Bad Portents",
     timing: "Spell (Lore of the Clammy Dank), your hero phase, casting value 6, unlimited",
     effect: "If cast, roll a dice. 1-2: nothing happens. 3-5: the Bad Moon moves on to its next face. 6: pick the Bad Moon's face for the rest of the battle round."
+  },
+
+  // Scourge of Ghyran: Gloomspite Gitz. Ticked under Army options and shown
+  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
+  ghyran: {
+    name: "Scourge of Ghyran",
+    hint: "Extra battle formations and the Lore of Frazzlegit spell lore. Pick a formation from here or the battletome.",
+    items: [
+      { id: "sog-sunbiter", name: "Extra Snappy", source: "Battle formation: Sunbiter Pack", timing: "Once per turn (army), any combat phase", effect: "Pick up to 3 friendly Gitmob units that charged this turn. Add 1 to the Rend of their Companion weapons for the rest of the turn." },
+      { id: "sog-tide", name: "Grots Upon Grots", source: "Battle formation: Gittish Tide", timing: "Once per turn (army), end of any turn", effect: "Pick a friendly non-Squig Moonclan unit contesting an objective. For the rest of the turn, add 1 to its control score for each of its models that is not contesting any objective." },
+      { id: "sog-bright-fright", name: "Bright Fright", source: "Spell (Lore of Frazzlegit), casting value 6, unlimited", timing: "Your hero phase", effect: "Pick up to 3 visible friendly Gloomspite Gitz units wholly within 12\" of the caster. Each can Retreat straight away as if it were your movement phase, and suffers no mortal damage from doing so." },
+      { id: "sog-gitspeed", name: "Gitspeed", source: "Spell (Lore of Frazzlegit), casting value 6", timing: "Your hero phase", effect: "Until the start of your next turn, add 2\" to the Move of friendly non-Troggoth Gloomspite Gitz units while they are wholly within 12\" of the caster." },
+      { id: "sog-gaze", name: "Gaze of Glareface", source: "Spell (Lore of Frazzlegit), casting value 6", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it can't use Run abilities and the Range of its ranged weapons is halved." }
+    ]
   },
 
   // Common once-per-battle abilities. Tick the ones in your list in Army

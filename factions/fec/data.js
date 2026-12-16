@@ -10,9 +10,24 @@ window.FEC_DATA = {
   // army ids each one covers.
   sources: [
     { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
+    { name: "Scourge of Ghyran: Flesh-eater Courts", covers: "Impassioned Serfs and Questing Courtiers battle formations, Monstrous Traits, and Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden", where: "Free download from Warhammer Community", download: true, for: ["matched"] },
     { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["matched"] },
     { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
+
+  // Scourge of Ghyran: Flesh-eater Courts. Ticked under Your army and shown
+  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
+  ghyran: {
+    name: "Scourge of Ghyran",
+    hint: "Extra battle formations, and Monstrous Traits for MONSTERS. Pick a formation from here or the battletome.",
+    items: [
+      { id: "sog-serfs", name: "Overwhelming Hordes", source: "Battle formation: Impassioned Serfs", timing: "Any combat phase", effect: "Pick a friendly SERFS unit that is in combat and did not charge this turn, and an enemy unit in combat with it. That enemy unit can't make pile-in moves for the rest of the turn." },
+      { id: "sog-courtiers", name: "The Blessing of the Chalice", source: "Battle formation: Questing Courtiers", timing: "Passive", effect: "Friendly FEC HEROES that have destroyed a unit this battle have Ward (5+)." },
+      { id: "sog-revered", name: "Revered Monstrosity", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks with Companion weapons made by other friendly non-UNIQUE FEC MONSTERS while they are wholly within 12\" of this unit." },
+      { id: "sog-savage", name: "Savage Abomination", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to the Attacks of this unit's Companion melee weapons." },
+      { id: "sog-resilient", name: "Horribly Resilient", source: "Monstrous Trait", timing: "End of any turn", effect: "Heal (D3) this unit, or Heal (2D3) if it is not a HERO." }
+    ]
+  },
 
   matched: {
     // Errata to the A Kingdom Deluded battle trait, shown with the delusion roll.

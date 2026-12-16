@@ -14,7 +14,8 @@
 
   const renderArmy = (c) =>
     fold("army", "Your army", !!c.deploy,
-      `<div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>`);
+      `<div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
+      ${T.pickList(DATA.extras, c)}`);
 
   const battletome = {
     id: "battletome",
