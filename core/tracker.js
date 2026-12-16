@@ -250,7 +250,11 @@
       });
       s.aor = s.aor || {};
       armyList.forEach((a) => {
-        if (!s.aor[a.id]) s.aor[a.id] = freshFor(a);
+        const c = s.aor[a.id];
+        if (!c) return (s.aor[a.id] = freshFor(a));
+        if (!c.opb) c.opb = freshOnce();
+        if (!c.perTurn) c.perTurn = {};
+        if (config.upgradeArmy) config.upgradeArmy(a, c);
       });
       if (armyList.length && !isArmy(s.lastAor)) s.lastAor = armyList[0].id;
       if (!isMode(s.mode) && !isArmy(s.mode)) s.mode = config.modes[0].id;
@@ -403,7 +407,14 @@
         return;
       }
       const el = e.target.closest("[data-action]");
-      if (el && el.tagName !== "INPUT" && el.tagName !== "SELECT") handle(el);
+      if (el && el.tagName !== "INPUT" && el.tagName !== "SELECT" && el.tagName !== "FORM") handle(el);
+    });
+    // A <form data-action> runs its action on submit. The action reads the
+    // form's fields from `el.elements`.
+    document.addEventListener("submit", (e) => {
+      if (!e.target.dataset.action) return;
+      e.preventDefault();
+      handle(e.target);
     });
     document.addEventListener("change", (e) => {
       if (e.target.dataset.action) handle(e.target);

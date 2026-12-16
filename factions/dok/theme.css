@@ -1,0 +1,46 @@
+:root {
+  --bg: #140e10;
+  --panel: #1f1619;
+  --panel-2: #2a1d21;
+  --border: #3d2a30;
+  --text: #eee3d8;
+  --muted: #a8968c;
+  --accent: #c9a24a;
+  --on-accent: #1a1214;
+  --strong: #9e2a2b;
+  --strong-bright: #c43a3c;
+  --feature: #2b1518;
+  --selected: #3a2a1c;
+}
+
+/* Blood rites */
+.rites { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.rite { text-align: left; display: flex; flex-direction: column; gap: 2px; }
+.rite small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.rites-logged { margin: 10px 0 0; padding-left: 22px; }
+.rites-logged li { margin: 2px 0; }
+.feature .options .card { background: var(--panel-2); border: 1px solid var(--border); padding: 10px 12px; }
+.feature .footnote { margin: 10px 0 0; }
+
+/* Anointed hero */
+.anointed-name { font-family: Georgia, serif; font-size: 1.3rem; margin: 0 0 6px; }
+.anointed-name small { color: var(--muted); font-size: 0.85rem; font-family: system-ui, sans-serif; }
+.card.inherited { border-style: dashed; }
+.options + .check { margin-top: 10px; }
+button.danger { border-color: var(--strong); color: var(--strong-bright); margin-top: 8px; }
+button.danger:hover:not(:disabled) { background: var(--strong); color: var(--text); }
+
+/* Champions of the Arena counter */
+.counter { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.counter .count { font-size: 1.8rem; font-weight: 700; min-width: 2ch; text-align: center; }
+.counter button { width: 40px; font-size: 1.2rem; }
+.ladder { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.ladder li { color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.ladder li.on { color: var(--text); }
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px solid var(--border); font-size: 0.8rem; font-weight: 700;
+}
+.ladder li.on .badge { background: var(--strong); border-color: var(--strong-bright); color: var(--text); }
+.add-row { margin-top: 10px; }

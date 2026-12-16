@@ -48,9 +48,13 @@ for (const f of factions) {
       const from = play.length && random() < 0.92 ? play : els;
       const el = from[Math.floor(random() * from.length)];
       seen.add(el.dataset.action);
+      const pick = (sel) => (sel.selectedIndex = Math.floor(random() * sel.options.length));
       if (el.tagName === "SELECT") {
-        el.selectedIndex = Math.floor(random() * el.options.length);
+        pick(el);
         el.dispatchEvent(new w.Event("change", { bubbles: true }));
+      } else if (el.tagName === "FORM") {
+        el.querySelectorAll("select").forEach(pick);
+        el.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true }));
       } else el.click();
       const text = w.document.getElementById("app").textContent;
       const bad = text.match(/undefined|NaN|\[object/);
