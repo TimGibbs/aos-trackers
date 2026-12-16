@@ -284,6 +284,13 @@
 
     const isArmy = (mode) => Object.prototype.hasOwnProperty.call(ARMIES, mode);
     const isMode = (mode) => Object.prototype.hasOwnProperty.call(MODES, mode);
+    // Modes that share a `group` (such as several Spearheads) get one tab and
+    // a dropdown, like the Armies of Renown.
+    const groups = {};
+    config.modes.forEach((m) => {
+      if (m.group) (groups[m.group] = groups[m.group] || []).push(m);
+    });
+    const groupOf = (mode) => (isMode(mode) && MODES[mode].group) || null;
     const sources = config.sources || [];
     updatesDoc = config.rulesUpdates || "";
     sources.forEach((x) =>
@@ -310,6 +317,10 @@
       });
       if (armyList.length && !isArmy(s.lastAor)) s.lastAor = armyList[0].id;
       if (!isMode(s.mode) && !isArmy(s.mode)) s.mode = config.modes[0].id;
+      s.lastPick = s.lastPick || {};
+      Object.keys(groups).forEach((g) => {
+        if (!groups[g].some((m) => m.id === s.lastPick[g])) s.lastPick[g] = groups[g][0].id;
+      });
       return s;
     }
 
@@ -360,6 +371,7 @@
       update(() => {
         state.mode = mode;
         if (isArmy(mode)) state.lastAor = mode;
+        if (groupOf(mode)) state.lastPick[groupOf(mode)] = mode;
       }, false);
     }
 
@@ -405,7 +417,7 @@
     function handle(el) {
       const name = el.dataset.action;
       if (name === "mode") return setMode(el.dataset.value);
-      if (name === "army-pick") return setMode(el.value);
+      if (name === "army-pick" || name === "mode-pick") return setMode(el.value);
       if (name === "new") return newBattle();
       if (name === "undo") {
         if (!undoStack.length) return;
@@ -424,7 +436,20 @@
       const focus = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset : null;
       const refocus = focus && focus.action ? { action: focus.action, id: focus.id, value: focus.value } : null;
 
-      const tabs = config.modes.map((m) => seg("mode", m.id, esc(m.name), state.mode === m.id));
+      const group = groupOf(state.mode);
+      const tabs = [];
+      config.modes.forEach((m) => {
+        if (!m.group) return tabs.push(seg("mode", m.id, esc(m.name), state.mode === m.id));
+        if (groups[m.group][0] !== m) return;
+        tabs.push(seg("mode", state.lastPick[m.group], esc(m.group), group === m.group));
+      });
+      const picker = group && groups[group].length > 1
+        ? `<label class="army-pick">${esc(group)}
+            <select data-action="mode-pick">${groups[group]
+              .map((m) => `<option value="${esc(m.id)}"${m.id === state.mode ? " selected" : ""}>${esc(m.name)}</option>`)
+              .join("")}</select>
+          </label>`
+        : "";
       if (armyList.length) tabs.splice(1, 0, seg("mode", state.lastAor, "Army of Renown", army));
       root.innerHTML = `<div class="modebar">
         <div class="segs">${tabs.join("")}</div>
@@ -438,7 +463,7 @@
               .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}${a.legends ? " (Legends)" : ""}</option>`)
               .join("")}</select>
           </label>`
-        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}${sourceLine(sourcesFor(state.mode))}`;
+        : picker}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}${sourceLine(sourcesFor(state.mode))}`;
 
       root.querySelectorAll("details[data-key]").forEach((d) => {
         if (d.dataset.key in opened) d.open = opened[d.dataset.key];

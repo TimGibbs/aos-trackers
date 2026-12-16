@@ -41,7 +41,7 @@ Mode tabs, saving, undo, New battle, the deployment step, Armies of Renown, once
 | `freshArmy(army, prev)`, `armyPanel(army, c)`, `armyActions` | Optional. Extra state, panel and controls for Armies of Renown with their own counter |
 | `upgradeArmy(army, c)` | Optional. Fixes up an old Army of Renown save, like a mode's `upgrade`. Must be safe to run twice. |
 
-A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves and `usedLabel(c, ability)`. The template shows each one in use.
+A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves, `usedLabel(c, ability)`, and `group` (such as "Spearhead"): modes with the same group share one tab with a dropdown, like the Armies of Renown. The template shows each one in use.
 
 A mode can also list once-per-turn abilities with `T.perTurnList(items, c)`. Give its state `perTurn: {}`; the core's `turn-toggle` action ticks them, and the mode clears `c.perTurn` when the turn moves on.
 
