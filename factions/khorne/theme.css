@@ -1,0 +1,20 @@
+/* Blades of Khorne: dried blood and brass. */
+:root {
+  --bg: #140d0c;
+  --panel: #1e1412;
+  --panel-2: #2a1a17;
+  --border: #4a2c26;
+  --text: #f0e6e0;
+  --muted: #b09a92;
+  --accent: #c9a24a;
+  --on-accent: #1a1308;
+  --strong: #7a1f1a;
+  --strong-bright: #b0302a;
+  --feature: #2a1513;
+  --selected: #3a2418;
+}
+
+/* Blood tithe and destroyed-unit counters */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
