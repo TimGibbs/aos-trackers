@@ -1,6 +1,16 @@
 // Rules data for this faction. Everything here is made up: replace it all.
 // Paraphrase the rules, never copy the battletome wording.
 window.FACTION_DATA = {
+  // Where the latest official version of each rule is published. Only name
+  // publications you have checked. `for` lists the mode and army ids each one
+  // covers: every mode and Army of Renown needs at least one. `download: true`
+  // links to the free downloads on Warhammer Community. The core adds the
+  // Rules Updates, Battle Profiles and FAQs line itself.
+  sources: [
+    { name: "Battletome: Example Faction (2026)", covers: "Battle traits, warscrolls and the Example Host Army of Renown", where: "Printed book", for: ["battletome", "example-host"] },
+    { name: "Spearhead: Example Spearhead", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+  ],
+
   // Signature mechanic (example: a resource that unlocks bonuses).
   resource: {
     name: "Example Points",

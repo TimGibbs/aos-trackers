@@ -4,6 +4,14 @@
 // and the latest errata/battle profiles for the exact wording.
 
 window.GG_DATA = {
+  // Where the latest official rules are published. `for` lists the mode and
+  // army ids each one covers.
+  sources: [
+    { name: "Battletome: Gloomspite Gitz (2025)", covers: "Battle traits, the Bad Moon, warscrolls, and the Da King's Gitz and Droggz's Gitmob Armies of Renown", where: "Printed book", for: ["battletome", "kings-gitz", "droggz"] },
+    { name: "Rules of Renown: Armies of Renown", covers: "Trugg's Troggherd", where: "Free download from Warhammer Community", download: true, for: ["trugg"] },
+    { name: "Spearhead: Bad Moon Madmob", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+  ],
+
   // The Faces of the Bad Moon (once per battle round, army, start of the
   // battle round): in the first battle round pick the starting face. In each
   // later round the face moves on to the next one in this order, looping

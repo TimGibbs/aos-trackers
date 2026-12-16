@@ -69,6 +69,27 @@ for (const f of factions) {
     }
     const words = (x) => x.document.getElementById("app").textContent.replace(/\s+/g, " ");
     if (words(open(store)) !== words(w)) errors.push("page differs after a reload");
+    // Every mode and Army of Renown must say where its latest rules are published.
+    const q = (sel) => w.document.querySelector(sel);
+    const hasSource = (page) => {
+      if (!q("#app .rules-src")) errors.push(`no rules source shown for ${page}`);
+    };
+    const tabCount = w.document.querySelectorAll('#app [data-action="mode"]').length;
+    for (let i = 0; i < tabCount; i++) {
+      const tab = w.document.querySelectorAll('#app [data-action="mode"]')[i];
+      tab.click();
+      if (!q('#app [data-action="army-pick"]')) {
+        hasSource(tab.textContent);
+        continue;
+      }
+      for (const id of [...q('#app [data-action="army-pick"]').options].map((o) => o.value)) {
+        const sel = q('#app [data-action="army-pick"]');
+        sel.value = id;
+        sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+        hasSource(id);
+      }
+    }
+    if (!q("footer.site .sources li")) errors.push("no list of rules sources in the footer");
     if (!errors.length) console.log(`ok   ${f} (${TAPS} taps, ${seen.size} kinds of control)`);
   } catch (e) {
     errors.push(e.stack);

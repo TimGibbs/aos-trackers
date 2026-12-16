@@ -342,6 +342,7 @@
     key: "fec-delusion-tracker-v1", // same as the old site, so saved battles carry over
     undoKey: "fec-delusion-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
     armyNote: "This Army of Renown replaces the Flesh-eater Courts battle traits, so there are no delusions to roll for. That also means no Feeding Frenzy.",
     modes: [matched, spearhead]
   });

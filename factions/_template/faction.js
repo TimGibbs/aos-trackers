@@ -87,6 +87,7 @@
     key: "example-tracker-v1", // must be unique: every tracker shares one browser store
     undoKey: "example-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
     armyNote: "This Army of Renown replaces the usual battle traits, so there are no Example Points.",
     modes: [battletome, spearhead]
   });

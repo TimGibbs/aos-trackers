@@ -5,6 +5,9 @@
   "use strict";
 
   const ROUNDS = 5;
+  // Games Workshop posts Rules Updates, Battle Profiles, FAQs, Spearhead rules
+  // and Rules of Renown here, and replaces them with each new version.
+  const DOWNLOADS = "https://www.warhammer-community.com/en-gb/downloads/warhammer-age-of-sigmar/";
   const TURNS = ROUNDS * 2;
   const UNDO_LIMIT = 50;
 
@@ -155,6 +158,24 @@
     </section>`;
   }
 
+  // ---------- Where the latest rules are published ----------
+
+  function sourceName(x) {
+    return x.download ? `<a href="${DOWNLOADS}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name);
+  }
+
+  // One line under each mode or army naming the publications it comes from.
+  function sourceLine(list) {
+    if (!list.length) return "";
+    return `<p class="rules-src">Rules from ${list.map(sourceName).join(", ")}. Check the latest <a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates and FAQs</a> for changes since.</p>`;
+  }
+
+  function sourceList(list) {
+    const items = list.map((x) => `<li><strong>${sourceName(x)}</strong>${x.covers ? `: ${esc(x.covers)}` : ""}.${x.where ? ` ${esc(x.where)}.` : ""}</li>`);
+    items.push(`<li><strong><a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates, Battle Profiles and FAQs</a></strong>: errata, points and answers that change the rules above. Free downloads from Warhammer Community; the newest version wins.</li>`);
+    return `<details class="sources"><summary>Where to find the latest rules</summary><ul>${items.join("")}</ul></details>`;
+  }
+
   // ---------- Armies of Renown (the same in every faction) ----------
 
   const freshArmy = (prev) => ({ turn: 0, opb: freshOnce(prev), perTurn: {} });
@@ -240,6 +261,13 @@
 
     const isArmy = (mode) => Object.prototype.hasOwnProperty.call(ARMIES, mode);
     const isMode = (mode) => Object.prototype.hasOwnProperty.call(MODES, mode);
+    const sources = config.sources || [];
+    sources.forEach((x) =>
+      (x.for || []).forEach((id) => {
+        if (!isMode(id) && !isArmy(id)) throw new Error(`Source "${x.name}" is for unknown mode or army "${id}"`);
+      })
+    );
+    const sourcesFor = (id) => sources.filter((x) => (x.for || []).includes(id));
 
     // Fill in anything missing, so saves from older versions keep working.
     function upgrade(s) {
@@ -386,7 +414,7 @@
               .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}${a.legends ? " (Legends)" : ""}</option>`)
               .join("")}</select>
           </label>`
-        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}`;
+        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}${sourceLine(sourcesFor(state.mode))}`;
 
       root.querySelectorAll("details[data-key]").forEach((d) => {
         if (d.dataset.key in opened) d.open = opened[d.dataset.key];
@@ -431,7 +459,8 @@
     const footer = document.createElement("footer");
     footer.className = "site";
     footer.innerHTML = `<p class="legend" aria-label="Ability timing colours">${legend.map(([p, l]) => `<span class="ph-${p}"><i></i>${l}</span>`).join("")}</p>
-      <p>Unofficial fan tool. Rules are paraphrased; check your battletome, warscrolls and the latest errata for exact wording. Your army and battle are saved in this browser only.</p>
+      <p>Unofficial fan tool. Rules are paraphrased; check the publications below for exact wording. Your army and battle are saved in this browser only.</p>
+      ${sourceList(sources)}
       <p>Warhammer, Age of Sigmar and ${esc(config.faction)} are trademarks of Games Workshop Ltd. This site is not affiliated with Games Workshop.</p>
       <p><a href="../../index.html">All faction trackers</a></p>`;
     root.after(footer);

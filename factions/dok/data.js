@@ -4,6 +4,15 @@
 // and the latest errata/battle profiles for the exact wording.
 
 window.DOK_DATA = {
+  // Where the latest official rules are published. `for` lists the mode and
+  // army ids each one covers.
+  sources: [
+    { name: "Battletome: Daughters of Khaine (2026)", covers: "Battle traits, blood rites, Blessings of Khaine, warscrolls, and the Champions of the Arena and Zainthar Kai Armies of Renown", where: "Printed book", for: ["battletome", "arena", "zainthar"] },
+    { name: "Rules of Renown: Armies of Renown", covers: "The Croneseer's Pariahs", where: "Free download from Warhammer Community", download: true, for: ["pariahs"] },
+    { name: "Spearhead: Heartflayer Troupe", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
+    { name: "Spearhead: Khainite Shadow Coven", covers: "Boiling Blood", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+  ],
+
   // Heroes that can be anointed (Anointed Ritualist needs a non-UNIQUE
   // Daughters of Khaine HERO) and the EXALTED ability on each warscroll.
   // Anointed Ritualist: friendly anointed units treat the EXALTED abilities on

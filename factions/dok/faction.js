@@ -426,6 +426,7 @@
     key: "dok-blood-rites-tracker-v1", // same as the old site, so saved battles carry over
     undoKey: "dok-blood-rites-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
     armyNote: "This Army of Renown replaces the Daughters of Khaine battle traits, so there is no anointed hero, no blood rites and no Blessings of Khaine.",
     freshArmy,
     upgradeArmy,

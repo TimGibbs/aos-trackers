@@ -476,6 +476,7 @@
     key: "gloomspite-bad-moon-tracker-v1", // same as the old site, so saved battles carry over
     undoKey: "gloomspite-bad-moon-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
     armyNote: "This Army of Renown replaces the Gloomspite Gitz battle traits, so the Faces of the Bad Moon don't apply. That also means no Creeping Gloom.",
     modes: [battletome, spearhead]
   });

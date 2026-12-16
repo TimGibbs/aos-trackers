@@ -3,6 +3,14 @@
 // and the latest errata/battle profiles for the exact wording.
 
 window.FEC_DATA = {
+  // Where the latest official rules are published. `for` lists the mode and
+  // army ids each one covers.
+  sources: [
+    { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
+    { name: "White Dwarf 522 (2026)", covers: "Legions of Nagash Army of Renown, a Legends army not used in matched play", where: "Magazine", for: ["legions"] },
+    { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+  ],
+
   matched: {
     // Sources of delusions. "trait" sources are always available.
     sources: [
