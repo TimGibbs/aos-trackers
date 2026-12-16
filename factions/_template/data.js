@@ -6,6 +6,13 @@ window.FACTION_DATA = {
   // covers: every mode and Army of Renown needs at least one. `download: true`
   // links to the free downloads on Warhammer Community. The core adds the
   // Rules Updates, Battle Profiles and FAQs line itself.
+  // Errata and FAQs: name the Rules Updates document you checked here, then
+  // give any rule an `updates` list of { page, note, faq } for each entry in
+  // it that changes that rule (`faq: true` for a FAQ answer). `page` on the
+  // rule says where it is printed. card() and the once-per-battle list show
+  // both; a custom panel shows them with T.ruleRef(rule).
+  rulesUpdates: "Month Year",
+
   sources: [
     { name: "Battletome: Example Faction (2026)", covers: "Battle traits, warscrolls and the Example Host Army of Renown", where: "Printed book", for: ["battletome", "example-host"] },
     { name: "Spearhead: Example Spearhead", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
@@ -25,7 +32,7 @@ window.FACTION_DATA = {
   // `always: true` is on for every army. The rest are ticked under Your army.
   // The timing text sets the colour and decides what shows at deployment.
   oncePerBattle: [
-    { id: "trait", name: "Example Battle Trait", source: "Battle trait", timing: "Any combat phase", always: true, effect: "What it does." },
+    { id: "trait", name: "Example Battle Trait", source: "Battle trait", timing: "Any combat phase", always: true, effect: "What it does.", page: "Battletome: Example Faction p. 80", updates: [{ page: 12, note: "What the errata changed." }] },
     { id: "scout", name: "Example Scouts", source: "Battle formation", timing: "Deployment phase", effect: "What it does." },
     { id: "relic", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." }
   ],

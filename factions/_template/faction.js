@@ -88,6 +88,7 @@
     undoKey: "example-tracker-undo-v1",
     armies: DATA.armies,
     sources: DATA.sources,
+    rulesUpdates: DATA.rulesUpdates, // the Rules Updates the `updates` notes were checked against
     armyNote: "This Army of Renown replaces the usual battle traits, so there are no Example Points.",
     modes: [battletome, spearhead]
   });

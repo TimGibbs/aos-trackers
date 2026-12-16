@@ -52,6 +52,23 @@
     return p ? ` ph ph-${p}` : "";
   }
 
+  // ---------- Official changes to a single rule ----------
+
+  // The Rules Updates document the faction's notes were checked against, set
+  // from the `rulesUpdates` option in start().
+  let updatesDoc = "";
+
+  // Any rule object can carry `page` (where it is printed, such as
+  // "Battletome p. 87") and `updates`: a list of { page, note, faq }, each an
+  // errata or FAQ entry in that Rules Updates document that changes the rule.
+  function ruleRef(x) {
+    if (!x) return "";
+    const lines = (x.updates || []).map((u) =>
+      `<p class="rule-ref"><span class="tag">${u.faq ? "FAQ" : "Errata"}</span> ${esc(u.note)} <small>(Rules Updates${updatesDoc ? `, ${esc(updatesDoc)}` : ""}${u.page ? `, p. ${esc(u.page)}` : ""})</small></p>`);
+    if (x.page) lines.push(`<p class="rule-ref"><small>Printed in ${esc(x.page)}</small></p>`);
+    return lines.join("");
+  }
+
   // ---------- Shared pieces of UI (each returns an HTML string) ----------
 
   function seg(action, value, label, active, extra) {
@@ -82,7 +99,7 @@
       : "";
     return `<div class="card${o.select ? " selectable" : ""}${o.selected ? " selected" : ""}${o.cls ? ` ${o.cls}` : ""}${phaseClass(x)}"${attrs}>
       <div class="card-head"><span class="card-name">${esc(x.name)}</span>${o.src ? `<span class="card-src">${esc(o.src)}</span>` : ""}</div>
-      ${body}${o.extra || ""}
+      ${body}${ruleRef(x)}${o.extra || ""}
     </div>`;
   }
 
@@ -94,7 +111,7 @@
       <div class="opb-body">
         <div class="opb-name">${esc(x.name)}</div>
         <div class="opb-meta">${esc(meta)}</div>
-        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}
+        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}${ruleRef(x)}
       </div>
     </div>`;
   }
@@ -172,7 +189,7 @@
 
   function sourceList(list) {
     const items = list.map((x) => `<li><strong>${sourceName(x)}</strong>${x.covers ? `: ${esc(x.covers)}` : ""}.${x.where ? ` ${esc(x.where)}.` : ""}</li>`);
-    items.push(`<li><strong><a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates, Battle Profiles and FAQs</a></strong>: errata, points and answers that change the rules above. Free downloads from Warhammer Community; the newest version wins.</li>`);
+    items.push(`<li><strong><a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates, Battle Profiles and FAQs</a></strong>: errata, points and answers that change the rules above. Free downloads from Warhammer Community; the newest version wins.${updatesDoc ? ` Rules marked Errata or FAQ on this page were checked against Rules Updates, ${esc(updatesDoc)}.` : ""}</li>`);
     return `<details class="sources"><summary>Where to find the latest rules</summary><ul>${items.join("")}</ul></details>`;
   }
 
@@ -262,6 +279,7 @@
     const isArmy = (mode) => Object.prototype.hasOwnProperty.call(ARMIES, mode);
     const isMode = (mode) => Object.prototype.hasOwnProperty.call(MODES, mode);
     const sources = config.sources || [];
+    updatesDoc = config.rulesUpdates || "";
     sources.forEach((x) =>
       (x.for || []).forEach((id) => {
         if (!isMode(id) && !isArmy(id)) throw new Error(`Source "${x.name}" is for unknown mode or army "${id}"`);
@@ -470,7 +488,7 @@
 
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
-    seg, check, fold, card, dice, pips, history, phaseClass,
+    seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
     freshOnce, oncePanel, onceReminder, deployPanel
   };
 })();

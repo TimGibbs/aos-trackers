@@ -51,6 +51,7 @@
       <div class="card-head"><span class="card-name">${esc(e.name)}</span><span class="card-src">${esc(e.who)}</span></div>
       <p class="card-effect">${esc(e.effect)}</p>
       <p class="card-when">${esc(o.when || e.faces.map(faceName).join(" or "))}</p>
+      ${T.ruleRef(e)}
     </div>`;
   }
 
@@ -206,6 +207,7 @@
         <input type="checkbox" data-action="gloom" ${c.gloom ? "checked" : ""}>
         <span><strong>${esc(g.name)} used</strong><small>${esc(g.timing)}. ${esc(g.effect)}</small></span>
       </label>
+      ${T.ruleRef(g)}
       <button class="primary" data-action="end-turn">${label}</button>
     </section>`;
   }
@@ -383,7 +385,7 @@
     return `<section class="panel">
       <h2>Regiment ability</h2>
       <div class="segs wrap">${SP.regiment.map((e) => seg("sp-reg", e.id, esc(e.name), s.regiment === e.id)).join("")}</div>
-      ${picked ? `<p class="hint">${esc(picked.effect)}</p>` : ""}
+      ${picked ? `<p class="hint">${esc(picked.effect)}</p>${T.ruleRef(picked)}` : ""}
     </section>`;
   }
 
@@ -404,6 +406,7 @@
             <div class="card${T.phaseClass({ timing: "Deployment phase" })}">
               <div class="card-head"><span class="card-name">${esc(sq.name)}</span><span class="card-src">Battle trait · deployment</span></div>
               <p class="card-effect">Don't set up one Squig Hoppers unit. It can arrive from battle round ${esc(sq.fromRound)}.</p>
+              ${T.ruleRef(sq)}
             </div>
           </div>
           <p class="footnote">Pick your enhancement and regiment ability below. At the start of battle round 1 you'll pick the territory under the Light of the Bad Moon.</p>
@@ -435,6 +438,7 @@
       <section class="panel${T.phaseClass(sq)}">
         <h2>${esc(sq.name)} <small>once per battle</small></h2>
         <p class="hint">${esc(sq.effect)}</p>
+        ${T.ruleRef(sq)}
         ${squig}
       </section>
       ${renderEnhancement(s)}${renderRegiment(s)}`;
@@ -477,6 +481,7 @@
     undoKey: "gloomspite-bad-moon-tracker-undo-v1",
     armies: DATA.armies,
     sources: DATA.sources,
+    rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown replaces the Gloomspite Gitz battle traits, so the Faces of the Bad Moon don't apply. That also means no Creeping Gloom.",
     modes: [battletome, spearhead]
   });
