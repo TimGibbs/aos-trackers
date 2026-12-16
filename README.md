@@ -43,6 +43,8 @@ Mode tabs, saving, undo, New battle, the deployment step, Armies of Renown, once
 
 A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves and `usedLabel(c, ability)`. The template shows each one in use.
 
+A mode can also list once-per-turn abilities with `T.perTurnList(items, c)`. Give its state `perTurn: {}`; the core's `turn-toggle` action ticks them, and the mode clears `c.perTurn` when the turn moves on.
+
 Any rule in `data.js` can have `page` (where it is printed, such as "Battletome: Gloomspite Gitz p. 72") and `updates`, a list of `{ page, faq }` for each errata or FAQ entry in the Rules Updates that changes it. `card()` and the once-per-battle list show them; a faction's own panels show them with `T.ruleRef(rule)`. Keep the effect text paraphrasing the latest wording.
 
 An action runs when its `data-action` control is tapped or changed. A `<form data-action="...">` runs its action when submitted, and the action reads the fields from `el.elements`. `form.inline` lays out a dropdown and its button on one line.

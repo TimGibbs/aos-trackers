@@ -1,0 +1,29 @@
+/* Sylvaneth: deep forest greens with amber sap. */
+:root {
+  --bg: #0e1310;
+  --panel: #161e18;
+  --panel-2: #1f2a21;
+  --border: #33463a;
+  --text: #e9eedf;
+  --muted: #9aa894;
+  --accent: #d9a441;
+  --on-accent: #17130a;
+  --strong: #3f6b3a;
+  --strong-bright: #5c9a4f;
+  --feature: #1a2a1b;
+  --selected: #2c3a20;
+}
+
+/* Overgrown token and chord counters */
+.counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; margin: 8px 0; }
+.counters h3 { margin: 0 0 4px; font-size: 0.9rem; color: var(--muted); font-weight: normal; }
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+
+/* Overgrowth range steps */
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 10px; }
+.tier { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); text-align: center; }
+.tier b { font-size: 0.95rem; }
+.tier small { color: var(--muted); font-size: 0.75rem; }
+.tier.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
