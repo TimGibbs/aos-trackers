@@ -11,7 +11,6 @@ window.FEC_DATA = {
   sources: [
     { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
     { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["matched"] },
-    { name: "White Dwarf 522 (2026)", covers: "Legions of Nagash Army of Renown, a Legends army not used in matched play", where: "Magazine", for: ["legions"] },
     { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
 
@@ -193,20 +192,6 @@ window.FEC_DATA = {
         { id: "merry", name: "Make Merry 'Til the Morn", kind: "passive", round: 5, timing: "Battle round 5", effect: "Ward (4+) for units near two or more other friendly units." },
         { id: "revelries", name: "Lord of Revelries", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Ignore the first damage point allocated to this HERO each phase." },
         { id: "sceptre", name: "Broken Sceptre of the Solstice", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "Set up a replacement for a destroyed EQUINOX FEAST unit near a friendly EQUINOX FEAST unit." }
-      ]
-    },
-    {
-      id: "legions",
-      name: "Legions of Nagash",
-      short: "Legions of Nagash",
-      legends: true,
-      requirement: "Legends rules (not for competitive matched play). Must include Nagash. Can include non-UNIQUE DEATH units. No Regiments of Renown.",
-      abilities: [
-        { id: "ethereal", name: "Ethereal", kind: "passive", timing: "Passive", effect: "Friendly NIGHTHAUNT units other than Nagash ignore negative modifiers to save rolls." },
-        { id: "endless", name: "Legions of Endless Dead", kind: "passive", timing: "Passive", effect: "Subtract 5 from the control scores of enemy units in combat with 2 or more friendly units." },
-        { id: "supreme", name: "Supreme Lord of the Undead", kind: "battle", source: "Nagash", timing: "Your hero phase", effect: "Set up a replacement for a destroyed friendly non-HERO, non-UNIQUE DEATH unit within 12\" of Nagash and more than 9\" from all enemy units." },
-        { id: "fate", name: "Inescapable Fate", kind: "battle", optional: true, source: "Heroic trait", timing: "End of any turn", effect: "If this HERO was destroyed, set it up again near Nagash. If it is not INFANTRY or CAVALRY it takes 8 damage." },
-        { id: "amulet", name: "Soul-Shrive Amulet", kind: "battle", optional: true, source: "Artefact", timing: "Any hero phase", effect: "Either boost the bearer's Attacks and Rend, or have it take 3 damage to change the casting roll of Nagash's next spell." }
       ]
     }
   ],
