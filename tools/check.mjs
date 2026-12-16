@@ -1,0 +1,74 @@
+// Loads every faction page, taps its controls at random and fails on any
+// error. Run with: npm install --no-save jsdom@26 && node tools/check.mjs
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { JSDOM, VirtualConsole } from "jsdom";
+
+const TAPS = 1500;
+const factions = readdirSync("factions");
+const picker = readFileSync("index.html", "utf8");
+const keys = new Map();
+let failed = false;
+const fail = (f, msg) => {
+  failed = true;
+  console.error(`FAIL ${f}: ${msg}`);
+};
+
+// Repeatable random numbers, so a failure can be reproduced.
+let seed = 1;
+const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
+
+for (const f of factions) {
+  const dir = `factions/${f}/`;
+  if (f !== "_template" && !picker.includes(`${dir}index.html`)) fail(f, "not linked from index.html");
+  const html = readFileSync(`${dir}index.html`, "utf8");
+  const errors = [];
+  const open = (store) => {
+    const vc = new VirtualConsole();
+    vc.on("jsdomError", (e) => errors.push((e.cause || e.detail || e).stack || String(e)));
+    const dom = new JSDOM(html, { url: `https://example.test/${dir}index.html`, runScripts: "outside-only", virtualConsole: vc });
+    const w = dom.window;
+    w.scrollTo = () => {};
+    w.confirm = () => true;
+    Object.entries(store).forEach(([k, v]) => w.localStorage.setItem(k, v));
+    for (const s of w.document.querySelectorAll("script[src]")) {
+      const path = new URL(s.src).pathname.slice(1);
+      if (!existsSync(path)) errors.push(`missing file ${path}`);
+      else w.eval(readFileSync(path, "utf8"));
+    }
+    return w;
+  };
+
+  try {
+    let w = open({});
+    const seen = new Set();
+    for (let i = 0; i < TAPS && !errors.length; i++) {
+      const els = [...w.document.querySelectorAll("#app [data-action]:not([disabled])")];
+      // Mostly play on; only now and then undo, restart or switch mode.
+      const play = els.filter((x) => !["undo", "undo-turn", "new", "mode", "army-pick"].includes(x.dataset.action));
+      const from = play.length && random() < 0.92 ? play : els;
+      const el = from[Math.floor(random() * from.length)];
+      seen.add(el.dataset.action);
+      if (el.tagName === "SELECT") {
+        el.selectedIndex = Math.floor(random() * el.options.length);
+        el.dispatchEvent(new w.Event("change", { bubbles: true }));
+      } else el.click();
+      const text = w.document.getElementById("app").textContent;
+      const bad = text.match(/undefined|NaN|\[object/);
+      if (bad) errors.push(`"${bad[0]}" on the page after ${el.dataset.action}`);
+    }
+    // Reload from the save: the page must come back the same.
+    const store = Object.fromEntries(Object.keys(w.localStorage).map((k) => [k, w.localStorage.getItem(k)]));
+    if (!Object.keys(store).length) errors.push("nothing was saved");
+    for (const k of Object.keys(store)) {
+      if (keys.has(k)) errors.push(`save name ${k} is also used by ${keys.get(k)}`);
+      keys.set(k, f);
+    }
+    const words = (x) => x.document.getElementById("app").textContent.replace(/\s+/g, " ");
+    if (words(open(store)) !== words(w)) errors.push("page differs after a reload");
+    if (!errors.length) console.log(`ok   ${f} (${TAPS} taps, ${seen.size} kinds of control)`);
+  } catch (e) {
+    errors.push(e.stack);
+  }
+  errors.slice(0, 3).forEach((e) => fail(f, e));
+}
+process.exit(failed ? 1 : 0);

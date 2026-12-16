@@ -1,0 +1,286 @@
+/* Shared styles for every faction tracker.
+   Colours come from variables. A faction changes them in its theme.css. */
+:root {
+  --bg: #121214;
+  --panel: #1b1b1f;
+  --panel-2: #26262c;
+  --border: #3b3b44;
+  --text: #ececec;
+  --muted: #a0a0a8;
+  --accent: #d0b060;          /* headings, active buttons */
+  --on-accent: #151515;       /* text on top of the accent */
+  --strong: #4a5a80;          /* main button, feature border */
+  --strong-bright: #6a80b5;
+  --feature: #20242f;         /* top of the feature panel */
+  --selected: #33302a;        /* picked card */
+  --ok: #5f8f5a;
+  --radius: 10px;
+  --ph-hero: #d8b52c;
+  --ph-movement: #9aa0a6;
+  --ph-shooting: #3d86c6;
+  --ph-charge: #e27b22;
+  --ph-combat: #c8372d;
+  --ph-end: #8a55c0;
+  --ph-defensive: #3f9c50;
+  --ph-black: #000;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header.site, footer.site, main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+header.site { padding-top: 20px; padding-bottom: 8px; }
+header.site h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+header.site p { margin: 2px 0 0; color: var(--muted); }
+
+footer.site { color: var(--muted); font-size: 0.8rem; padding-top: 24px; padding-bottom: 32px; }
+
+h2 { font-size: 1.15rem; margin: 0 0 8px; font-family: Georgia, serif; }
+h2 small { color: var(--muted); font-weight: normal; font-size: 0.85rem; font-family: system-ui, sans-serif; }
+h3 { font-size: 0.95rem; margin: 16px 0 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.hint { color: var(--muted); font-size: 0.9rem; margin: 4px 0 10px; }
+.warn { color: var(--strong-bright); }
+.footnote { color: var(--muted); font-size: 0.85rem; }
+
+.modebar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+
+.panel, .feature {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+details.panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+details.panel[open] > summary { margin-bottom: 8px; }
+
+.feature { border-color: var(--strong); background: linear-gradient(180deg, var(--feature), var(--panel)); }
+.feature.empty p { color: var(--muted); margin: 0; }
+.feature > .card, .always > .card { background: transparent; border: none; padding: 0; }
+.feature > .card .card-name { font-size: 1.35rem; color: var(--text); }
+
+.always { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.card {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.card-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.card-name { font-weight: 700; font-family: Georgia, serif; font-size: 1.05rem; color: var(--accent); }
+.card-src { color: var(--muted); font-size: 0.8rem; }
+.effect { margin: 6px 0 0; padding-left: 18px; }
+.effect li { margin: 2px 0; font-size: 0.92rem; }
+
+.card.selectable { cursor: pointer; }
+.card.selectable:hover { border-color: var(--accent); }
+.card.selectable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card.selected { border-color: var(--accent); background: var(--selected); box-shadow: 0 0 0 1px var(--accent) inset; }
+
+.options { display: grid; gap: 8px; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+button.primary {
+  background: var(--strong);
+  border-color: var(--strong-bright);
+  font-weight: 700;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+}
+button.primary:hover:not(:disabled) { background: var(--strong-bright); }
+button.secondary { margin-top: 10px; }
+button.small { padding: 6px 10px; font-size: 0.9rem; margin: 0; }
+
+.segs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.segs.wrap { display: flex; }
+.seg small { color: var(--muted); font-size: 0.8rem; }
+.seg.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.seg.active small { color: var(--on-accent); }
+
+.dice { display: flex; gap: 6px; flex-wrap: wrap; }
+.die {
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 0;
+}
+.die.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.die.random { font-size: 1.4rem; }
+
+.outcome {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+  background: var(--panel-2);
+}
+.outcome-change { border-left-color: var(--strong-bright); }
+.outcome-keep { border-left-color: var(--muted); }
+.outcome-free, .outcome-first { border-left-color: var(--ok); }
+
+.checks { display: grid; gap: 6px; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--strong-bright); flex-shrink: 0; }
+.check span { display: flex; flex-direction: column; }
+.check small { color: var(--muted); font-size: 0.85rem; }
+
+.status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.status-row .seg { padding: 5px 8px; font-size: 0.85rem; }
+
+table.history { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+table.history th, table.history td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border); }
+table.history th { color: var(--muted); font-weight: 600; }
+
+@media (max-width: 480px) {
+  .die { width: 44px; height: 44px; }
+  header.site h1 { font-size: 1.6rem; }
+}
+
+.muted { color: var(--muted); margin: 0; }
+.accent { color: var(--accent); font-weight: 600; }
+.card-effect { margin: 4px 0 0; font-size: 0.92rem; }
+.roundbar h2 { margin-bottom: 10px; }
+.pips { display: flex; gap: 4px; margin: 10px 0; }
+.pip { flex: 1; height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--border); }
+.paired .pip:nth-child(2n) { margin-right: 6px; }
+.pip.done { background: var(--strong); border-color: var(--strong); }
+.pip.now { background: var(--accent); border-color: var(--accent); }
+button.link { background: none; border: none; padding: 0 4px; color: var(--muted); text-decoration: underline; font-size: 0.85rem; }
+button.link:hover { color: var(--strong-bright); }
+.card-when { margin: 4px 0 0; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+h3 small { color: var(--muted); font-weight: normal; }
+
+.checks.cols { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.check.used strong { text-decoration: line-through; color: var(--muted); }
+.check em { color: var(--accent); font-style: normal; }
+.big-stat { font-family: Georgia, serif; font-size: 1.6rem; color: var(--accent); margin: 6px 0; }
+.big-stat small { font-size: 0.85rem; color: var(--muted); font-family: system-ui, sans-serif; }
+.outcome .segs { margin-top: 8px; }
+
+/* Armies of Renown */
+.army-pick { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.9rem; margin: -4px 0 8px; flex-wrap: wrap; }
+.army-pick select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  flex: 1 1 220px;
+}
+.army-note { margin: 6px 0 0; font-size: 0.92rem; }
+.turn-nav { display: flex; gap: 8px; margin-top: 12px; }
+.turn-nav button { flex: 1; margin-top: 0; }
+.card.dim { opacity: 0.5; }
+.card .tag { margin: 6px 0 0; }
+
+/* Once per battle */
+summary .count { color: var(--muted); font-weight: normal; font-size: 0.85rem; font-family: system-ui, sans-serif; margin-left: 6px; }
+.opb-list { display: grid; gap: 8px; }
+.opb {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--ok);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.opb.used { border-left-color: var(--border); opacity: 0.6; }
+.opb.used .opb-name { text-decoration: line-through; }
+.opb-toggle {
+  flex-shrink: 0;
+  min-width: 96px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #10140f;
+}
+.opb.used .opb-toggle { background: var(--panel); border-color: var(--border); color: var(--muted); }
+.opb-body { flex: 1; min-width: 0; }
+.opb-name { font-weight: 700; font-family: Georgia, serif; color: var(--accent); }
+.opb-meta { color: var(--muted); font-size: 0.8rem; }
+.opb-effect { font-size: 0.9rem; margin-top: 4px; }
+.reminder { font-size: 0.85rem; color: var(--muted); margin: 4px 0 8px; line-height: 1.9; }
+.chip {
+  display: inline-block;
+  background: #24331f;
+  border: 1px solid var(--ok);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* AoS 4 ability timing colours */
+.ph-hero { --ph: var(--ph-hero); }
+.ph-movement { --ph: var(--ph-movement); }
+.ph-shooting { --ph: var(--ph-shooting); }
+.ph-charge { --ph: var(--ph-charge); }
+.ph-combat { --ph: var(--ph-combat); }
+.ph-end { --ph: var(--ph-end); }
+.ph-defensive { --ph: var(--ph-defensive); }
+.ph-black { --ph: var(--ph-black); }
+.ph { border-left: 5px solid var(--ph); }
+.opb.ph { border-left-color: var(--ph); }
+.check.ph { padding-left: 10px; border-radius: 6px; margin: 4px 0; }
+.ph-note.ph { padding-left: 10px; margin: 8px 0; }
+.ph-note .hint { margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 12px; font-size: 0.8rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--ph); border: 1px solid #555; }
+a { color: var(--accent); }
+.always > .card.ph { border-left: 5px solid var(--ph); padding-left: 10px; }
+.card .effect:last-child { margin-bottom: 0; }
+a.card { display: block; text-decoration: none; color: var(--text); }

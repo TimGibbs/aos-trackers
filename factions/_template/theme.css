@@ -1,0 +1,14 @@
+/* Colours for this faction. Anything you leave out uses the core default.
+   Styles for a one-off widget can go under the variables. */
+:root {
+  --bg: #121214;
+  --panel: #1b1b1f;
+  --panel-2: #26262c;
+  --border: #3b3b44;
+  --accent: #d0b060;
+  --on-accent: #151515;
+  --strong: #4a5a80;
+  --strong-bright: #6a80b5;
+  --feature: #20242f;
+  --selected: #33302a;
+}

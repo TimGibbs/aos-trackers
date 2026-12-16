@@ -1,0 +1,436 @@
+// Shared core for every faction tracker. No faction rules belong in here.
+// A faction page loads this file, then its own data.js and faction.js, and
+// faction.js calls Tracker.start({...}). See README.md for the options.
+(function () {
+  "use strict";
+
+  const ROUNDS = 5;
+  const TURNS = ROUNDS * 2;
+  const UNDO_LIMIT = 50;
+
+  // ---------- Small helpers ----------
+
+  const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESCAPES[c]);
+  const byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
+
+  // Turns count from 1 to 10. Turn 0 is the deployment phase.
+  const roundOf = (n) => Math.ceil(n / 2);
+  const turnInRound = (n) => ((n - 1) % 2) + 1;
+  const turnLabel = (n) => (n === 0 ? "Deployment" : `R${roundOf(n)} T${turnInRound(n)}`);
+
+  function d6() {
+    if (window.crypto && crypto.getRandomValues) {
+      const a = new Uint32Array(1);
+      do {
+        crypto.getRandomValues(a);
+      } while (a[0] >= 4294967292); // avoid modulo bias
+      return (a[0] % 6) + 1;
+    }
+    return Math.floor(Math.random() * 6) + 1;
+  }
+
+  // AoS 4 timing colours. An ability can set `phase` to override the guess.
+  function phaseOf(x) {
+    if (x.phase) return x.phase;
+    const t = String(x.timing || "").toLowerCase();
+    if (!t) return "";
+    if (/enemy|reaction/.test(t)) return "defensive";
+    if (/hero phase/.test(t)) return "hero";
+    if (/movement phase/.test(t)) return "movement";
+    if (/shooting phase/.test(t)) return "shooting";
+    if (/charge phase/.test(t)) return "charge";
+    if (/combat phase/.test(t)) return "combat";
+    if (/end of/.test(t)) return "end";
+    return "black";
+  }
+  function phaseClass(x) {
+    const p = phaseOf(x);
+    return p ? ` ph ph-${p}` : "";
+  }
+
+  // ---------- Shared pieces of UI (each returns an HTML string) ----------
+
+  function seg(action, value, label, active, extra) {
+    return `<button class="seg${active ? " active" : ""}" data-action="${action}" data-value="${esc(value)}"${extra || ""}>${label}</button>`;
+  }
+
+  function check(action, id, checked, title, note, cls) {
+    return `<label class="check${cls || ""}">
+      <input type="checkbox" data-action="${action}" data-id="${esc(id)}" ${checked ? "checked" : ""}>
+      <span><strong>${esc(title)}</strong>${note ? `<small>${esc(note)}</small>` : ""}</span>
+    </label>`;
+  }
+
+  // A panel that folds away. `key` lets the core remember if it is open.
+  function fold(key, title, open, body) {
+    return `<details class="panel" data-key="${esc(key)}" ${open ? "open" : ""}><summary>${title}</summary>${body}</details>`;
+  }
+
+  // opts: { src, effect (string or list), select: action name, selected, cls, extra }
+  function card(x, opts) {
+    const o = opts || {};
+    const effect = x.effect || "";
+    const body = Array.isArray(effect)
+      ? `<ul class="effect">${effect.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`
+      : effect ? `<p class="card-effect">${esc(effect)}</p>` : "";
+    const attrs = o.select
+      ? ` data-action="${o.select}" data-id="${esc(x.id)}" role="button" tabindex="0" aria-pressed="${!!o.selected}"`
+      : "";
+    return `<div class="card${o.select ? " selectable" : ""}${o.selected ? " selected" : ""}${o.cls ? ` ${o.cls}` : ""}${phaseClass(x)}"${attrs}>
+      <div class="card-head"><span class="card-name">${esc(x.name)}</span>${o.src ? `<span class="card-src">${esc(o.src)}</span>` : ""}</div>
+      ${body}${o.extra || ""}
+    </div>`;
+  }
+
+  const abilitySrc = (x) => `${x.source || "Battle trait"} · ${x.timing}`;
+
+  function abilityRow(x, used, action, label, meta) {
+    return `<div class="opb${used ? " used" : ""}${phaseClass(x)}">
+      <button class="opb-toggle" data-action="${action}" data-id="${esc(x.id)}" aria-pressed="${!!used}">${esc(label)}</button>
+      <div class="opb-body">
+        <div class="opb-name">${esc(x.name)}</div>
+        <div class="opb-meta">${esc(meta)}</div>
+        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}
+      </div>
+    </div>`;
+  }
+
+  function dice(action, randomAction, current) {
+    let html = '<div class="dice">';
+    for (let i = 1; i <= 6; i++) {
+      html += `<button class="die${current === i ? " active" : ""}" data-action="${action}" data-value="${i}" aria-label="Rolled ${i}">${i}</button>`;
+    }
+    return `${html}<button class="die random" data-action="${randomAction}" title="Roll a D6 for me" aria-label="Roll a D6 for me">🎲</button></div>`;
+  }
+
+  // Progress strip. `now` is the current turn or round, counting from 1.
+  function pips(now, total, paired) {
+    let html = "";
+    for (let i = 1; i <= total; i++) html += `<span class="pip${i < now ? " done" : i === now ? " now" : ""}"></span>`;
+    return `<div class="pips${paired ? " paired" : ""}" aria-hidden="true">${html}</div>`;
+  }
+
+  function history(headings, rows) {
+    return `<table class="history"><thead><tr>${headings.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows
+      .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+      .join("")}</tbody></table>`;
+  }
+
+  // Once-per-battle state: which optional abilities are in the army, and
+  // which have been used (id -> label of the turn it was used in).
+  const freshOnce = (prev) => ({ enabled: (prev && prev.opb && prev.opb.enabled) || {}, used: {} });
+
+  const usedOf = (mode, c, x) => (mode && mode.usedLabel ? mode.usedLabel(c, x) : c.opb.used[x.id]) || null;
+  const isDeployment = (x) => /^Deployment/.test(x.timing || "");
+
+  function onceRow(mode, c, x) {
+    const used = usedOf(mode, c, x);
+    return abilityRow(x, used, "once-toggle", used ? (used === "Used" ? "Used" : `Used · ${used}`) : "Available", abilitySrc(x));
+  }
+
+  function oncePanel(items, c, mode) {
+    const left = items.filter((x) => !usedOf(mode, c, x)).length;
+    return fold("once", `Once per battle <small class="count">${left} of ${items.length} left</small>`, true,
+      `<p class="hint">Tap an ability to mark it used. It records the turn you used it in.</p>
+      <div class="opb-list">${items.map((x) => onceRow(mode, c, x)).join("") || '<p class="hint">Nothing tracked yet.</p>'}</div>`);
+  }
+
+  function onceReminder(items, c, mode) {
+    const left = items.filter((x) => !usedOf(mode, c, x));
+    if (!left.length) return "";
+    return `<p class="reminder">Still available once per battle: ${left
+      .map((x) => `<span class="chip" title="${esc(x.timing)}">${esc(x.name)}</span>`)
+      .join(" ")}</p>`;
+  }
+
+  // Deployment step. The mode's state needs `deploy: true` when fresh.
+  function deployPanel(items, c, mode, hint) {
+    const rows = items.filter(isDeployment).map((x) => onceRow(mode, c, x)).join("");
+    return `<section class="panel turn">
+      <h2>Deployment <small>before battle round 1</small></h2>
+      <p class="hint">${esc(hint)}</p>
+      ${rows ? `<div class="opb-list">${rows}</div>` : ""}
+      <button class="primary" data-action="start-battle">Start battle round 1</button>
+    </section>`;
+  }
+
+  // ---------- Armies of Renown (the same in every faction) ----------
+
+  const freshArmy = (prev) => ({ turn: 0, opb: freshOnce(prev), perTurn: {} });
+  const armyRounds = (x) => x.rounds || (x.round ? [x.round] : null);
+
+  function renderArmy(army, c, config) {
+    const n = c.turn;
+    const round = roundOf(n);
+    const abilities = army.abilities.filter((x) => !x.optional || c.opb.enabled[x.id]);
+    const once = abilities.filter((x) => x.kind === "battle");
+    const now = abilities.filter((x) => armyRounds(x) && armyRounds(x).includes(round));
+
+    const header = `<section class="feature">
+      <h2>${esc(army.name)}</h2>
+      <p class="hint">${esc(army.requirement)}</p>
+      <p class="army-note">${esc(config.armyNote)}</p>
+      ${now.length ? `<div class="always"><span class="tag">This battle round</span>${now.map((x) => card(x, { src: abilitySrc(x) })).join("")}</div>` : ""}
+    </section>${config.armyPanel ? config.armyPanel(army, c) : ""}`;
+
+    let turn;
+    if (n === 0) {
+      const rows = abilities
+        .filter(isDeployment)
+        .map((x) => (x.kind === "battle" ? onceRow(null, c, x) : card(x, { src: abilitySrc(x) })))
+        .join("");
+      turn = `<section class="panel turn">
+        <h2>Deployment <small>before battle round 1</small></h2>
+        ${rows
+          ? `<p class="hint">Abilities used in the deployment phase.</p><div class="opb-list">${rows}</div>`
+          : '<p class="hint">No deployment abilities for this army. Tick your heroic traits and artefacts under Your army.</p>'}
+        <button class="primary" data-action="army-turn" data-value="1">Start battle round 1</button>
+      </section>`;
+    } else {
+      const perTurn = abilities.filter((x) => x.kind === "turn" && (!armyRounds(x) || armyRounds(x).includes(round)));
+      turn = `<section class="panel turn">
+        <h2>Battle round ${round} · Turn ${turnInRound(n)} <small>(turn ${n} of ${TURNS})</small></h2>
+        ${pips(n, TURNS, true)}
+        ${onceReminder(once, c)}
+        ${perTurn.length
+          ? `<h3>Once per turn</h3><p class="hint">These reset when you move to the next turn.</p><div class="opb-list">${perTurn
+              .map((x) => abilityRow(x, c.perTurn[x.id], "turn-toggle", c.perTurn[x.id] ? "Used" : "Available", x.timing))
+              .join("")}</div>`
+          : ""}
+        <div class="turn-nav">
+          <button data-action="army-turn" data-value="-1">${n === 1 ? "Back to deployment" : "Previous turn"}</button>
+          <button class="primary" data-action="army-turn" data-value="1" ${n >= TURNS ? "disabled" : ""}>Next turn</button>
+        </div>
+      </section>`;
+    }
+
+    const optional = army.abilities.filter((x) => x.optional);
+    const setup = optional.length
+      ? fold("army", "Your army", n === 0,
+          `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker.</p>
+          <div class="checks">${optional.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, abilitySrc(x))).join("")}</div>`)
+      : "";
+
+    const kinds = { passive: "Passive", turn: "Once per turn", battle: "Once per battle" };
+    const rules = fold("rules", `All ${esc(army.short)} rules`, false,
+      `<div class="options">${abilities
+        .map((x) => {
+          const rs = armyRounds(x);
+          return card(x, {
+            src: abilitySrc(x),
+            cls: rs && round ? (rs.includes(round) ? "selected" : "dim") : "",
+            extra: kinds[x.kind] ? `<span class="tag">${kinds[x.kind]}</span>` : ""
+          });
+        })
+        .join("")}</div>`);
+
+    return (n === 0 ? turn + header : header + turn) + oncePanel(once, c) + setup + rules;
+  }
+
+  // ---------- Start a tracker ----------
+
+  function start(config) {
+    const MODES = byId(config.modes);
+    const ARMIES = byId(config.armies || []);
+    const armyList = config.armies || [];
+    const undoKey = config.undoKey;
+    const root = document.getElementById("app");
+    let opened = {}; // folding panels the player has opened or closed
+
+    const isArmy = (mode) => Object.prototype.hasOwnProperty.call(ARMIES, mode);
+    const isMode = (mode) => Object.prototype.hasOwnProperty.call(MODES, mode);
+
+    // Fill in anything missing, so saves from older versions keep working.
+    function upgrade(s) {
+      config.modes.forEach((m) => {
+        if (!s[m.slot]) s[m.slot] = m.fresh();
+        if (!s[m.slot].opb) s[m.slot].opb = freshOnce();
+        if (m.upgrade) m.upgrade(s[m.slot]);
+      });
+      s.aor = s.aor || {};
+      armyList.forEach((a) => {
+        if (!s.aor[a.id]) s.aor[a.id] = freshFor(a);
+      });
+      if (armyList.length && !isArmy(s.lastAor)) s.lastAor = armyList[0].id;
+      if (!isMode(s.mode) && !isArmy(s.mode)) s.mode = config.modes[0].id;
+      return s;
+    }
+
+    function freshFor(army, prev) {
+      return Object.assign(freshArmy(prev), config.freshArmy ? config.freshArmy(army, prev) : {});
+    }
+
+    function read(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const saved = read(config.key);
+    let state = upgrade(saved && typeof saved === "object" ? saved : {});
+    const savedUndo = read(undoKey);
+    const undoStack = Array.isArray(savedUndo) ? savedUndo : [];
+
+    function save() {
+      try {
+        localStorage.setItem(config.key, JSON.stringify(state));
+        localStorage.setItem(undoKey, JSON.stringify(undoStack));
+      } catch (e) {
+        /* storage full or blocked: keep playing without saving */
+      }
+    }
+
+    const current = () => (isArmy(state.mode) ? state.aor[state.mode] : state[MODES[state.mode].slot]);
+
+    // Run a change. It becomes one undo step, unless nothing changed.
+    function update(fn, undoable) {
+      const before = JSON.stringify(state);
+      const result = fn();
+      if (JSON.stringify(state) === before) return render();
+      if (undoable !== false) {
+        undoStack.push(before);
+        if (undoStack.length > UNDO_LIMIT) undoStack.shift();
+      }
+      save();
+      render();
+      if (result === "top") window.scrollTo(0, 0);
+    }
+
+    function setMode(mode) {
+      opened = {};
+      update(() => {
+        state.mode = mode;
+        if (isArmy(mode)) state.lastAor = mode;
+      }, false);
+    }
+
+    function newBattle() {
+      const c = current();
+      const fresh = isArmy(state.mode) ? freshFor(ARMIES[state.mode], c) : MODES[state.mode].fresh(c);
+      if (JSON.stringify(fresh) === JSON.stringify(c)) return;
+      if (!window.confirm("Start a new battle? This clears the current battle, but keeps your army.")) return;
+      opened = {};
+      update(() => {
+        if (isArmy(state.mode)) state.aor[state.mode] = fresh;
+        else state[MODES[state.mode].slot] = fresh;
+        return "top";
+      });
+    }
+
+    // Actions every mode gets. A mode can replace one in its own `actions`.
+    const coreActions = {
+      "start-battle": (c) => {
+        c.deploy = false;
+        return "top";
+      },
+      "once-toggle": (c, el) => {
+        const id = el.dataset.id;
+        if (c.opb.used[id]) delete c.opb.used[id];
+        else c.opb.used[id] = isArmy(state.mode) ? turnLabel(c.turn) : MODES[state.mode].turnLabel(c);
+      },
+      "once-enable": (c, el) => {
+        c.opb.enabled[el.dataset.id] = el.checked;
+        if (!el.checked) delete c.opb.used[el.dataset.id];
+      },
+      "turn-toggle": (c, el) => {
+        c.perTurn[el.dataset.id] = !c.perTurn[el.dataset.id];
+      },
+      "army-turn": (c, el) => {
+        const step = Number(el.dataset.value);
+        c.turn = Math.max(0, Math.min(TURNS, c.turn + step));
+        c.perTurn = {};
+        return step > 0 ? "top" : undefined;
+      }
+    };
+
+    function handle(el) {
+      const name = el.dataset.action;
+      if (name === "mode") return setMode(el.dataset.value);
+      if (name === "army-pick") return setMode(el.value);
+      if (name === "new") return newBattle();
+      if (name === "undo") {
+        if (!undoStack.length) return;
+        state = upgrade(JSON.parse(undoStack.pop()));
+        save();
+        return render();
+      }
+      const own = isArmy(state.mode) ? config.armyActions : MODES[state.mode].actions;
+      const fn = (own && own[name]) || coreActions[name];
+      if (!fn) throw new Error(`No handler for action "${name}"`);
+      update(() => fn(current(), el));
+    }
+
+    function render() {
+      const army = isArmy(state.mode);
+      const focus = document.activeElement && root.contains(document.activeElement) ? document.activeElement.dataset : null;
+      const refocus = focus && focus.action ? { action: focus.action, id: focus.id, value: focus.value } : null;
+
+      const tabs = config.modes.map((m) => seg("mode", m.id, esc(m.name), state.mode === m.id));
+      if (armyList.length) tabs.splice(1, 0, seg("mode", state.lastAor, "Army of Renown", army));
+      root.innerHTML = `<div class="modebar">
+        <div class="segs">${tabs.join("")}</div>
+        <div class="segs">
+          <button class="small" data-action="undo" ${undoStack.length ? "" : "disabled"}>Undo</button>
+          <button class="small" data-action="new">New battle</button>
+        </div>
+      </div>${army
+        ? `<label class="army-pick">Army of Renown
+            <select data-action="army-pick">${armyList
+              .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}${a.legends ? " (Legends)" : ""}</option>`)
+              .join("")}</select>
+          </label>`
+        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}`;
+
+      root.querySelectorAll("details[data-key]").forEach((d) => {
+        if (d.dataset.key in opened) d.open = opened[d.dataset.key];
+      });
+      if (refocus) {
+        const same = Array.from(root.querySelectorAll("[data-action]")).find(
+          (el) => el.dataset.action === refocus.action && el.dataset.id === refocus.id && el.dataset.value === refocus.value
+        );
+        if (same) same.focus({ preventScroll: true });
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const summary = e.target.closest("summary");
+      if (summary) {
+        const d = summary.parentElement;
+        if (d.dataset.key) opened[d.dataset.key] = !d.open;
+        return;
+      }
+      const el = e.target.closest("[data-action]");
+      if (el && el.tagName !== "INPUT" && el.tagName !== "SELECT") handle(el);
+    });
+    document.addEventListener("change", (e) => {
+      if (e.target.dataset.action) handle(e.target);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const el = e.target.closest('[role="button"][data-action]');
+      if (!el) return;
+      e.preventDefault();
+      handle(el);
+    });
+
+    const legend = [["hero", "Hero"], ["movement", "Movement"], ["shooting", "Shooting"], ["charge", "Charge"], ["combat", "Combat"], ["end", "End of turn"], ["defensive", "Defensive"], ["black", "Passive / other"]];
+    const footer = document.createElement("footer");
+    footer.className = "site";
+    footer.innerHTML = `<p class="legend" aria-label="Ability timing colours">${legend.map(([p, l]) => `<span class="ph-${p}"><i></i>${l}</span>`).join("")}</p>
+      <p>Unofficial fan tool. Rules are paraphrased; check your battletome, warscrolls and the latest errata for exact wording. Your army and battle are saved in this browser only.</p>
+      <p>Warhammer, Age of Sigmar and ${esc(config.faction)} are trademarks of Games Workshop Ltd. This site is not affiliated with Games Workshop.</p>
+      <p><a href="../../index.html">All faction trackers</a></p>`;
+    root.after(footer);
+
+    render();
+  }
+
+  window.Tracker = {
+    ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
+    seg, check, fold, card, dice, pips, history,
+    freshOnce, oncePanel, onceReminder, deployPanel
+  };
+})();

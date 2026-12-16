@@ -1,0 +1,14 @@
+:root {
+  --bg: #140e10;
+  --panel: #1f1619;
+  --panel-2: #2a1d21;
+  --border: #3d2a30;
+  --text: #eee3d8;
+  --muted: #a8968c;
+  --accent: #c9a24a;
+  --on-accent: #1a1214;
+  --strong: #9e2a2b;
+  --strong-bright: #c43a3c;
+  --feature: #2b1518;
+  --selected: #3a2a1c;
+}
