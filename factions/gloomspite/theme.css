@@ -1,0 +1,39 @@
+:root {
+  --bg: #0f1410;
+  --panel: #172019;
+  --panel-2: #1f2a22;
+  --border: #33443a;
+  --text: #e8ead8;
+  --muted: #9aa38f;
+  --accent: #e2d464;
+  --on-accent: #151a10;
+  --strong: #4f6b2c;
+  --strong-bright: #6f9a3a;
+  --feature: #1d2a1a;
+  --selected: #2f3a1c;
+}
+
+/* The Bad Moon */
+.moonlight {
+  background: radial-gradient(circle at 85% 0%, rgba(226, 212, 100, 0.14), transparent 55%), var(--panel);
+  border: 1px solid #6b6a2c;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.moon-now { display: flex; gap: 14px; align-items: center; margin: 4px 0 8px; }
+.moon-svg { flex-shrink: 0; }
+.face-name { font-family: Georgia, serif; font-size: 1.8rem; color: var(--accent); margin: 0; }
+.moon-now .footnote { margin: 2px 0 0; }
+.faces { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.face-row { display: flex; align-items: center; gap: 10px; }
+.face-pick .effect { font-size: 0.88rem; }
+.timeline { list-style: none; padding: 0; margin: 10px 0 4px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.timeline li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); font-size: 0.78rem; }
+.timeline li .r { color: var(--muted); }
+.timeline li.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.timeline li.past { opacity: 0.5; }
+.timeline li.future .moon-svg { opacity: 0.75; }
+.face-segs { margin-top: 8px; }
+.roll { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+.panel.lurid { border-color: #6b6a2c; background: radial-gradient(circle at 15% 0%, rgba(226, 212, 100, 0.12), transparent 60%), var(--panel); }

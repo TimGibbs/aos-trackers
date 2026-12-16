@@ -430,7 +430,7 @@
 
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
-    seg, check, fold, card, dice, pips, history,
+    seg, check, fold, card, dice, pips, history, phaseClass,
     freshOnce, oncePanel, onceReminder, deployPanel
   };
 })();
