@@ -165,6 +165,15 @@
       .join(" ")}</p>`;
   }
 
+  // Once-per-turn checklist. The state needs `perTurn: {}`, which the core
+  // "turn-toggle" action fills in; clear it when the turn moves on.
+  function perTurnList(items, c) {
+    if (!items.length) return "";
+    return `<h3>Once per turn</h3><p class="hint">These reset when you move to the next turn.</p><div class="opb-list">${items
+      .map((x) => abilityRow(x, c.perTurn[x.id], "turn-toggle", c.perTurn[x.id] ? "Used" : "Available", x.timing))
+      .join("")}</div>`;
+  }
+
   // Deployment step. The mode's state needs `deploy: true` when fresh.
   function deployPanel(items, c, mode, hint) {
     const rows = items.filter(isDeployment).map((x) => onceRow(mode, c, x)).join("");
@@ -232,11 +241,7 @@
         <h2>Battle round ${round} · Turn ${turnInRound(n)} <small>(turn ${n} of ${TURNS})</small></h2>
         ${pips(n, TURNS, true)}
         ${onceReminder(once, c)}
-        ${perTurn.length
-          ? `<h3>Once per turn</h3><p class="hint">These reset when you move to the next turn.</p><div class="opb-list">${perTurn
-              .map((x) => abilityRow(x, c.perTurn[x.id], "turn-toggle", c.perTurn[x.id] ? "Used" : "Available", x.timing))
-              .join("")}</div>`
-          : ""}
+        ${perTurnList(perTurn, c)}
         <div class="turn-nav">
           <button data-action="army-turn" data-value="-1">${n === 1 ? "Back to deployment" : "Previous turn"}</button>
           <button class="primary" data-action="army-turn" data-value="1" ${n >= TURNS ? "disabled" : ""}>Next turn</button>
@@ -490,6 +495,6 @@
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
-    freshOnce, oncePanel, onceReminder, deployPanel
+    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList
   };
 })();
