@@ -57,7 +57,7 @@ window.DOK_DATA = {
         name: "Ironscale's Fury",
         timing: "Once per turn (army), any combat phase",
         effect: "Pick friendly Daughters of Khaine units in combat range. For the rest of the phase, each time a model in a target unit is slain by a combat attack, roll a dice (two for Blood Sisters or Blood Stalkers). Each 5+ inflicts 1 mortal damage on the attacking unit.",
-        updates: [{ page: 40, note: "Replaced in full. Now once per turn (army), any combat phase, and it targets every friendly Daughters of Khaine unit in this unit's combat range." }]
+        updates: [{ page: 40 }]
       }
     },
     {
@@ -110,7 +110,7 @@ window.DOK_DATA = {
 
   // Errata to the Blood Rites battle trait, shown with the rites.
   ritesRule: {
-    updates: [{ page: 40, note: "Only one blood rite can be performed per unit destroyed." }]
+    updates: [{ page: 40 }]
   },
 
   // Ways to perform a blood rite. Only one blood rite can be performed per
@@ -184,9 +184,9 @@ window.DOK_DATA = {
       requirement: "Krethusa the Croneseer must be your general. Daughters of Khaine Aelf units only. No Morathi-Khaine, The Shadow Queen or Regiments of Renown.",
       widget: "cauldrons",
       abilities: [
-        { id: "laden-prophecy", name: "Laden with Prophecy", kind: "turn", timing: "End of any turn", effect: "Pick an empty Cauldron of Blood whose combat attacks slew enemy models this turn. It becomes full.", updates: [{ page: 30, note: "Every mention of Cauldron of Blood in this Army of Renown now means a Slaughter Queen or Hag Queen on Cauldron of Blood unit." }] },
+        { id: "laden-prophecy", name: "Laden with Prophecy", kind: "turn", timing: "End of any turn", effect: "Pick an empty Cauldron of Blood whose combat attacks slew enemy models this turn. It becomes full.", updates: [{ page: 30 }] },
         { id: "skilled-skirmishers", name: "Skilled Skirmishers", kind: "turn", timing: "Once per turn (army), any charge phase", effect: "Pick a friendly Pariahs Cavalry unit that did not charge and is in combat with a unit that charged. On a 3+ it can Retreat at once, taking no mortal damage." },
-        { id: "blood-reveals", name: "The Blood Reveals All", kind: "battle", timing: "Once per battle (army), your hero phase", effect: "A friendly Pariahs Hero near an empty Cauldron of Blood picks an enemy unit in its combat range and rolls a dice: inflict that many damage points (no ward). The cauldron then becomes full.", updates: [{ page: 30, note: "Every mention of Cauldron of Blood in this Army of Renown now means a Slaughter Queen or Hag Queen on Cauldron of Blood unit." }] },
+        { id: "blood-reveals", name: "The Blood Reveals All", kind: "battle", timing: "Once per battle (army), your hero phase", effect: "A friendly Pariahs Hero near an empty Cauldron of Blood picks an enemy unit in its combat range and rolls a dice: inflict that many damage points (no ward). The cauldron then becomes full.", updates: [{ page: 30 }] },
         { id: "guided-morai-heg", name: "Guided by Morai-Heg", kind: "passive", timing: "Passive", effect: "Friendly non-Hero Infantry within 9\" of Krethusa add 1 to the Rend of their combat attacks." },
         { id: "proselyte", name: "Proselyte of Morai-Heg", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Enemy units in combat with this unit can't use commands." },
         { id: "prophetic-doom", name: "Blade of Prophetic Doom", kind: "turn", optional: true, source: "Artefact", timing: "Once per turn, end of any turn", effect: "Pick an enemy unit in combat and roll a dice. On a 2+, an undamaged target takes 1 mortal damage; a damaged target takes mortal damage equal to the roll." }

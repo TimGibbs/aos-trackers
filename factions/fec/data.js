@@ -17,7 +17,7 @@ window.FEC_DATA = {
   matched: {
     // Errata to the A Kingdom Deluded battle trait, shown with the delusion roll.
     kingdomDeluded: {
-      updates: [{ page: 43, note: "On a 3-4 you must keep last turn's delusion, even if it is on the warscroll of a destroyed unit. It then works as if that unit had not been destroyed." }]
+      updates: [{ page: 43 }]
     },
     // Sources of delusions. "trait" sources are always available.
     sources: [
@@ -152,7 +152,7 @@ window.FEC_DATA = {
           "Add 1 to charge rolls for friendly KNIGHTS and friendly FEC MONSTERS wholly within 12\" of a friendly FEC HERO.",
           "Add 2 instead if they are wholly within 12\" of a friendly Abhorrant Ghoul King on Royal Zombie Dragon."
         ],
-        updates: [{ page: 43, note: "Effect reworded: +1 near any friendly Flesh-eater Courts Hero, +2 instead near an Abhorrant Ghoul King on Royal Zombie Dragon." }]
+        updates: [{ page: 43 }]
       }
     ]
   },
@@ -170,7 +170,7 @@ window.FEC_DATA = {
       abilities: [
         { id: "colours", name: "The Summerking's Colours", kind: "battle", timing: "Deployment phase", effect: "Pick a unit with standard bearers. While they live, nearby NEW SUMMERCOURT units get better control scores; once they are slain, those control scores go down instead." },
         { id: "duel", name: "A Duel, Good Sir!", kind: "turn", timing: "Any combat phase", effect: "Challenge the enemy general (you must if Ushoran is fighting them). Your opponent accepts, and the two must target each other, or refuses, and their general strikes last." },
-        { id: "shadow", name: "In Their Sire's Shadow", kind: "battle", timing: "Any charge phase", effect: "If Ushoran is not in combat and has not run or retreated this turn, pick up to 2 NEW SUMMERCOURT KNIGHTS units in his combat range that are in the same position. Roll 2D6: Ushoran moves up to that far and must end within half an inch of a visible enemy unit. If he charged, those units can each charge using the same roll, ending within 3\" of him.", updates: [{ page: 43, note: "Reworded in full. The paraphrase above follows the new wording." }] },
+        { id: "shadow", name: "In Their Sire's Shadow", kind: "battle", timing: "Any charge phase", effect: "If Ushoran is not in combat and has not run or retreated this turn, pick up to 2 NEW SUMMERCOURT KNIGHTS units in his combat range that are in the same position. Roll 2D6: Ushoran moves up to that far and must end within half an inch of a visible enemy unit. If he charged, those units can each charge using the same roll, ending within 3\" of him.", updates: [{ page: 43 }] },
         { id: "vow", name: "The Knight's Vow", kind: "turn", timing: "Any combat phase", effect: "Roll for your units that did not charge, one after another, until you roll a 6. That unit can use a second FIGHT ability this phase, then strikes last." },
         { id: "nightmarish", name: "Nightmarish Charge", kind: "passive", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target NEW SUMMERCOURT units that charged this turn." },
         { id: "errantry", name: "Red Errantry Hosts", kind: "turn", timing: "Your movement phase", effect: "Set up a replacement for a destroyed KNIGHTS unit with half its models, wholly within friendly territory." },
@@ -212,7 +212,7 @@ window.FEC_DATA = {
   spearhead: {
     // FAQ on the Delusions and Madness ability, shown with the delusion roll.
     madness: {
-      updates: [{ page: 44, faq: true, note: "You can only pick from the Delusion regiment ability you chose at the start of the battle (Great Feast or Knightly Host)." }]
+      updates: [{ page: 44, faq: true }]
     },
     // Charnel Watch Spearhead: Delusions and Madness.
     delusions: [

@@ -59,12 +59,13 @@
   let updatesDoc = "";
 
   // Any rule object can carry `page` (where it is printed, such as
-  // "Battletome p. 87") and `updates`: a list of { page, note, faq }, each an
+  // "Battletome p. 87") and `updates`: a list of { page, faq }, each an
   // errata or FAQ entry in that Rules Updates document that changes the rule.
+  // The paraphrased effect already follows the latest wording.
   function ruleRef(x) {
     if (!x) return "";
     const lines = (x.updates || []).map((u) =>
-      `<p class="rule-ref"><span class="tag">${u.faq ? "FAQ" : "Errata"}</span> ${esc(u.note)} <small>(Rules Updates${updatesDoc ? `, ${esc(updatesDoc)}` : ""}${u.page ? `, p. ${esc(u.page)}` : ""})</small></p>`);
+      `<p class="rule-ref"><span class="tag">${u.faq ? "FAQ" : "Errata"}</span> Rules Updates${updatesDoc ? `, ${esc(updatesDoc)}` : ""}${u.page ? `, p. ${esc(u.page)}` : ""}</p>`);
     if (x.page) lines.push(`<p class="rule-ref"><small>Printed in ${esc(x.page)}</small></p>`);
     return lines.join("");
   }
