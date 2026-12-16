@@ -10,6 +10,7 @@ window.FEC_DATA = {
   // army ids each one covers.
   sources: [
     { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
+    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["matched"] },
     { name: "White Dwarf 522 (2026)", covers: "Legions of Nagash Army of Renown, a Legends army not used in matched play", where: "Magazine", for: ["legions"] },
     { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
@@ -47,6 +48,7 @@ window.FEC_DATA = {
         id: "magmamap",
         name: "Magma-Tunnel Map",
         source: "Artefact (Sparks of Aqshy)",
+        page: "General's Handbook 2026-27",
         timing: "Your movement phase",
         effect: "The bearer, near a Place of Power, can move a nearby friendly unit that is not in combat to another Place of Power, away from enemy units."
       },
