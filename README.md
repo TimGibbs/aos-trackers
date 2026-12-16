@@ -37,8 +37,11 @@ Mode tabs, saving, undo, New battle, the deployment step, Armies of Renown, once
 | `modes` | Battletome, Spearhead and so on |
 | `armies`, `armyNote` | Armies of Renown data, and the line saying which battle traits they replace |
 | `freshArmy(army, prev)`, `armyPanel(army, c)`, `armyActions` | Optional. Extra state, panel and controls for Armies of Renown with their own counter |
+| `upgradeArmy(army, c)` | Optional. Fixes up an old Army of Renown save, like a mode's `upgrade`. Must be safe to run twice. |
 
 A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves and `usedLabel(c, ability)`. The template shows each one in use.
+
+An action runs when its `data-action` control is tapped or changed. A `<form data-action="...">` runs its action when submitted, and the action reads the fields from `el.elements`. `form.inline` lays out a dropdown and its button on one line.
 
 ## Run it locally
 
