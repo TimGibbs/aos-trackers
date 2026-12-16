@@ -188,6 +188,7 @@
       id,
       slot,
       name: S.name,
+      group: "Spearhead",
       fresh: (prev) => ({
         deploy: true,
         turn: 1,

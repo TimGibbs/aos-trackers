@@ -44,7 +44,7 @@ for (const f of factions) {
     for (let i = 0; i < TAPS && !errors.length; i++) {
       const els = [...w.document.querySelectorAll("#app [data-action]:not([disabled])")];
       // Mostly play on; only now and then undo, restart or switch mode.
-      const play = els.filter((x) => !["undo", "undo-turn", "new", "mode", "army-pick"].includes(x.dataset.action));
+      const play = els.filter((x) => !["undo", "undo-turn", "new", "mode", "army-pick", "mode-pick"].includes(x.dataset.action));
       const from = play.length && random() < 0.92 ? play : els;
       const el = from[Math.floor(random() * from.length)];
       seen.add(el.dataset.action);
@@ -78,12 +78,13 @@ for (const f of factions) {
     for (let i = 0; i < tabCount; i++) {
       const tab = w.document.querySelectorAll('#app [data-action="mode"]')[i];
       tab.click();
-      if (!q('#app [data-action="army-pick"]')) {
+      const pickSel = '#app [data-action="army-pick"], #app [data-action="mode-pick"]';
+      if (!q(pickSel)) {
         hasSource(tab.textContent);
         continue;
       }
-      for (const id of [...q('#app [data-action="army-pick"]').options].map((o) => o.value)) {
-        const sel = q('#app [data-action="army-pick"]');
+      for (const id of [...q(pickSel).options].map((o) => o.value)) {
+        const sel = q(pickSel);
         sel.value = id;
         sel.dispatchEvent(new w.Event("change", { bubbles: true }));
         hasSource(id);
