@@ -21,7 +21,7 @@ Each page loads only `core/` and its own folder, so adding factions doesn't slow
 1. Copy `factions/_template` to `factions/<name>`.
 2. `index.html`: change the title, description, heading and theme colour.
 3. `theme.css`: set the colours.
-4. `data.js`: replace all the example data. Armies of Renown need only data.
+4. `data.js`: replace all the example data. Armies of Renown need only data. Fill in `sources` with the publications you checked; don't guess.
 5. `faction.js`: replace the example points counter with the faction's mechanic. Set `faction`, a unique `key` and `undoKey`, and `armyNote`.
 6. Add a link to the root `index.html`.
 7. Run the check.
@@ -36,10 +36,14 @@ Mode tabs, saving, undo, New battle, the deployment step, Armies of Renown, once
 | `key`, `undoKey` | Names of the saved data. Unique, and never changed after release. |
 | `modes` | Battletome, Spearhead and so on |
 | `armies`, `armyNote` | Armies of Renown data, and the line saying which battle traits they replace |
+| `sources` | Where the latest official rules are published. Each has `name`, `covers`, `where`, `for` (the mode and army ids it covers) and optionally `download: true` to link the free downloads on Warhammer Community. Every mode and Army of Renown needs one. The core shows them under each page and in the footer, with a line pointing to the latest Rules Updates, Battle Profiles and FAQs. |
+| `rulesUpdates` | The Rules Updates document (such as "November 2026") that the rules' `updates` notes were checked against |
 | `freshArmy(army, prev)`, `armyPanel(army, c)`, `armyActions` | Optional. Extra state, panel and controls for Armies of Renown with their own counter |
 | `upgradeArmy(army, c)` | Optional. Fixes up an old Army of Renown save, like a mode's `upgrade`. Must be safe to run twice. |
 
 A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves and `usedLabel(c, ability)`. The template shows each one in use.
+
+Any rule in `data.js` can have `page` (where it is printed, such as "Battletome: Gloomspite Gitz p. 72") and `updates`, a list of `{ page, faq }` for each errata or FAQ entry in the Rules Updates that changes it. `card()` and the once-per-battle list show them; a faction's own panels show them with `T.ruleRef(rule)`. Keep the effect text paraphrasing the latest wording.
 
 An action runs when its `data-action` control is tapped or changed. A `<form data-action="...">` runs its action when submitted, and the action reads the fields from `el.elements`. `form.inline` lays out a dropdown and its button on one line.
 

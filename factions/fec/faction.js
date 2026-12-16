@@ -113,6 +113,7 @@
       <h2>Battle round ${T.roundOf(n)} · Turn ${T.turnInRound(n)} <small>(turn ${n} of ${T.TURNS})</small></h2>
       ${T.pips(n, T.TURNS, true)}
       <p class="hint">Use this at the start of every turn, yours and your opponent's.</p>
+      ${T.ruleRef(DATA.matched.kingdomDeluded)}
       ${T.onceReminder(matchedOnce(m), m, matched)}${body}
     </section>`;
   }
@@ -255,6 +256,7 @@
       <h2>Battle round ${n} <small>(of ${T.ROUNDS})</small></h2>
       ${T.pips(n, T.ROUNDS)}
       <p class="hint">Use this at the start of each battle round. On later rounds: 1–3 you must change, 4+ you must keep.</p>
+      ${T.ruleRef(DATA.spearhead.madness)}
       ${T.onceReminder([LUCID], s, spearhead)}${body}
     </section>`;
   }
@@ -342,6 +344,8 @@
     key: "fec-delusion-tracker-v1", // same as the old site, so saved battles carry over
     undoKey: "fec-delusion-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
+    rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown replaces the Flesh-eater Courts battle traits, so there are no delusions to roll for. That also means no Feeding Frenzy.",
     modes: [matched, spearhead]
   });

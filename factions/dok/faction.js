@@ -160,6 +160,7 @@
       ${T.onceReminder(onceItems(bt), bt, battletome)}
       <h3>Blood rites performed</h3>
       <p class="hint">Tap a rite each time you perform one. Only one blood rite per destroyed unit.</p>
+      ${T.ruleRef(DATA.ritesRule)}
       <div class="rites">${rites}</div>
       ${logged}
       <h3>End of turn: Blessings of Khaine</h3>
@@ -426,6 +427,8 @@
     key: "dok-blood-rites-tracker-v1", // same as the old site, so saved battles carry over
     undoKey: "dok-blood-rites-tracker-undo-v1",
     armies: DATA.armies,
+    sources: DATA.sources,
+    rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown replaces the Daughters of Khaine battle traits, so there is no anointed hero, no blood rites and no Blessings of Khaine.",
     freshArmy,
     upgradeArmy,

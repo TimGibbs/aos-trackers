@@ -52,6 +52,12 @@ header.site h1 {
 header.site p { margin: 2px 0 0; color: var(--muted); }
 
 footer.site { color: var(--muted); font-size: 0.8rem; padding-top: 24px; padding-bottom: 32px; }
+footer.site .sources summary { cursor: pointer; color: var(--text); }
+footer.site .sources ul { margin: 6px 0 0; padding-left: 18px; }
+footer.site .sources li { margin: 4px 0; }
+.rule-ref { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.rule-ref .tag, .card .rule-ref .tag { margin: 0 4px 0 0; }
+.rules-src { color: var(--muted); font-size: 0.8rem; margin: 12px 0 0; }
 
 h2 { font-size: 1.15rem; margin: 0 0 8px; font-family: Georgia, serif; }
 h2 small { color: var(--muted); font-weight: normal; font-size: 0.85rem; font-family: system-ui, sans-serif; }

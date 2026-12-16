@@ -5,6 +5,9 @@
   "use strict";
 
   const ROUNDS = 5;
+  // Games Workshop posts Rules Updates, Battle Profiles, FAQs, Spearhead rules
+  // and Rules of Renown here, and replaces them with each new version.
+  const DOWNLOADS = "https://www.warhammer-community.com/en-gb/downloads/warhammer-age-of-sigmar/";
   const TURNS = ROUNDS * 2;
   const UNDO_LIMIT = 50;
 
@@ -49,6 +52,24 @@
     return p ? ` ph ph-${p}` : "";
   }
 
+  // ---------- Official changes to a single rule ----------
+
+  // The Rules Updates document the faction's notes were checked against, set
+  // from the `rulesUpdates` option in start().
+  let updatesDoc = "";
+
+  // Any rule object can carry `page` (where it is printed, such as
+  // "Battletome p. 87") and `updates`: a list of { page, faq }, each an
+  // errata or FAQ entry in that Rules Updates document that changes the rule.
+  // The paraphrased effect already follows the latest wording.
+  function ruleRef(x) {
+    if (!x) return "";
+    const lines = (x.updates || []).map((u) =>
+      `<p class="rule-ref"><span class="tag">${u.faq ? "FAQ" : "Errata"}</span> Rules Updates${updatesDoc ? `, ${esc(updatesDoc)}` : ""}${u.page ? `, p. ${esc(u.page)}` : ""}</p>`);
+    if (x.page) lines.push(`<p class="rule-ref"><small>Printed in ${esc(x.page)}</small></p>`);
+    return lines.join("");
+  }
+
   // ---------- Shared pieces of UI (each returns an HTML string) ----------
 
   function seg(action, value, label, active, extra) {
@@ -79,7 +100,7 @@
       : "";
     return `<div class="card${o.select ? " selectable" : ""}${o.selected ? " selected" : ""}${o.cls ? ` ${o.cls}` : ""}${phaseClass(x)}"${attrs}>
       <div class="card-head"><span class="card-name">${esc(x.name)}</span>${o.src ? `<span class="card-src">${esc(o.src)}</span>` : ""}</div>
-      ${body}${o.extra || ""}
+      ${body}${ruleRef(x)}${o.extra || ""}
     </div>`;
   }
 
@@ -91,7 +112,7 @@
       <div class="opb-body">
         <div class="opb-name">${esc(x.name)}</div>
         <div class="opb-meta">${esc(meta)}</div>
-        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}
+        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}${ruleRef(x)}
       </div>
     </div>`;
   }
@@ -153,6 +174,24 @@
       ${rows ? `<div class="opb-list">${rows}</div>` : ""}
       <button class="primary" data-action="start-battle">Start battle round 1</button>
     </section>`;
+  }
+
+  // ---------- Where the latest rules are published ----------
+
+  function sourceName(x) {
+    return x.download ? `<a href="${DOWNLOADS}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name);
+  }
+
+  // One line under each mode or army naming the publications it comes from.
+  function sourceLine(list) {
+    if (!list.length) return "";
+    return `<p class="rules-src">Rules from ${list.map(sourceName).join(", ")}. Check the latest <a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates and FAQs</a> for changes since.</p>`;
+  }
+
+  function sourceList(list) {
+    const items = list.map((x) => `<li><strong>${sourceName(x)}</strong>${x.covers ? `: ${esc(x.covers)}` : ""}.${x.where ? ` ${esc(x.where)}.` : ""}</li>`);
+    items.push(`<li><strong><a href="${DOWNLOADS}" target="_blank" rel="noopener">Rules Updates, Battle Profiles and FAQs</a></strong>: errata, points and answers that change the rules above. Free downloads from Warhammer Community; the newest version wins.${updatesDoc ? ` Rules marked Errata or FAQ on this page were checked against Rules Updates, ${esc(updatesDoc)}.` : ""}</li>`);
+    return `<details class="sources"><summary>Where to find the latest rules</summary><ul>${items.join("")}</ul></details>`;
   }
 
   // ---------- Armies of Renown (the same in every faction) ----------
@@ -240,6 +279,14 @@
 
     const isArmy = (mode) => Object.prototype.hasOwnProperty.call(ARMIES, mode);
     const isMode = (mode) => Object.prototype.hasOwnProperty.call(MODES, mode);
+    const sources = config.sources || [];
+    updatesDoc = config.rulesUpdates || "";
+    sources.forEach((x) =>
+      (x.for || []).forEach((id) => {
+        if (!isMode(id) && !isArmy(id)) throw new Error(`Source "${x.name}" is for unknown mode or army "${id}"`);
+      })
+    );
+    const sourcesFor = (id) => sources.filter((x) => (x.for || []).includes(id));
 
     // Fill in anything missing, so saves from older versions keep working.
     function upgrade(s) {
@@ -386,7 +433,7 @@
               .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}${a.legends ? " (Legends)" : ""}</option>`)
               .join("")}</select>
           </label>`
-        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}`;
+        : ""}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}${sourceLine(sourcesFor(state.mode))}`;
 
       root.querySelectorAll("details[data-key]").forEach((d) => {
         if (d.dataset.key in opened) d.open = opened[d.dataset.key];
@@ -431,7 +478,8 @@
     const footer = document.createElement("footer");
     footer.className = "site";
     footer.innerHTML = `<p class="legend" aria-label="Ability timing colours">${legend.map(([p, l]) => `<span class="ph-${p}"><i></i>${l}</span>`).join("")}</p>
-      <p>Unofficial fan tool. Rules are paraphrased; check your battletome, warscrolls and the latest errata for exact wording. Your army and battle are saved in this browser only.</p>
+      <p>Unofficial fan tool. Rules are paraphrased; check the publications below for exact wording. Your army and battle are saved in this browser only.</p>
+      ${sourceList(sources)}
       <p>Warhammer, Age of Sigmar and ${esc(config.faction)} are trademarks of Games Workshop Ltd. This site is not affiliated with Games Workshop.</p>
       <p><a href="../../index.html">All faction trackers</a></p>`;
     root.after(footer);
@@ -441,7 +489,7 @@
 
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
-    seg, check, fold, card, dice, pips, history, phaseClass,
+    seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
     freshOnce, oncePanel, onceReminder, deployPanel
   };
 })();
