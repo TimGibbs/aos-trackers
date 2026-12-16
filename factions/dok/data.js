@@ -11,6 +11,7 @@ window.DOK_DATA = {
   // army ids each one covers.
   sources: [
     { name: "Battletome: Daughters of Khaine (2026)", covers: "Battle traits, blood rites, Blessings of Khaine, warscrolls, and the Champions of the Arena and Zainthar Kai Armies of Renown", where: "Printed book", for: ["battletome", "arena", "zainthar"] },
+    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "The Croneseer's Pariahs", where: "Free download from Warhammer Community", download: true, for: ["pariahs"] },
     { name: "Spearhead: Heartflayer Troupe", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
     { name: "Spearhead: Khainite Shadow Coven", covers: "Boiling Blood", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
@@ -245,6 +246,7 @@ window.DOK_DATA = {
       id: "magma-map",
       name: "Magma-Tunnel Map",
       source: "Artefact (Sparks of Aqshy)",
+      page: "General's Handbook 2026-27",
       timing: "Once per battle, your movement phase",
       effect: "Remove a friendly unit near a Place of Power and set it up near another Place of Power, away from enemy units."
     }
