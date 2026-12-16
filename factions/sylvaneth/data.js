@@ -7,6 +7,7 @@ window.FACTION_DATA = {
 
   sources: [
     { name: "Battletome: Sylvaneth (2026)", covers: "Battle traits, the creeping overgrowth, battle formations, heroic traits, artefacts, and the Lords of the Clan, Soulpod Guardians and Evergreen Hunt Armies of Renown", where: "Printed book", for: ["battletome", "lords", "soulpod", "evergreen"] },
+    { name: "Scourge of Ghyran: Sylvaneth", covers: "Wargrove of the Burgeoning and Wargrove of Everdusk battle formations, and the Treasures of the Warglade artefacts", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
     { name: "Spearhead: Bitterbark Copse", covers: "Bitterbark Copse Spearhead rules (also printed in Spearhead: Fire and Jade)", where: "Free download from Warhammer Community", download: true, for: ["bitterbark"] },
     { name: "Spearhead: Spitewing Flight", covers: "Spitewing Flight Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spitewing"] }
@@ -53,9 +54,22 @@ window.FACTION_DATA = {
     { id: "kurnoth", name: "Followers of Kurnoth", perTurn: true, ability: { id: "f-quarry", name: "Sacred Quarry", source: "Followers of Kurnoth", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit. Until the start of your next turn, add 1 to its hit rolls while it is wholly within 12\" of the enemy general or an enemy WARMASTER." } },
     { id: "clan", name: "Lords of the Clan", ability: { id: "f-titans", name: "Nature's Titans", source: "Lords of the Clan", timing: "Passive", effect: "When Endless Growth picks a friendly MONSTER, Heal (3) it instead of rolling." } },
     { id: "glade", name: "Glade Defenders", perTurn: true, ability: { id: "f-memories", name: "Memories of the Fallen", source: "Glade Defenders", timing: "Any hero phase", effect: "For each friendly SYLVANETH unit or Awakened Wyldwood destroyed in the previous turn, pick a friendly SYLVANETH unit. Add 1 to the Attacks of its melee weapons for the rest of the turn." } },
-    { id: "burgeoning", name: "Wargrove of the Burgeoning", perTurn: true, ability: { id: "f-paths", name: "Walk the Hidden Paths", source: "Wargrove of the Burgeoning", timing: "End of your turn", effect: "Pick a friendly SYLVANETH unit within 12\" of a friendly Awakened Wyldwood. Set it up again within 12\" of a different friendly Awakened Wyldwood and more than 9\" from all enemy units." } },
-    { id: "everdusk", name: "Wargrove of Everdusk", ability: { id: "f-dusk", name: "Spiteful Dusk", source: "Wargrove of Everdusk", timing: "Passive", effect: "The first time each phase an enemy unit within the creeping overgrowth uses a command, it suffers D3 mortal damage once the command has resolved." } }
+    { id: "burgeoning", name: "Wargrove of the Burgeoning", perTurn: true, ability: { id: "f-paths", name: "Walk the Hidden Paths", source: "Wargrove of the Burgeoning", timing: "End of your turn", effect: "Pick a friendly SYLVANETH unit wholly within 12\" of a friendly Awakened Wyldwood. Set it up again wholly within 12\" of another friendly Awakened Wyldwood and more than 9\" from all enemy units." } },
+    { id: "everdusk", name: "Wargrove of Everdusk", ability: { id: "f-dusk", name: "Spiteful Dusk", source: "Wargrove of Everdusk", timing: "Passive", effect: "The first time each phase an enemy unit within the creeping overgrowth uses a command, it suffers D3 mortal damage once the command has resolved (or, for a reaction, once the ability it reacted to has resolved)." } }
   ],
+
+  // Treasures of the Warglade (Scourge of Ghyran). You can take one of these
+  // instead of an artefact from the battletome. Ticked under Your army.
+  // kind: "passive" or "turn" (joins the once-per-turn list).
+  warglade: {
+    name: "Treasures of the Warglade",
+    hint: "Scourge of Ghyran artefacts, HEROES only. You can take one instead of a battletome artefact.",
+    items: [
+      { id: "glamourweave", kind: "passive", name: "Glamourweave", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Each phase, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer." },
+      { id: "acorn", kind: "passive", name: "Acorn of the Ages", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Friendly Awakened Wyldwoods wholly within 12\" of the bearer have WARD (5+)." },
+      { id: "lamentiri", kind: "turn", name: "Ranu's Lamentiri", source: "Artefact (Scourge of Ghyran)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "Make an unbinding roll of 2D6. If it beats the casting roll, the spell is unbound. Then inflict mortal damage on the caster equal to the difference, up to 6." }
+    ]
+  },
 
   // `always: true` is on for every army. The rest are ticked under Your army.
   oncePerBattle: [

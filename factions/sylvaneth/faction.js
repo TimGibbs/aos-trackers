@@ -10,6 +10,7 @@
   const MAX_TOKENS = 30;
   const MAX_WYLDWOODS = 9;
   const FORMATIONS = T.byId(DATA.formations);
+  const W = DATA.warglade;
 
   // ---------- Shared bits ----------
 
@@ -63,7 +64,8 @@
   const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]);
   const perTurnItems = (c) => {
     const f = formation(c);
-    return DATA.perTurn.concat(f && f.perTurn ? [f.ability] : []);
+    const artefacts = DATA.warglade.items.filter((x) => x.kind === "turn" && c.opb.enabled[x.id]);
+    return DATA.perTurn.concat(f && f.perTurn ? [f.ability] : [], artefacts);
   };
 
   function renderOvergrowth(c) {
@@ -95,7 +97,11 @@
       <div class="segs wrap">${DATA.formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
       ${f ? card(f.ability, { src: `${f.ability.source} · ${f.ability.timing}` }) : '<p class="hint">Pick your battle formation.</p>'}
       <h3>Once per battle</h3>
-      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>`);
+      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
+      <h3>${esc(W.name)}</h3>
+      <p class="hint">${esc(W.hint)}</p>
+      <div class="checks">${W.items.map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.kind === "turn" ? "Once per turn" : "Passive")).join("")}</div>
+      ${W.items.filter((a) => c.opb.enabled[a.id]).map((a) => card(a, { src: `${a.source} · ${a.timing}` })).join("")}`);
   }
 
   const renderRules = () =>
