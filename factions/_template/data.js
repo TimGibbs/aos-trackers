@@ -38,6 +38,15 @@ window.FACTION_DATA = {
     { id: "relic", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." }
   ],
 
+  // Optional. Rules to switch on under Your army, shown as cards (T.pickList).
+  extras: {
+    name: "Example Supplement",
+    hint: "Extra battle formations and spells from a campaign supplement.",
+    items: [
+      { id: "x-formation", name: "Example Formation", source: "Battle formation", timing: "Passive", effect: "What it does." }
+    ]
+  },
+
   // Armies of Renown need no code. Leave the list empty if there are none.
   // kind: "passive", "turn" (once per turn), "battle" (once per battle) or "other"
   // optional: true for heroic traits and artefacts

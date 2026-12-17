@@ -173,7 +173,8 @@
     fold("army", "Your army", !!bt.deploy,
       `${check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")}
       <h3>Once-per-battle abilities in my army</h3>
-      <div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>`);
+      <div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>
+      ${T.pickList(DATA.ghyran, bt)}`);
 
   function renderHistory(bt) {
     if (!bt.history.length) return "";

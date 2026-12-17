@@ -11,6 +11,7 @@ window.DOK_DATA = {
   // army ids each one covers.
   sources: [
     { name: "Battletome: Daughters of Khaine (2026)", covers: "Battle traits, blood rites, Blessings of Khaine, warscrolls, and the Champions of the Arena and Zainthar Kai Armies of Renown", where: "Printed book", for: ["battletome", "arena", "zainthar"] },
+    { name: "Scourge of Ghyran: Daughters of Khaine", covers: "Coven Zealots and Arena Veterans battle formations, the Bloodshadow Rites prayer lore, and the Bloodwrack Shrine and Krethusa the Croneseer warscrolls", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "The Croneseer's Pariahs", where: "Free download from Warhammer Community", download: true, for: ["pariahs"] },
     { name: "Spearhead: Heartflayer Troupe", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
@@ -224,6 +225,20 @@ window.DOK_DATA = {
   // Let the Blood Flow: Arena of Slaughter effects also apply within this
   // (wholly within) range of a friendly Shrine of Dark Tribute (9" in round 1 up to 21" in round 5).
   bloodFlowRange: [9, 12, 15, 18, 21],
+
+  // Scourge of Ghyran: Daughters of Khaine. Ticked under Your army and shown
+  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
+  ghyran: {
+    name: "Scourge of Ghyran",
+    hint: "Extra battle formations and the Bloodshadow Rites prayer lore. Pick a formation from here or the battletome.",
+    items: [
+      { id: "sog-zealots", name: "Higher Purpose", source: "Battle formation: Coven Zealots", timing: "Once per turn (army), end of any turn", effect: "Return D3 slain models to each friendly Daughters of Khaine AELF INFANTRY unit." },
+      { id: "sog-veterans", name: "Graceful Elusion", source: "Battle formation: Arena Veterans", timing: "Any combat phase", effect: "For the rest of the phase, friendly Daughters of Khaine AELF INFANTRY units have Ward (5+) until they have used a Fight ability." },
+      { id: "sog-scathscale", name: "Scáthscale", source: "Prayer (Bloodshadow Rites), chanting value 3", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, subtract 1 from wound rolls for combat attacks that target it. On a chanting roll of 8+, this applies instead to friendly Daughters of Khaine AELF INFANTRY units wholly within 12\" of that unit." },
+      { id: "sog-exultation", name: "Exultation of Murder", source: "Prayer (Bloodshadow Rites), chanting value 4", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, add 1 to its wound rolls for combat attacks. On a chanting roll of 9+, also add 1 to the Attacks of its melee weapons." },
+      { id: "sog-shadowstep", name: "Shadowstep", source: "Prayer (Bloodshadow Rites), chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST that hasn't been picked for this prayer this turn. It can move up to 6\", through enemy combat ranges but not ending in combat. On a chanting roll of 8+, pick a second eligible unit as well." }
+    ]
+  },
 
   // Once-per-battle abilities. Tick the ones in your army under Your army.
   oncePerBattle: [

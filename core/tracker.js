@@ -174,6 +174,18 @@
       .join("")}</div>`;
   }
 
+  // Extra rules a player can switch on under "Your army", such as a
+  // campaign supplement's battle formations. `group` is { name, hint, items }.
+  // Ticked items show as cards. The ticks live in the once-per-battle
+  // `enabled` list, so they carry over to a new battle: give items ids that
+  // don't clash with `oncePerBattle`.
+  function pickList(group, c) {
+    if (!group) return "";
+    return `<h3>${esc(group.name)}</h3>${group.hint ? `<p class="hint">${esc(group.hint)}</p>` : ""}
+      <div class="checks">${group.items.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, x.source)).join("")}</div>
+      ${group.items.filter((x) => c.opb.enabled[x.id]).map((x) => card(x, { src: abilitySrc(x) })).join("")}`;
+  }
+
   // Deployment step. The mode's state needs `deploy: true` when fresh.
   function deployPanel(items, c, mode, hint) {
     const rows = items.filter(isDeployment).map((x) => onceRow(mode, c, x)).join("");
@@ -520,6 +532,6 @@
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
-    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList
+    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList
   };
 })();

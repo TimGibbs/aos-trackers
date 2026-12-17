@@ -218,7 +218,8 @@
       <p class="hint">Only Bad Moon effects for these keywords are shown.</p>
       <div class="checks cols">${DATA.keywords.map((k) => check("kw", k.id, c.keywords[k.id], k.name, k.note)).join("")}</div>
       <h3>Once-per-battle abilities in my list</h3>
-      <div class="checks">${DATA.oncePerBattle.map((o) => check("once-enable", o.id, c.opb.enabled[o.id], o.name, o.source)).join("")}</div>`);
+      <div class="checks">${DATA.oncePerBattle.map((o) => check("once-enable", o.id, c.opb.enabled[o.id], o.name, o.source)).join("")}</div>
+      ${T.pickList(DATA.ghyran, c)}`);
 
   function renderLog(c) {
     if (!c.log.length) return "";

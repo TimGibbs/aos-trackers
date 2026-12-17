@@ -128,11 +128,12 @@
       .map((a) => check("once-enable", a.id, m.opb.enabled[a.id], a.source, `${a.name} (${a.timing.toLowerCase()})`))
       .join("");
     return fold("army", "Your army", !!m.deploy,
-      `<p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions.</p>
+      `<p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions. The Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden have no delusion, so don't tick those.</p>
       <div class="checks">${heroes}</div>
       <h3>Once-per-battle extras</h3>${extras}
       <h3>Regiments of renown</h3>
-      ${check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion.")}`);
+      ${check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion.")}
+      ${T.pickList(DATA.ghyran, m)}`);
   }
 
   function renderBattlefield(m) {
