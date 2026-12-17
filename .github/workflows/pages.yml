@@ -26,13 +26,13 @@ jobs:
       - run: npm install --no-save jsdom@26
       - run: node tools/check.mjs
 
-  deploy:
+  # Build and upload the site in its own job. Uploading and deploying in the
+  # same job intermittently fails with 'No artifacts named "github-pages"'
+  # (actions/deploy-pages#451), and a separate deploy job can be re-run alone.
+  build:
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -48,5 +48,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
