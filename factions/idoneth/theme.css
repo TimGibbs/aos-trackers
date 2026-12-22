@@ -1,0 +1,24 @@
+/* Idoneth Deepkin: deep water, pearl and coral. */
+:root {
+  --bg: #0a1216;
+  --panel: #111d23;
+  --panel-2: #182a32;
+  --border: #2b4753;
+  --text: #e4eff0;
+  --muted: #92abb1;
+  --accent: #6fcfc4;
+  --on-accent: #07171a;
+  --strong: #1f6577;
+  --strong-bright: #3a93a8;
+  --feature: #10303a;
+  --selected: #173a41;
+}
+
+/* The two tide tracks, side by side when there is room */
+.tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.tracks h3 { margin: 0 0 6px; }
+
+/* Asydrazor and spirit point counters */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
