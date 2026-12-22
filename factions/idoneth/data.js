@@ -7,9 +7,9 @@ window.FACTION_DATA = {
 
   sources: [
     { name: "Battletome: Idoneth Deepkin (2025)", covers: "The Tides of the Sea and Tides of the Storm, battle formations, heroic traits, artefacts, spell and manifestation lores, and the First Phalanx of Ionrach and Wardens of the Chorrileum Armies of Renown", where: "Printed book", for: ["battletome", "ionrach", "chorrileum"] },
-    { name: "Rules Updates, December 2026", covers: "The current Twin Tides battle trait, which is not in the printed battletome", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
+    { name: "Rules Updates, December 2026", covers: "Twin Tides, a battle trait added by errata after the battletome was printed, in its latest wording", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "Scourge of Aqshy: Idoneth Deepkin", covers: "Abyssal Dweller, Cursed Lineage and Adherent of Kir-Nadarr heroic traits, and the Ethersea Companions", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
-    { name: "Scourge of Ghyran: Idoneth Deepkin", covers: "Deep-sea Stalkers and Ethersea Predators battle formations, and the Leaders of the Raid heroic traits", where: "Free download from Warhammer Community, written for General's Handbook 2025-26 battles", download: true, for: ["battletome"] },
+    { name: "Scourge of Ghyran: Idoneth Deepkin", covers: "Deep-sea Stalkers and Ethersea Predators battle formations, and the Leaders of the Raid heroic traits", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
     { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
     { name: "Spearhead: Akhelian Tide Guard", covers: "Akhelian Tide Guard Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["tide-guard"] },
     { name: "Spearhead: Soulraid Hunt", covers: "Soulraid Hunt Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["soulraid"] }
@@ -43,7 +43,7 @@ window.FACTION_DATA = {
 
   // Once per turn (army) battle traits.
   perTurn: [
-    { id: "twin", name: "Twin Tides", source: "Battle trait", page: "Rules Updates, December 2026", timing: "Reaction: you declared an ATTACK ability for a friendly AKHELIAN unit in any shooting or combat phase", effect: "Once that attack is resolved, pick a visible friendly NAMARTI unit wholly within 12\" of the AKHELIAN unit that hasn't used an ATTACK ability this phase. It can shoot if the AKHELIAN unit shot, or fight if it fought. If it does, add 1 to the Attacks of its weapons for the rest of the phase, but it can only target enemy units the AKHELIAN unit attacked this phase." }
+    { id: "twin", name: "Twin Tides", source: "Battle trait", page: "Rules Updates, December 2026 (latest wording)", updates: [{ page: 51 }], timing: "Reaction: you declared an ATTACK ability for a friendly AKHELIAN unit in any shooting or combat phase", effect: "Once that attack is resolved, pick a visible friendly NAMARTI unit wholly within 12\" of the AKHELIAN unit that hasn't used an ATTACK ability this phase. It can shoot if the AKHELIAN unit shot, or fight if it fought. If it does, add 1 to the Attacks of its weapons for the rest of the phase, but it can only target enemy units the AKHELIAN unit attacked this phase." }
   ],
 
   // Battle formations. `perTurn` ones join the once-per-turn list.
@@ -87,7 +87,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Ghyran",
-      hint: "Written for General's Handbook 2025-26 battles, so check with your opponent. You can take one of these heroic traits instead of a battletome one. The Scourge of Ghyran battle formations are in the list above.",
+      hint: "Not current: these rules were for the General's Handbook 2025-26 season. You can take one of these heroic traits instead of a battletome one. The Scourge of Ghyran battle formations are in the list above.",
       items: [
         { id: "sog-raider", name: "Merciless Raider", source: "Heroic trait (Scourge of Ghyran)", timing: "Any combat phase", effect: "If this HERO is within 6\" of a damaged enemy unit, it can move 6\". It can pass through enemy combat ranges but must end in combat with a damaged enemy unit." },
         { id: "sog-lord", name: "Lord of Storm and Sea", source: "Heroic trait (Scourge of Ghyran)", timing: "Passive", effect: "Each time an ability returns any slain models to a friendly unit wholly within 12\" of this HERO, you can return 1 more slain model to it." },
