@@ -1,0 +1,41 @@
+/* Orruk Warclans: swamp green, Ironjawz yellow and rust. */
+:root {
+  --bg: #10140c;
+  --panel: #191f13;
+  --panel-2: #232b1a;
+  --border: #44522f;
+  --text: #f0f2e6;
+  --muted: #a9b295;
+  --accent: #f2c230;
+  --on-accent: #1a1604;
+  --strong: #4c7a24;
+  --strong-bright: #83b944;
+  --feature: #22301a;
+  --selected: #323a1c;
+}
+
+/* Heroes who can call a Waaagh! */
+.callers { display: grid; gap: 8px; margin: 10px 0; }
+.caller { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
+.caller.on { border-color: var(--accent); background: var(--selected); }
+.caller.dead { border-style: dashed; }
+.caller.dead > span { opacity: 0.5; }
+.caller > span small { display: block; color: var(--muted); }
+.caller button { margin-top: 0; }
+
+/* The roll each dirty trick of the battle round needs */
+.ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.ladder span { display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--muted); font-size: 0.85rem; text-align: center; }
+.ladder b { font-family: Georgia, serif; font-size: 1.4rem; }
+.ladder .done { opacity: 0.5; }
+.ladder .next { border-color: var(--accent); color: var(--text); }
+.ladder .next b { color: var(--accent); }
+.attempt { margin: 12px 0; padding: 10px; border: 1px solid var(--accent); border-radius: 8px; }
+.attempt h3 { margin-top: 0; }
+.attempt .segs { margin-top: 10px; }
+.attempt button { margin-top: 0; }
+
+/* Destroyed-unit counter */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
