@@ -74,7 +74,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "Brazen Mutations go on non-HERO INFANTRY or CAVALRY units, one per unit.",
+      hint: "Your army can also have one of the Brazen Mutations, on a non-HERO INFANTRY or CAVALRY unit.",
       items: [
         { id: "soa-brass", name: "Brass Flesh", source: "Brazen Mutation (Scourge of Aqshy)", timing: "Passive", effect: "Unmodified save rolls of 5+ for this unit always succeed." },
         { id: "soa-limbs", name: "Blade-limbs", source: "Brazen Mutation (Scourge of Aqshy)", timing: "Passive", effect: "When this unit uses Eruption of Fury, each unmodified hit roll of 6 inflicts an extra 3 mortal damage on each enemy unit in combat with it, instead of D3." },
@@ -128,7 +128,7 @@ window.FACTION_DATA = {
       short: "Gorechosen",
       requirement: "Up to 1 Mighty Lord of Khorne (your general if taken), plus any Slaughterpriests, Bloodsecrators, Bloodstokers, Realmgore Ritualists, Skullgrinders and Deathbringers. Bloodbound Warmongers can join regiments led by a GORECHOSEN CHAMPIONS unit. No Regiments of Renown.",
       abilities: [
-        { id: "trophies", name: "Murder-Won Trophies", kind: "battle", timing: "Deployment phase", effect: "Give a friendly GORECHOSEN CHAMPIONS HERO 1 artefact of power from this Army of Renown." },
+        { id: "trophies", name: "Murder-Won Trophies", kind: "battle", extraPicks: { count: 1, types: ["Artefact"] }, timing: "Deployment phase", effect: "Give a friendly GORECHOSEN CHAMPIONS HERO 1 artefact of power from this Army of Renown." },
         { id: "lashmaster", name: "Brutal Lashmaster", kind: "passive", timing: "Passive", effect: "When a friendly Bloodstoker uses Whipped to Fury, it can pick another friendly GORECHOSEN CHAMPIONS HERO in its combat range instead of a non-HERO BLOODBOUND unit." },
         { id: "slayers", name: "Legendary Slayers", kind: "passive", timing: "Passive", effect: "Blood-hungry weapons used by friendly GORECHOSEN CHAMPIONS units have Crit (Mortal)." },
         { id: "eye", name: "The Red God's Eye", kind: "passive", timing: "Passive", effect: "Friendly GORECHOSEN CHAMPIONS units have Ward (6+).", updates: [{ page: 36 }] },

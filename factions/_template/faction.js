@@ -18,7 +18,7 @@
       `${T.formationPick(DATA.formations, c)}
       <h3>Units</h3>
       <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
+      ${T.pickList(DATA.options, c)}`);
 
   const battletome = {
     id: "battletome",

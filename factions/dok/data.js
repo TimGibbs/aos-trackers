@@ -269,7 +269,7 @@ window.DOK_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Boons of Shadow go on non-HERO units, one per unit.",
+      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Boons of Shadow, on a non-HERO unit.",
       items: [
         { id: "soa-manifested", name: "Murder Manifested", source: "Heroic trait (Scourge of Aqshy)", timing: "Reaction: this HERO used Activate Place of Power", effect: "Use this instead of the Place of Power's own effect. Roll a dice. On a 1, this HERO suffers D3 mortal damage. On a 2+, if you have no Avatar of Khaine on the battlefield, set one up wholly within 12\" of this HERO, visible to them and more than 9\" from all enemy units." },
         { id: "soa-loyal", kind: "battle", name: "Loyal Unto Death", source: "Heroic trait (Scourge of Aqshy)", timing: "Deployment phase", effect: "Pick another friendly DAUGHTERS OF KHAINE HERO with at least as much Health as this one. For the rest of the battle, if that HERO would be destroyed while this one is within its combat range, it isn't: the remaining damage has no effect and you Heal (D3) it, then this HERO is destroyed instead." },
@@ -359,7 +359,7 @@ window.DOK_DATA = {
     // per battle. Ticked ones show as cards.
     enhancements: {
       name: "Heartflayer Troupe extras",
-      hint: "Tick the regiment ability and the enhancement you took. Your general has one enhancement.",
+      hint: "Tick the regiment ability and the enhancement you took. Your general has one enhancement: the Flask of Shademist unless you tick another.",
       items: [
         { id: "blessing", holder: false, name: "Blessing of Khaine", source: "Regiment ability", timing: "Once per turn, any combat phase", effect: "Pick a friendly unit, other than your general, wholly within 12\" of your general. Add 1 to its ward rolls this phase." },
         { id: "bathed", name: "Bathed in Blood", source: "Enhancement", timing: "Passive", effect: "Each time your general slays a model, Heal (1) your general." },

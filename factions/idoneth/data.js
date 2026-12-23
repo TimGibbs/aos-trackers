@@ -77,7 +77,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Ethersea Companions go on non-HERO units, one per unit.",
+      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Ethersea Companions, on a non-HERO unit.",
       items: [
         { id: "soa-dweller", kind: "battle", name: "Abyssal Dweller", source: "Heroic trait (Scourge of Aqshy)", timing: "Any hero phase", effect: "Pick an objective within 18\" of this HERO. For the rest of the battle, enemy units can't use RUN, RETREAT or CHARGE abilities while they are contesting it.", updates: [{ page: 32 }] },
         { id: "soa-lineage", name: "Cursed Lineage", source: "Heroic trait (Scourge of Aqshy)", timing: "End of your turn", effect: "Pick a visible enemy unit within 12\" of this HERO and roll dice equal to your opponent's fury level. Each 3+ inflicts 1 mortal damage on it." },

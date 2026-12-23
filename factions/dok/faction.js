@@ -179,7 +179,7 @@
       ${check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")}
       <h3>Once-per-battle abilities in my army</h3>
       <div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${DATA.options.map((g) => T.pickList(g, bt)).join("")}`);
+      ${T.pickList(DATA.options, bt)}`);
 
   function renderHistory(bt) {
     if (!bt.history.length) return "";
@@ -375,6 +375,10 @@
     return Math.min(DATA.spearhead.rites.length, Math.max(sp.round, fromEpiphany));
   }
 
+  // Your general has one enhancement: the Flask, unless you tick another.
+  const spearheadOnce = (sp) =>
+    DATA.spearhead.oncePerBattle.filter((x) => x.id !== "shademist" || !T.pickedOf([DATA.spearhead.enhancements], "Enhancement", sp));
+
   const spearhead = {
     id: "spearhead",
     slot: "sp",
@@ -395,7 +399,7 @@
     render(sp) {
       const S = DATA.spearhead;
       const army = T.fold("army", "Your Spearhead", !!sp.deploy, T.pickList(S.enhancements, sp));
-      if (sp.deploy) return T.deployPanel(S.oncePerBattle, sp, spearhead, `Set up your ${S.name}.`) + army;
+      if (sp.deploy) return T.deployPanel(spearheadOnce(sp), sp, spearhead, `Set up your ${S.name}.`) + army;
       const level = spearheadLevel(sp);
       const rounds = [];
       for (let r = 1; r <= T.ROUNDS; r++) rounds.push(seg("sp-round", r, `Round ${r}`, sp.round === r));
@@ -422,7 +426,7 @@
           <button class="small" data-action="epiphany" ${canEpiphany ? "" : "disabled"}>Use Murderous Epiphany now</button>
           ${sp.epiphanyRound != null ? `<p class="footnote">Murderous Epiphany used in round ${sp.epiphanyRound}.</p>` : ""}
         </section>
-        ${T.oncePanel(S.oncePerBattle, sp, spearhead)}${army}`;
+        ${T.oncePanel(spearheadOnce(sp), sp, spearhead)}${army}`;
     },
     actions: {
       "sp-round"(sp, el) {

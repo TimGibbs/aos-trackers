@@ -136,7 +136,7 @@
       <h3>Once-per-battle extras</h3>${extras}
       <h3>Regiments of renown</h3>
       ${check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion.")}
-      ${DATA.options.map((g) => T.pickList(g, m)).join("")}`);
+      ${T.pickList(DATA.options, m)}`);
   }
 
   function renderBattlefield(m) {
@@ -253,7 +253,9 @@
     return { outcome: "change", options: options.filter((d) => d.id !== prev.delusion) };
   }
 
-  const spearheadOnce = (s) => [LUCID].concat(T.pickedRules([DATA.spearhead.enhancements], "battle", s));
+  // Your general has one enhancement: Almost Lucid, unless you tick another.
+  const hasLucid = (s) => !T.pickedOf([DATA.spearhead.enhancements], "Enhancement", s);
+  const spearheadOnce = (s) => (hasLucid(s) ? [LUCID] : []).concat(T.pickedRules([DATA.spearhead.enhancements], "battle", s));
 
   function renderSpearheadTurn(s) {
     const n = s.history.length + 1;
@@ -264,8 +266,8 @@
     let body = prev ? `<h3>1. Roll a D6</h3>${T.dice("roll", "random-roll", s.pending.roll)}` : "";
     if (prev && s.pending.roll != null) {
       if (s.pending.rerolledFrom != null) body += `<p class="hint">Re-rolled from ${s.pending.rerolledFrom} with Almost Lucid.</p>`;
-      else if (s.lucidUsed) body += '<p class="hint">Almost Lucid has been used this battle.</p>';
-      else if (!T.silenced(LUCID, s)) body += '<button class="secondary" data-action="lucid">Use Almost Lucid (re-roll, once per battle)</button>';
+      else if (hasLucid(s) && s.lucidUsed) body += '<p class="hint">Almost Lucid has been used this battle.</p>';
+      else if (hasLucid(s) && !T.silenced(LUCID, s)) body += '<button class="secondary" data-action="lucid">Use Almost Lucid (re-roll, once per battle)</button>';
     }
     body += renderChoice(spearheadChoice(s), s.selected, prev ? 2 : 1, prev ? "Lock in for this round" : "Lock in for round 1");
     return `<section class="panel turn">

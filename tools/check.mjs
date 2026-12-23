@@ -59,6 +59,7 @@ for (const f of factions) {
       const text = w.document.getElementById("app").textContent;
       const bad = text.match(/undefined|NaN|\[object/);
       if (bad) errors.push(`"${bad[0]}" on the page after ${el.dataset.action}`);
+      if (w.document.querySelector("#app .over-limit")) errors.push(`too many enhancements of one type after ${el.dataset.action}`);
     }
     // Reload from the save: the page must come back the same.
     const store = Object.fromEntries(Object.keys(w.localStorage).map((k) => [k, w.localStorage.getItem(k)]));
