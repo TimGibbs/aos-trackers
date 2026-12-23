@@ -1,0 +1,39 @@
+/* Lumineth Realm-lords: twilight blue, white steel and sunmetal. */
+:root {
+  --bg: #0e1320;
+  --panel: #161d2e;
+  --panel-2: #1f293e;
+  --border: #3a4a69;
+  --text: #eef1f7;
+  --muted: #a0acc3;
+  --accent: #f0cf7a;
+  --on-accent: #1a1608;
+  --strong: #2f5f9e;
+  --strong-bright: #5b93d6;
+  --feature: #1a2947;
+  --selected: #2a3350;
+}
+
+/* The runes on the battle scripture */
+.runes { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; margin: 10px 0; }
+.rune { display: flex; flex-direction: column; align-items: center; padding: 6px 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); color: var(--muted); font-size: 0.85rem; text-align: center; }
+.rune b { font-family: Georgia, serif; font-size: 1.4rem; }
+.rune.on { border-color: var(--accent); color: var(--text); }
+.rune.on b { color: var(--accent); }
+
+/* A rune's enhanced effects: the ones switched on are lit */
+.enhanced { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.enhanced li { padding-left: 10px; border-left: 3px solid var(--border); font-size: 0.92rem; color: var(--muted); }
+.enhanced li.on { border-left-color: var(--accent); color: var(--text); }
+.enhanced small { display: block; }
+
+.scribe { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.scribe h3 { margin-top: 0; }
+
+/* Rune library of the Aelementiri Conclave */
+.library { display: grid; gap: 10px; margin-top: 10px; }
+.library .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+.library .row > span small { display: block; color: var(--muted); }
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
