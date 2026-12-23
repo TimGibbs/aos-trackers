@@ -49,7 +49,7 @@
       <span class="tag">Active Blessings of Khaine</span>
       ${active.length
         ? `<div class="options">${active.map((b) => card(b)).join("")}</div>`
-        : '<p class="muted">No blessings active yet. Perform a blood rite, then activate a blessing at the end of the turn.</p>'}
+        : '<p class="muted">No blessings active yet.<span class="explain"> Perform a blood rite, then activate a blessing at the end of the turn.</span></p>'}
       <p class="footnote">${notes.join("<br>")}</p>
     </section>`;
   }
@@ -116,7 +116,7 @@
         : '<p class="hint">This hero has no Exalted ability in the tracker.</p>'}
       ${check("honoured", "honoured", bt.anointed.honoured, "Has Honoured Among Sects", "Heroic trait: while anointed, all blessings apply to this hero as if active.")}
       <button class="danger" data-action="anointed-slain" ${bt.finished ? "disabled" : ""}>Anointed hero destroyed</button>
-      <p class="footnote">Logs a blood rite for this turn and lets you anoint a successor (Bloody Succession).</p>
+      <p class="footnote explain">Logs a blood rite for this turn and lets you anoint a successor (Bloody Succession).</p>
       ${past}
     </section>`;
   }
@@ -142,12 +142,12 @@
     const inactive = inactiveBlessings(bt);
     let blessings;
     if (!cur.rites.length) {
-      blessings = '<p class="hint">Perform at least one blood rite this turn to activate a blessing at the end of it.</p>';
+      blessings = '<p class="hint status">Perform at least one blood rite this turn to activate a blessing at the end of it.</p>';
     } else if (!inactive.length) {
-      blessings = '<p class="hint">All seven blessings are already active.</p>';
+      blessings = '<p class="hint status">All seven blessings are already active.</p>';
     } else {
       const two = maxPicks(bt) === 2;
-      blessings = `<p class="hint">Pick ${two ? "up to two blessings that are" : "one blessing that is"} not already active.</p>
+      blessings = `<p class="hint status">Pick ${two ? "up to two blessings that are" : "one blessing that is"} not already active.</p>
         ${bt.options.bloodHags ? check("hag", "hag", cur.hagOffering, "Crimson Offerings", "A Blood Hags unit's combat attacks destroyed an enemy unit this turn: pick two blessings instead of one.") : ""}
         <div class="options">${inactive.map((b) => card(b, { select: "pick", selected: cur.picks.includes(b.id) })).join("")}</div>`;
     }
@@ -310,7 +310,7 @@
         <span class="count">${c.arena}</span><span class="muted">units destroyed</span>
         <button class="small" data-action="arena" data-value="1" aria-label="One more destroyed unit">+</button>
       </div>
-      <ul class="ladder">${DATA.arena.map((a) => `<li class="${c.arena >= a.at ? "on" : ""}"><span class="badge">${a.at}</span> ${esc(a.effect)}</li>`).join("")}</ul>
+      <ul class="ladder">${DATA.arena.map((a) => `<li class="${c.arena >= a.at ? "on" : ""}"><span class="badge">${a.at}</span> <span class="explain">${esc(a.effect)}</span></li>`).join("")}</ul>
       <p class="footnote">Let the Blood Flow: ${c.turn ? "this round" : "in battle round 1"} the effects also apply to Champions wholly within <strong>${range}"</strong> of a friendly Shrine of Dark Tribute.</p>
     </section>`;
   }

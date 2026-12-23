@@ -10,6 +10,8 @@
   const DOWNLOADS = "https://www.warhammer-community.com/en-gb/downloads/warhammer-age-of-sigmar/";
   const TURNS = ROUNDS * 2;
   const UNDO_LIMIT = 50;
+  // One setting for every tracker: they share this browser's storage.
+  const COMPACT_KEY = "aos-trackers-compact";
 
   // ---------- Small helpers ----------
 
@@ -50,6 +52,17 @@
   function phaseClass(x) {
     const p = phaseOf(x);
     return p ? ` ph ph-${p}` : "";
+  }
+
+  // ---------- Compact mode ----------
+
+  // Compact mode leaves only what is tracked. The `compact` class on the page
+  // hides the rules text (see the end of tracker.css); everything stays in
+  // the HTML. `compact` is only for labels that get shorter.
+  let compact = false;
+  function setCompact(on) {
+    compact = on;
+    document.documentElement.classList.toggle("compact", on);
   }
 
   // ---------- Official changes to a single rule ----------
@@ -128,7 +141,7 @@
     if (!x.holder) return "";
     const dead = holderDead(x, c);
     return `<div class="holder">${dead ? `<span class="tag">Holder dead</span>${x.whenDead ? `<small>${esc(x.whenDead)}</small>` : ""}` : ""}
-      <button class="small" data-action="holder-dead" data-id="${esc(x.id)}" aria-label="${dead ? `Bring back the holder of ${esc(x.name)}` : `Mark the holder of ${esc(x.name)} as dead`}">${dead ? "Holder is back" : "Mark holder dead"}</button>
+      <button class="small${dead ? " active" : ""}" data-action="holder-dead" data-id="${esc(x.id)}" aria-label="${dead ? `Bring back the holder of ${esc(x.name)}` : `Mark the holder of ${esc(x.name)} as dead`}">${compact ? "Dead" : dead ? "Holder is back" : "Mark holder dead"}</button>
     </div>`;
   }
 
@@ -146,7 +159,7 @@
       <button class="opb-toggle" data-action="${action}" data-id="${esc(x.id)}" aria-pressed="${!!used}"${off ? " disabled" : ""}>${esc(off && !used ? "Silenced" : label)}</button>
       <div class="opb-body">
         <div class="opb-name">${esc(x.name)}</div>
-        <div class="opb-meta">${esc(meta)}</div>
+        <div class="opb-meta">${esc(compact ? x.timing : meta)}</div>
         ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}${ruleRef(x)}${holderToggle(x, c)}
       </div>
     </div>`;
@@ -188,6 +201,7 @@
   }
 
   function oncePanel(items, c, mode) {
+    if (compact && !items.length) return "";
     const left = items.filter((x) => isLeft(mode, c, x)).length;
     return fold("once", `Once per battle <small class="count">${left} of ${items.length} left</small>`, true,
       `<p class="hint">Tap an ability to mark it used. It records the turn you used it in.</p>
@@ -363,7 +377,9 @@
     const once = abilities.filter((x) => x.kind === "battle");
     const now = abilities.filter((x) => armyRounds(x) && armyRounds(x).includes(round));
 
-    const header = `<section class="feature">
+    // The picker already names the army, so compact mode only needs this
+    // panel for the rules of the current battle round.
+    const header = `<section class="feature${now.length ? "" : " explain"}">
       <h2>${esc(army.name)}</h2>
       <p class="hint">${esc(army.requirement)}</p>
       <p class="army-note">${esc(config.armyNote)}</p>
@@ -485,6 +501,7 @@
       }
     }
 
+    setCompact(read(COMPACT_KEY) === true);
     const saved = read(config.key);
     let state = upgrade(saved && typeof saved === "object" ? saved : {});
     const savedUndo = read(undoKey);
@@ -582,6 +599,15 @@
       if (name === "mode") return setMode(el.dataset.value);
       if (name === "army-pick" || name === "mode-pick") return setMode(el.value);
       if (name === "new") return newBattle();
+      if (name === "compact") {
+        setCompact(!compact);
+        try {
+          localStorage.setItem(COMPACT_KEY, JSON.stringify(compact));
+        } catch (e) {
+          /* storage full or blocked: it lasts until the page is closed */
+        }
+        return render();
+      }
       if (name === "undo") {
         if (!undoStack.length) return;
         state = upgrade(JSON.parse(undoStack.pop()));
@@ -619,6 +645,7 @@
         <div class="segs">
           <button class="small" data-action="undo" ${undoStack.length ? "" : "disabled"}>Undo</button>
           <button class="small" data-action="new">New battle</button>
+          <button class="small seg${compact ? " active" : ""}" data-action="compact" aria-pressed="${compact}">Compact</button>
         </div>
       </div>${army
         ? `<label class="army-pick">Army of Renown

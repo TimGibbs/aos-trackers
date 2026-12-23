@@ -133,7 +133,7 @@
          ${extra.length
            ? `<div class="options">${extra.map((e) => effectCard(e, { when: "Lurid Light" })).join("")}</div>`
            : '<p class="muted">Every effect for your army is already active this round.</p>'}
-         <p class="footnote">${esc(m.stats)}<br>${esc(m.weapon)}</p>`
+         <p class="footnote explain">${esc(m.stats)}<br>${esc(m.weapon)}</p>`
       : `<p class="hint">${esc(m.summon)} ${esc(m.ability)}: ${esc(m.effect)}</p>`;
     return `<section class="panel${c.malevolent ? " lurid" : ""}${passive}">
       <h2>${esc(m.name)} <small>manifestation</small></h2>
@@ -375,7 +375,7 @@
       } else if (e.id === "brew") {
         detail += s.round
           ? `<p class="big-stat">Ward (${esc(SP.fungusBrew.wards[s.round])}) <small>this round</small></p>`
-          : '<p class="footnote">Ward (4+) in round 1, (5+) in round 2, (6+) in rounds 3 and 4.</p>';
+          : '<p class="footnote explain">Ward (4+) in round 1, (5+) in round 2, (6+) in rounds 3 and 4.</p>';
       } else if (e.id === "nightshade") {
         detail += `<p class="hint">${esc(SP.nightshade.effect)}</p>` +
           (!s.round
@@ -432,7 +432,7 @@
       ? `<div class="moon-now">${moonSvg("grinnin", 72)}<div><p class="face-name">${lit === "friendly" ? "Your territory" : "Enemy territory"}</p>
           <p class="footnote">${s.round <= 2 ? `Switches to ${lit === "friendly" ? "enemy" : "your"} territory in round 3.` : "Lit for the rest of the battle."}</p></div></div>
          <div class="options">${L.effects.map((e) => `<div class="card${passive}"><div class="card-head"><span class="card-name">${esc(e.name)}</span></div><p class="card-effect">${esc(e.effect)}</p></div>`).join("")}</div>
-         <p class="footnote">${esc(L.note)} <button class="link" data-action="sp-lit" data-value="">change</button></p>`
+         <p class="footnote"><span class="explain">${esc(L.note)} </span><button class="link" data-action="sp-lit" data-value="">change</button></p>`
       : `<p class="hint">${esc(L.rule)}</p>
          <div class="segs">${seg("sp-lit", "friendly", "Light my territory", false)}${seg("sp-lit", "enemy", "Light enemy territory", false)}</div>`;
 

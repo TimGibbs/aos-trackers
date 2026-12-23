@@ -55,6 +55,8 @@ A rule that belongs to one unit gets a "Mark holder dead" button, which silences
 
 Any rule in `data.js` can have `page` (where it is printed, such as "Battletome: Gloomspite Gitz p. 72") and `updates`, a list of `{ page, faq }` for each errata or FAQ entry in the Rules Updates that changes it. `card()` and the once-per-battle list show them; a faction's own panels show them with `T.ruleRef(rule)`. Keep the effect text paraphrasing the latest wording.
 
+The Compact button hides the rules text on every tracker, leaving only what is tracked. The setting is shared by all the factions. The core hides effects, `.hint` lines, errata notes, the notes under ticks, and the reference panels. In a faction's own panels, add `explain` to any other text that only explains a rule, and `status` to a `.hint` that says something about the battle so far, so that it stays.
+
 An action runs when its `data-action` control is tapped or changed. A `<form data-action="...">` runs its action when submitted, and the action reads the fields from `el.elements`. `form.inline` lays out a dropdown and its button on one line.
 
 ## Run it locally

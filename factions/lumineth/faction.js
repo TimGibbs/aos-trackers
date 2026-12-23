@@ -85,7 +85,7 @@
       .map((e) => {
         const on = enhancedOn(list, e);
         const need = e.unique ? `${e.unique} unique runes (${uniqueIn(list)} now)` : RUNES[e.with].name;
-        return `<li class="${on ? "on" : ""}"><small>${on ? "On" : "Needs"}: ${esc(need)}</small>${esc(e.effect)}</li>`;
+        return `<li class="${on ? "on" : ""}"><small>${on ? "On" : "Needs"}: ${esc(need)}</small><span class="explain">${esc(e.effect)}</span></li>`;
       })
       .join("")}</ul>`;
     return card({ name: fullName(x.id), effect: x.effect, updates: x.updates }, Object.assign({}, opts, { src: targets, extra: enhanced + (opts.extra || "") }));
@@ -151,7 +151,7 @@
         .map((x) => {
           const off = x.id === blocked;
           const button = !round ? ""
-            : off ? '<p class="hint">Taken by your Scholar of the Sigils.</p>'
+            : off ? '<p class="hint status">Taken by your Scholar of the Sigils.</p>'
             : `<button class="primary" data-action="depict" data-id="${esc(x.id)}">Depict ${esc(x.name)}</button>`;
           return runeCard(c, x, list.concat({ rune: x.id }), { cls: off ? "dim" : "", extra: button });
         })
@@ -162,7 +162,7 @@
         <h2>${esc(title)}</h2>
         <p class="hint">${esc(DATA.runesHint)}</p>
         ${round ? `${runeTiles(DATA.runes, (id) => countOf(list, id))}
-          <p class="footnote">${esc(plural(uniqueIn(list), "unique rune"))} on your scripture. Some warscrolls count extra runes for units near them, so check those too.</p>` : ""}
+          <p class="footnote">${esc(plural(uniqueIn(list), "unique rune"))} on your scripture.<span class="explain"> Some warscrolls count extra runes for units near them, so check those too.</span></p>` : ""}
         ${body}
         ${round ? scribePanel(c, list) : ""}
         ${scholarPanel(c)}

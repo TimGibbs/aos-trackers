@@ -44,7 +44,7 @@ for (const f of factions) {
     for (let i = 0; i < TAPS && !errors.length; i++) {
       const els = [...w.document.querySelectorAll("#app [data-action]:not([disabled])")];
       // Mostly play on; only now and then undo, restart or switch mode.
-      const play = els.filter((x) => !["undo", "undo-turn", "new", "mode", "army-pick", "mode-pick"].includes(x.dataset.action));
+      const play = els.filter((x) => !["compact", "undo", "undo-turn", "new", "mode", "army-pick", "mode-pick"].includes(x.dataset.action));
       const from = play.length && random() < 0.92 ? play : els;
       const el = from[Math.floor(random() * from.length)];
       seen.add(el.dataset.action);
@@ -65,6 +65,7 @@ for (const f of factions) {
     const store = Object.fromEntries(Object.keys(w.localStorage).map((k) => [k, w.localStorage.getItem(k)]));
     if (!Object.keys(store).length) errors.push("nothing was saved");
     for (const k of Object.keys(store)) {
+      if (k === "aos-trackers-compact") continue; // shared on purpose
       if (keys.has(k)) errors.push(`save name ${k} is also used by ${keys.get(k)}`);
       keys.set(k, f);
     }

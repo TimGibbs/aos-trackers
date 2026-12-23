@@ -65,7 +65,7 @@
     const round = T.roundOf(c.turn);
     const used = tideIn(c, round);
     const f = T.formationOf(DATA.formations, c);
-    const note = x.id === "unpredictable" && f && f.tideNote ? `<p class="footnote">${esc(f.tideNote)}</p>` : "";
+    const note = x.id === "unpredictable" && f && f.tideNote ? `<p class="footnote explain">${esc(f.tideNote)}</p>` : "";
     if (!c.deploy && used && used.id === x.id) {
       return card(x, {
         src: x.timing,
@@ -82,7 +82,7 @@
     return card(x, {
       src: x.timing,
       cls: c.deploy || (open && !used) ? "" : "dim",
-      extra: `${note}${open && !used ? `<button class="primary" data-action="tide" data-id="${esc(x.id)}">Use this tide</button>` : ""}${why ? `<p class="hint">${esc(why)}</p>` : ""}`
+      extra: `${note}${open && !used ? `<button class="primary" data-action="tide" data-id="${esc(x.id)}">Use this tide</button>` : ""}${why ? `<p class="hint status">${esc(why)}</p>` : ""}`
     });
   }
 
