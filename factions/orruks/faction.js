@@ -116,14 +116,13 @@
         : "No heroes left to call a Waaagh!";
       const row = (h) => {
         const name = heroName(c, h);
-        const note = h.dead ? "Dead" : h.used ? `Called a Waaagh! · ${T.turnLabel(h.used)}` : "Can call a Waaagh!";
         const call = c.deploy ? ""
-          : h.used ? `<button class="small" data-action="uncall" data-id="${h.n}" aria-label="Take back the Waaagh! of ${esc(name)}">Take back</button>`
-          : `<button class="small${now || h.dead ? "" : " primary"}" data-action="call" data-id="${h.n}" ${now || h.dead ? "disabled" : ""} aria-label="${esc(name)} calls a Waaagh!">Waaagh!</button>`;
+          : h.used ? `<button class="small active" data-action="uncall" data-id="${h.n}" aria-label="${esc(name)} called a Waaagh! in ${T.turnLabel(h.used)}. Take it back">${T.turnLabel(h.used)}</button>`
+          : `<button class="small${now || h.dead ? "" : " ready"}" data-action="call" data-id="${h.n}" ${now || h.dead ? "disabled" : ""} aria-label="${esc(name)} calls a Waaagh!">Waaagh!</button>`;
         const other = c.deploy
           ? `<button class="small" data-action="hero-remove" data-id="${h.n}" aria-label="Remove ${esc(name)}">Remove</button>`
-          : `<button class="small" data-action="hero-dead" data-id="${h.n}" aria-label="${h.dead ? "Bring back" : "Mark as dead"}: ${esc(name)}">${h.dead ? "Is back" : "Mark dead"}</button>`;
-        return `<div class="caller${now === h ? " on" : ""}${h.dead ? " dead" : ""}"><span><strong>${esc(name)}</strong><small>${esc(note)}</small></span><div class="segs">${call}${other}</div></div>`;
+          : `<button class="small${h.dead ? " active" : ""}" data-action="hero-dead" data-id="${h.n}" aria-pressed="${h.dead}" aria-label="${esc(name)} is dead">Dead</button>`;
+        return `<div class="caller${now === h ? " on" : ""}${h.dead ? " dead" : ""}"><strong>${esc(name)}</strong>${call}${other}</div>`;
       };
       const horn = now && active(c, "soa-horn")
         ? `<p class="footnote">If ${esc(heroName(c, now))} holds the Horn of Shattatusk, also add 1 to the Attacks of Companion weapons within that range.</p>` : "";

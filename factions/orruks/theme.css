@@ -14,14 +14,16 @@
   --selected: #323a1c;
 }
 
-/* Heroes who can call a Waaagh! */
-.callers { display: grid; gap: 8px; margin: 10px 0; }
-.caller { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-2); }
-.caller.on { border-color: var(--accent); background: var(--selected); }
-.caller.dead { border-style: dashed; }
-.caller.dead > span { opacity: 0.5; }
-.caller > span small { display: block; color: var(--muted); }
-.caller button { margin-top: 0; }
+/* Heroes who can call a Waaagh!: name, Waaagh! and dead on one line each */
+.callers { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.caller { display: grid; grid-template-columns: 1fr 88px 60px; align-items: center; gap: 6px; padding: 5px 0; border-top: 1px solid var(--border); }
+.caller > :last-child:nth-child(2) { grid-column: 2 / 4; } /* only Remove, before the battle */
+.caller strong { font-size: 0.95rem; line-height: 1.2; }
+.caller.on strong { color: var(--accent); }
+.caller.dead strong { color: var(--muted); text-decoration: line-through; }
+.caller button { min-height: 38px; padding: 4px; }
+.caller .ready { background: var(--strong); border-color: var(--strong-bright); font-weight: 700; }
+.caller .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
 
 /* The roll each dirty trick of the battle round needs */
 .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
