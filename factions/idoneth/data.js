@@ -10,7 +10,7 @@ window.FACTION_DATA = {
     { name: "Rules Updates, December 2026", covers: "Twin Tides, a battle trait added by errata after the battletome was printed, in its latest wording", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "Scourge of Aqshy: Idoneth Deepkin", covers: "Abyssal Dweller, Cursed Lineage and Adherent of Kir-Nadarr heroic traits, and the Ethersea Companions", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
     { name: "Scourge of Ghyran: Idoneth Deepkin", covers: "Deep-sea Stalkers and Ethersea Predators battle formations, and the Leaders of the Raid heroic traits", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
-    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
+    { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Spearhead: Akhelian Tide Guard", covers: "Akhelian Tide Guard Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["tide-guard"] },
     { name: "Spearhead: Soulraid Hunt", covers: "Soulraid Hunt Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["soulraid"] }
   ],
@@ -53,8 +53,8 @@ window.FACTION_DATA = {
     { id: "beastmasters", name: "Akhelian Beastmasters", ability: { id: "f-beastmasters", name: "Akhelian Beastmasters", source: "Battle formation", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks made with Companion weapons by friendly AKHELIAN units." } },
     // `tideNote` is shown on Unpredictable Tide while this formation is picked.
     { id: "ambushers", name: "Soul-raid Ambushers", tideNote: "Soul-raid Ambushers: pick up to 2 units instead of 1.", ability: { id: "f-ambushers", name: "Fade Like Mist", source: "Soul-raid Ambushers", timing: "Passive", effect: "When you use Unpredictable Tide, you can pick up to 2 units instead of 1." } },
-    { id: "stalkers", name: "Deep-sea Stalkers", ability: { id: "f-stalkers", name: "Outflank the Enemy", source: "Deep-sea Stalkers (Scourge of Ghyran)", timing: "Passive", effect: "While a friendly IDONETH DEEPKIN unit is wholly within 9\" of a battlefield edge, add 2\" to its Move and, if it hasn't charged this turn, subtract 1 from hit rolls for attacks that target it." } },
-    { id: "predators", name: "Ethersea Predators", perTurn: true, ability: { id: "f-predators", name: "Blood in the Water", source: "Ethersea Predators (Scourge of Ghyran)", timing: "End of any turn, 1 command point", effect: "If any units, yours or the enemy's, were destroyed this turn, pick a destroyed friendly Akhelian Allopex unit. Set up an identical replacement wholly within 9\" of a battlefield edge and more than 9\" from all enemy units." } }
+    { id: "stalkers", name: "Deep-sea Stalkers", ability: { id: "f-stalkers", name: "Outflank the Enemy", source: "Deep-sea Stalkers (Scourge of Ghyran, not current)", timing: "Passive", effect: "While a friendly IDONETH DEEPKIN unit is wholly within 9\" of a battlefield edge, add 2\" to its Move and, if it hasn't charged this turn, subtract 1 from hit rolls for attacks that target it." } },
+    { id: "predators", name: "Ethersea Predators", perTurn: true, ability: { id: "f-predators", name: "Blood in the Water", source: "Ethersea Predators (Scourge of Ghyran, not current)", timing: "End of any turn, 1 command point", effect: "If any units, yours or the enemy's, were destroyed this turn, pick a destroyed friendly Akhelian Allopex unit. Set up an identical replacement wholly within 9\" of a battlefield edge and more than 9\" from all enemy units." } }
   ],
 
   // Options ticked under Your army. Ticked ones show as cards, and those with
@@ -70,7 +70,9 @@ window.FACTION_DATA = {
         { id: "cythai", name: "Armour of the Cythai", source: "Artefact", timing: "Passive", effect: "If the bearer hasn't charged this turn, subtract 1 from hit rolls for attacks made by enemy units in combat with it." },
         { id: "lifekelp", name: "Lifekelp Pod", source: "Artefact", timing: "Any movement phase", effect: "Heal (D3) each friendly IDONETH DEEPKIN CAVALRY unit within the bearer's combat range." },
         { id: "dritchleech", name: "Dritchleech", source: "Artefact", timing: "Passive", effect: "Subtract 1 from casting rolls for enemy WIZARDS within 18\" of the bearer. Each time one of them fails to cast a spell, Heal (1) the bearer." },
-        { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", page: "General's Handbook 2026-27", timing: "Your movement phase", effect: "The bearer, near a Place of Power, can move a nearby friendly unit that is not in combat to another Place of Power, away from enemy units." }
+        { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
+        { id: "tinderbox", name: "Tinderbox Charge", source: "Artefact (Sparks of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible Place of Power within 12\" of the bearer. Each unit within 3\" of it, yours and theirs, suffers D3 mortal damage. It can't be picked for Activate Place of Power until the start of your next turn.", page: "General's Handbook 2026-27" },
+        { id: "rage-runes", name: "Rage Runes", source: "Artefact (Sparks of Aqshy)", timing: "End of any turn, up to 3 rage dice", effect: "Pick an enemy unit in combat with the bearer, and another friendly unit out of combat that hasn't used Eruption of Fury this phase. Spend up to 3 rage dice and make that many attacks against the enemy unit with one of the friendly unit's ranged weapons. They can't score critical hits. Each unmodified hit roll of 6 also inflicts D3 mortal damage on each enemy unit within 3\" of the target and raises your opponent's fury level by 1 (to a maximum of 7). Each unmodified hit roll of 1 inflicts D3 mortal damage, with no ward rolls, on each friendly unit in combat with the target. The friendly unit can't use Eruption of Fury for the rest of the phase.", page: "General's Handbook 2026-27" }
       ]
     },
     {
@@ -98,10 +100,20 @@ window.FACTION_DATA = {
 
   // Spell and manifestation lores, shown for reference.
   lores: [
-    { id: "steed", name: "Steed of Tides", source: "Lore of the Deeps · casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly IDONETH DEEPKIN unit wholly within 12\" of the caster that is not in combat. Remove it and set it up again more than 9\" from all enemy units." },
-    { id: "counter", name: "Counter-Current", source: "Lore of the Deeps · casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, halve its run and charge rolls." },
-    { id: "pressure", name: "Pressure of the Deep", source: "Lore of the Deeps · casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster and roll a dice for each model in it. Each 5+ inflicts 1 mortal damage." },
-    { id: "incarnate", name: "Summon Incarnate of the Deep", source: "Lore of the Abyss · casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 51 }, { page: 52, faq: true }] }
+    {
+      name: "Lore of the Deeps",
+      items: [
+        { id: "steed", name: "Steed of Tides", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly IDONETH DEEPKIN unit wholly within 12\" of the caster that is not in combat. Remove it and set it up again more than 9\" from all enemy units." },
+        { id: "counter", name: "Counter-Current", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, halve its run and charge rolls." },
+        { id: "pressure", name: "Pressure of the Deep", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster and roll a dice for each model in it. Each 5+ inflicts 1 mortal damage." }
+      ]
+    },
+    {
+      name: "Lore of the Abyss",
+      items: [
+        { id: "incarnate", name: "Summon Incarnate of the Deep", source: "Manifestation · casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 51 }, { page: 52, faq: true }] }
+      ]
+    }
   ],
 
   // Armies of Renown. kind: "passive", "turn", "battle" or "other".
@@ -165,8 +177,8 @@ window.FACTION_DATA = {
       name: "Akhelian Tide Guard",
       once: [
         { id: "imperative", round: 3, name: "Royal Imperative", source: "Battle trait", timing: "Any combat phase, battle round 3 only", effect: "Pick one for the rest of the battle round: friendly units have STRIKE-FIRST (Into Them!), or friendly units' melee weapons have Crit (Mortal) (Strike Sure)." },
-        { id: "tg-blast", name: "Biovoltaic Blast", source: "Akhelian Morrsarr Guard", timing: "Any charge phase", effect: "If this unit charged this phase, pick an enemy unit within 1\" and roll a dice for each model in this unit, adding 1 to each if the target has more models. Each 3+ inflicts 1 mortal damage on the target." },
-        { id: "tg-barrier", name: "Biovoltaic Barrier", source: "Akhelian Ishlaen Guard", timing: "Any combat phase", effect: "Pick an enemy unit in combat with this unit. On a 3+, subtract 1 from the Attacks of its weapons for the rest of the turn." }
+        { id: "tg-blast", holder: true, name: "Biovoltaic Blast", source: "Akhelian Morrsarr Guard", timing: "Any charge phase", effect: "If this unit charged this phase, pick an enemy unit within 1\" and roll a dice for each model in this unit, adding 1 to each if the target has more models. Each 3+ inflicts 1 mortal damage on the target." },
+        { id: "tg-barrier", holder: true, name: "Biovoltaic Barrier", source: "Akhelian Ishlaen Guard", timing: "Any combat phase", effect: "Pick an enemy unit in combat with this unit. On a 3+, subtract 1 from the Attacks of its weapons for the rest of the turn." }
       ],
       regiment: [
         { id: "tg-spear", kind: "turn", name: "The Spear of Asphoren", source: "Regiment ability", timing: "Any charge phase", effect: "Pick a friendly unit that is not in combat. Add 1 to its charge rolls for the rest of the turn." },
@@ -189,7 +201,7 @@ window.FACTION_DATA = {
         { id: "ebb", name: "Ebb Tide", effect: "Friendly units can use RETREAT abilities and still SHOOT and/or CHARGE later in the turn." }
       ],
       once: [
-        { id: "sr-blast", name: "Biovoltaic Blast", source: "Akhelian Morrsarr Guard", timing: "Any charge phase", effect: "If this unit charged this phase, pick an enemy unit within 1\" and roll a dice for each model in this unit, adding 1 to each if the target has more models. Each 4–5 inflicts 1 mortal damage on the target, and each 6+ inflicts D3." }
+        { id: "sr-blast", holder: true, name: "Biovoltaic Blast", source: "Akhelian Morrsarr Guard", timing: "Any charge phase", effect: "If this unit charged this phase, pick an enemy unit within 1\" and roll a dice for each model in this unit, adding 1 to each if the target has more models. Each 4–5 inflicts 1 mortal damage on the target, and each 6+ inflicts D3." }
       ],
       regiment: [
         { id: "cresting", kind: "passive", name: "Way of the Cresting Wave", source: "Regiment ability", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly Namarti Thralls units that charged this turn." },

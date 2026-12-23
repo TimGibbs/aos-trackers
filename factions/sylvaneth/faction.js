@@ -5,12 +5,10 @@
 
   const T = window.Tracker;
   const DATA = window.FACTION_DATA;
-  const { esc, fold, check, card, seg } = T;
+  const { esc, fold, card, seg } = T;
   const SPEARHEAD_TURNS = 8; // Spearhead battles last 4 battle rounds
   const MAX_TOKENS = 30;
   const MAX_WYLDWOODS = 9;
-  const FORMATIONS = T.byId(DATA.formations);
-  const W = DATA.warglade;
 
   // ---------- Shared bits ----------
 
@@ -59,14 +57,9 @@
 
   const O = DATA.overgrowth;
   const tierOf = (tokens) => O.tiers.filter((t) => tokens >= t.at).pop();
-  const formation = (c) => FORMATIONS[c.formation] || null;
 
-  const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]);
-  const perTurnItems = (c) => {
-    const f = formation(c);
-    const artefacts = DATA.warglade.items.filter((x) => x.kind === "turn" && c.opb.enabled[x.id]);
-    return DATA.perTurn.concat(f && f.perTurn ? [f.ability] : [], artefacts);
-  };
+  const onceItems = (c) => T.pickedRules(DATA.options, "battle", c);
+  const perTurnItems = (c) => DATA.perTurn.concat(T.formationTurn(DATA.formations, c), T.pickedRules(DATA.options, "turn", c));
 
   function renderOvergrowth(c) {
     const tier = tierOf(c.tokens);
@@ -91,17 +84,9 @@
   }
 
   function renderArmy(c) {
-    const f = formation(c);
     return fold("army", "Your army", !!c.deploy,
-      `<h3>Battle formation</h3>
-      <div class="segs wrap">${DATA.formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
-      ${f ? card(f.ability, { src: `${f.ability.source} · ${f.ability.timing}` }) : '<p class="hint">Pick your battle formation.</p>'}
-      <h3>Once per battle</h3>
-      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      <h3>${esc(W.name)}</h3>
-      <p class="hint">${esc(W.hint)}</p>
-      <div class="checks">${W.items.map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.kind === "turn" ? "Once per turn" : "Passive")).join("")}</div>
-      ${W.items.filter((a) => c.opb.enabled[a.id]).map((a) => card(a, { src: `${a.source} · ${a.timing}` })).join("")}`);
+      `${T.formationPick(DATA.formations, c)}
+      ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
   }
 
   const renderRules = () =>
@@ -126,7 +111,7 @@
       const once = onceItems(c);
       if (c.deploy) {
         return T.deployPanel(once, c, battletome, "Set up your Awakened Wyldwoods and count their overgrown tokens. Pick your battle formation below.") +
-          renderOvergrowth(c) + renderArmy(c) + renderRules();
+          renderOvergrowth(c) + renderArmy(c) + renderRules() + T.loresPanel(DATA.lores);
       }
       const items = perTurnItems(c).map((x) =>
         x.needsRoom && c.woods >= O.maxWyldwoods ? Object.assign({}, x, { effect: `You already have ${c.woods} Awakened Wyldwoods. ${x.effect}` }) : x);
@@ -139,7 +124,7 @@
           ${T.perTurnList(items, c)}
           ${turnNav(c.turn, T.TURNS)}
         </section>
-        ${T.oncePanel(once, c, battletome)}${renderArmy(c)}${renderRules()}`;
+        ${T.oncePanel(once, c, battletome)}${renderArmy(c)}${renderRules()}${T.loresPanel(DATA.lores)}`;
     },
     actions: {
       tokens(c, el) {
@@ -153,13 +138,6 @@
         c.woods = clamp(c.woods + 1, 0, MAX_WYLDWOODS);
         c.tokens = clamp(c.tokens + 1, 0, MAX_TOKENS);
       },
-      formation(c, el) {
-        const id = el.dataset.value;
-        c.formation = c.formation === id ? "" : id;
-        Object.keys(c.perTurn).forEach((k) => {
-          if (/^f-/.test(k)) delete c.perTurn[k];
-        });
-      },
       turn: stepTurn(T.TURNS)
     }
   };
@@ -169,7 +147,7 @@
   function spearheadMode(id, slot) {
     const S = DATA.spearheads[id];
     const REG = T.byId(S.regiment);
-    const ENH = T.byId(S.enhancements);
+    const ENH = T.byId(T.held(S.enhancements)); // held by your general
     const picked = (c) => [REG[c.regiment], ENH[c.enhancement]].filter(Boolean);
     const once = (c) => picked(c).filter((x) => x.kind === "battle");
     const perTurn = (c) => S.perTurn.concat(picked(c).filter((x) => x.kind === "turn"));
@@ -179,7 +157,7 @@
       <div class="segs wrap">${S.regiment.map((x) => seg("regiment", x.id, esc(x.name), c.regiment === x.id)).join("")}</div>
       <h3>Enhancement for your general</h3>
       <div class="segs wrap">${S.enhancements.map((x) => seg("enhancement", x.id, esc(x.name), c.enhancement === x.id)).join("")}</div>
-      <div class="options">${picked(c).map((x) => card(x, { src: `${x.source} · ${x.timing}` })).join("")}</div>`);
+      <div class="options">${picked(c).map((x) => T.heldCard(x, c, { src: `${x.source} · ${x.timing}` })).join("")}</div>`);
 
     const song = (c) => (S.song
       ? `<section class="feature">
@@ -226,7 +204,10 @@
         },
         enhancement(c, el) {
           c.enhancement = el.dataset.value;
-          Object.keys(ENH).forEach((k) => delete c.opb.used[k]);
+          Object.keys(ENH).forEach((k) => {
+            delete c.opb.used[k];
+            T.revive(c, k);
+          });
         },
         chords(c, el) {
           c.chords = clamp(c.chords + Number(el.dataset.value), 0, 20);

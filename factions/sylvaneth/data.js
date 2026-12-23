@@ -6,9 +6,10 @@ window.FACTION_DATA = {
   rulesUpdates: "November 2026",
 
   sources: [
-    { name: "Battletome: Sylvaneth (2026)", covers: "Battle traits, the creeping overgrowth, battle formations, heroic traits, artefacts, and the Lords of the Clan, Soulpod Guardians and Evergreen Hunt Armies of Renown", where: "Printed book", for: ["battletome", "lords", "soulpod", "evergreen"] },
-    { name: "Scourge of Ghyran: Sylvaneth", covers: "Wargrove of the Burgeoning and Wargrove of Everdusk battle formations, and the Treasures of the Warglade artefacts", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
-    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
+    { name: "Battletome: Sylvaneth (2026)", covers: "Battle traits, the creeping overgrowth, battle formations, heroic traits, artefacts, lores, and the Lords of the Clan, Soulpod Guardians and Evergreen Hunt Armies of Renown", where: "Printed book", for: ["battletome", "lords", "soulpod", "evergreen"] },
+    { name: "Scourge of Aqshy: Sylvaneth", covers: "Relics of Nature artefacts and Aspects of the Deepwoods", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
+    { name: "Scourge of Ghyran: Sylvaneth", covers: "Wargrove of the Burgeoning and Wargrove of Everdusk battle formations, and the Treasures of the Warglade artefacts", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
+    { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Spearhead: Bitterbark Copse", covers: "Bitterbark Copse Spearhead rules (also printed in Spearhead: Fire and Jade)", where: "Free download from Warhammer Community", download: true, for: ["bitterbark"] },
     { name: "Spearhead: Spitewing Flight", covers: "Spitewing Flight Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spitewing"] }
   ],
@@ -54,29 +55,76 @@ window.FACTION_DATA = {
     { id: "kurnoth", name: "Followers of Kurnoth", perTurn: true, ability: { id: "f-quarry", name: "Sacred Quarry", source: "Followers of Kurnoth", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit. Until the start of your next turn, add 1 to its hit rolls while it is wholly within 12\" of the enemy general or an enemy WARMASTER." } },
     { id: "clan", name: "Lords of the Clan", ability: { id: "f-titans", name: "Nature's Titans", source: "Lords of the Clan", timing: "Passive", effect: "When Endless Growth picks a friendly MONSTER, Heal (3) it instead of rolling." } },
     { id: "glade", name: "Glade Defenders", perTurn: true, ability: { id: "f-memories", name: "Memories of the Fallen", source: "Glade Defenders", timing: "Any hero phase", effect: "For each friendly SYLVANETH unit or Awakened Wyldwood destroyed in the previous turn, pick a friendly SYLVANETH unit. Add 1 to the Attacks of its melee weapons for the rest of the turn." } },
-    { id: "burgeoning", name: "Wargrove of the Burgeoning", perTurn: true, ability: { id: "f-paths", name: "Walk the Hidden Paths", source: "Wargrove of the Burgeoning", timing: "End of your turn", effect: "Pick a friendly SYLVANETH unit wholly within 12\" of a friendly Awakened Wyldwood. Set it up again wholly within 12\" of another friendly Awakened Wyldwood and more than 9\" from all enemy units." } },
-    { id: "everdusk", name: "Wargrove of Everdusk", ability: { id: "f-dusk", name: "Spiteful Dusk", source: "Wargrove of Everdusk", timing: "Passive", effect: "The first time each phase an enemy unit within the creeping overgrowth uses a command, it suffers D3 mortal damage once the command has resolved (or, for a reaction, once the ability it reacted to has resolved)." } }
+    { id: "burgeoning", name: "Wargrove of the Burgeoning", perTurn: true, ability: { id: "f-paths", name: "Walk the Hidden Paths", source: "Wargrove of the Burgeoning (Scourge of Ghyran, not current)", timing: "End of your turn", effect: "Pick a friendly SYLVANETH unit wholly within 12\" of a friendly Awakened Wyldwood. Set it up again wholly within 12\" of another friendly Awakened Wyldwood and more than 9\" from all enemy units." } },
+    { id: "everdusk", name: "Wargrove of Everdusk", ability: { id: "f-dusk", name: "Spiteful Dusk", source: "Wargrove of Everdusk (Scourge of Ghyran, not current)", timing: "Passive", effect: "The first time each phase an enemy unit within the creeping overgrowth uses a command, it suffers D3 mortal damage once the command has resolved (or, for a reaction, once the ability it reacted to has resolved)." } }
   ],
 
-  // Treasures of the Warglade (Scourge of Ghyran). You can take one of these
-  // instead of an artefact from the battletome. Ticked under Your army.
-  // kind: "passive" or "turn" (joins the once-per-turn list).
-  warglade: {
-    name: "Treasures of the Warglade",
-    hint: "Scourge of Ghyran artefacts, HEROES only. You can take one instead of a battletome artefact.",
-    items: [
-      { id: "glamourweave", kind: "passive", name: "Glamourweave", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Each phase, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer." },
-      { id: "acorn", kind: "passive", name: "Acorn of the Ages", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Friendly Awakened Wyldwoods wholly within 12\" of the bearer have WARD (5+)." },
-      { id: "lamentiri", kind: "turn", name: "Ranu's Lamentiri", source: "Artefact (Scourge of Ghyran)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "Make an unbinding roll of 2D6. If it beats the casting roll, the spell is unbound. Then inflict mortal damage on the caster equal to the difference, up to 6." }
-    ]
-  },
+  // Options ticked under Your army. Ticked ones show as cards. Those with kind
+  // "battle" or "turn" also join the once-per-battle or once-per-turn list.
+  options: [
+    {
+      name: "Heroic traits and artefacts",
+      hint: "From the battletome and the General's Handbook. HEROES only.",
+      items: [
+        { id: "spellsinger", name: "Spellsinger", source: "Heroic trait", timing: "Passive", effect: "If this HERO is a WIZARD, add 1 to their casting rolls. If not, they can Unbind as if they had WIZARD (1)." },
+        { id: "seed", kind: "battle", name: "Seed of Rebirth", source: "Artefact", timing: "Reaction: the bearer would be destroyed for the first time", effect: "Roll a dice. On a 3+, the bearer isn't destroyed and any remaining damage points have no effect. Then Heal (D3) it." },
+        { id: "glaive", name: "Wychwood Glaive", source: "Artefact", timing: "End of any turn", effect: "Pick an enemy unit that was allocated any damage points by the bearer's combat attacks this turn. Subtract 1 from its save rolls for the rest of the battle. This works even if the bearer was destroyed this turn." },
+        { id: "dark-forest", kind: "battle", name: "Spirit of the Dark Forest", source: "Heroic trait", timing: "Enemy hero phase", effect: "Pick a visible enemy HERO. Halve its Move characteristic for the rest of the turn." },
+        { id: "realmroot", kind: "battle", name: "Realmroot Guide", source: "Heroic trait", timing: "Your movement phase", effect: "While this HERO is wholly within the creeping overgrowth, pick it and up to 1 other friendly SYLVANETH unit in its combat range. Set them up again wholly within the creeping overgrowth and more than 9\" from all enemy units." },
+        { id: "nectar", kind: "battle", name: "Amberglade Nectar", source: "Artefact", timing: "Any combat phase", effect: "Pick a visible enemy unit within 6\" of the bearer. For the rest of the turn, add 1 to the Damage of friendly SYLVANETH Companion weapons for attacks that target it." },
+        { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
+        { id: "tinderbox", name: "Tinderbox Charge", source: "Artefact (Sparks of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible Place of Power within 12\" of the bearer. Each unit within 3\" of it, yours and theirs, suffers D3 mortal damage. It can't be picked for Activate Place of Power until the start of your next turn.", page: "General's Handbook 2026-27" },
+        { id: "rage-runes", name: "Rage Runes", source: "Artefact (Sparks of Aqshy)", timing: "End of any turn, up to 3 rage dice", effect: "Pick an enemy unit in combat with the bearer, and another friendly unit out of combat that hasn't used Eruption of Fury this phase. Spend up to 3 rage dice and make that many attacks against the enemy unit with one of the friendly unit's ranged weapons. They can't score critical hits. Each unmodified hit roll of 6 also inflicts D3 mortal damage on each enemy unit within 3\" of the target and raises your opponent's fury level by 1 (to a maximum of 7). Each unmodified hit roll of 1 inflicts D3 mortal damage, with no ward rolls, on each friendly unit in combat with the target. The friendly unit can't use Eruption of Fury for the rest of the phase.", page: "General's Handbook 2026-27" }
+      ]
+    },
+    {
+      name: "Scourge of Aqshy",
+      hint: "You can take one of these artefacts, the Relics of Nature, instead of a battletome one. Aspects of the Deepwoods go on non-HERO, non-MONSTER units, one per unit.",
+      items: [
+        { id: "glamourweave", name: "Glamourweave", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each turn, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer." },
+        { id: "soa-mystiflies", name: "Dancing Mystiflies", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "The bearer can Unbind as if it had WIZARD (1), or one extra time each phase if it is already a WIZARD. If it unbinds the spell and the caster is within the creeping overgrowth, inflict mortal damage on the caster equal to the difference between the two rolls, up to 6." },
+        { id: "soa-resonance", name: "Amulet of Resonance", source: "Artefact (Scourge of Aqshy)", timing: "End of any turn", effect: "If the bearer used Eruption of Fury this turn, or you spent rage dice on Fight Through the Pain for it this turn, give 1 ritual point to each visible friendly SYLVANETH PRIEST wholly within 12\" of it." },
+        { id: "soa-harvestboon", name: "Aspect of Harvestboon", source: "Aspect of the Deepwoods (Scourge of Aqshy)", timing: "Passive", effect: "Add 2\" to this unit's Move while it is wholly within the creeping overgrowth." },
+        { id: "soa-ironbark", name: "Aspect of Ironbark", source: "Aspect of the Deepwoods (Scourge of Aqshy)", timing: "Passive", effect: "When you spend rage dice on Fight Through the Pain for this unit, you can re-roll any of the dice that decide whether damage points are removed. If those re-rolls total 10 or more, this has no effect for the rest of the battle." },
+        { id: "soa-heartwood", kind: "battle", name: "Aspect of Heartwood", source: "Aspect of the Deepwoods (Scourge of Aqshy)", timing: "Reaction: you declared Endless Growth", effect: "If this unit is wholly within the creeping overgrowth, pick one for each target wholly within 12\" of it: roll a D6 instead of a D3 (or Heal (6) if it would Heal (3) without rolling), or, if it is KURNOTHI, return 1 slain model instead of rolling." }
+      ]
+    },
+    {
+      name: "Scourge of Ghyran",
+      hint: "Not current: these rules were for the General's Handbook 2025-26 season. The Scourge of Ghyran battle formations are in the list above.",
+      items: [
+        { id: "acorn", name: "Acorn of the Ages", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Friendly Awakened Wyldwoods wholly within 12\" of the bearer have WARD (5+)." },
+        { id: "lamentiri", kind: "turn", name: "Ranu's Lamentiri", source: "Artefact (Scourge of Ghyran)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "Make an unbinding roll of 2D6. If it beats the casting roll, the spell is unbound. Then inflict mortal damage on the caster equal to the difference, up to 6." }
+      ]
+    }
+  ],
 
-  // `always: true` is on for every army. The rest are ticked under Your army.
-  oncePerBattle: [
-    { id: "dark-forest", name: "Spirit of the Dark Forest", source: "Heroic trait", timing: "Enemy hero phase", effect: "Pick a visible enemy HERO. Halve its Move characteristic for the rest of the turn." },
-    { id: "realmroot", name: "Realmroot Guide", source: "Heroic trait", timing: "Your movement phase", effect: "While this HERO is wholly within the creeping overgrowth, pick it and up to 1 other friendly SYLVANETH unit in its combat range. Set them up again wholly within the creeping overgrowth and more than 9\" from all enemy units." },
-    { id: "nectar", name: "Amberglade Nectar", source: "Artefact", timing: "Any combat phase", effect: "Pick a visible enemy unit within 6\" of the bearer. For the rest of the turn, add 1 to the Damage of friendly SYLVANETH Companion weapons for attacks that target it." },
-    { id: "magmamap", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", page: "General's Handbook 2026-27", timing: "Your movement phase", effect: "The bearer, near a Place of Power, can move a nearby friendly unit that is not in combat to another Place of Power, away from enemy units." }
+  // Spell, prayer and manifestation lores, shown for reference.
+  lores: [
+    {
+      name: "Lore of the Deepwood",
+      items: [
+        { id: "l-thorns", name: "Jade Thorns", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly SYLVANETH unit wholly within 12\" of the caster. Add 1 to wound rolls for its combat attacks this turn, Companion weapons included." },
+        { id: "l-rush", name: "Zephyrspite Rush", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly SYLVANETH unit wholly within 12\" of the caster. It can charge this turn even if it used a RUN ability." },
+        { id: "l-roots", name: "Grasping Roots", source: "Spell · casting value 5", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it can't use RUN abilities and you subtract 1 from its charge rolls." }
+      ]
+    },
+    {
+      name: "Lore of the Spirit-Song",
+      items: [
+        { id: "l-lost", name: "Song of the Lost", source: "Prayer · chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Until the start of your next turn, subtract 1 from wound rolls for attacks that target it. On a chanting roll of 8+, also pick one: Heal (3) it, or, if it is not a MONSTER, ignore all modifiers to its save rolls until the start of your next turn.", updates: [{ page: 76 }] },
+        { id: "l-war", name: "Song of War", source: "Prayer · chanting value 5", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Add 1 to the Rend of its melee weapons until the start of your next turn. On a chanting roll of 10+, pick a second unit." },
+        { id: "l-dread", name: "Song of Dread", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick an enemy unit wholly within the creeping overgrowth, or visible and within 18\" of the chanter. Until the start of your next turn, each time it uses a MOVE ability and ends within the creeping overgrowth, it suffers D3 mortal damage. On a chanting roll of 8+, pick a second unit." }
+      ]
+    },
+    {
+      name: "Manifestations of the Deepwood",
+      items: [
+        { id: "l-gladewyrm", name: "Summon Gladewyrm", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Gladewyrm on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-skullroot", name: "Summon Vengeful Skullroot", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Vengeful Skullroot on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-hive", name: "Summon Spiteswarm Hive", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Spiteswarm Hive on the battlefield, set one up wholly within 12\" of the caster, visible to them." }
+      ]
+    }
   ],
 
   // Armies of Renown. kind: "passive", "turn", "battle" or "other".
@@ -93,7 +141,10 @@ window.FACTION_DATA = {
         { id: "reach", name: "Our Reach Is Long", kind: "passive", timing: "Passive", effect: "The creeping overgrowth extends 6\" from each terrain feature with a friendly overgrown token, plus 1\" for each friendly LORDS OF THE CLAN unit wholly outside friendly territory." },
         { id: "roused", name: "Roused to Fury", kind: "other", timing: "Enemy movement phase, 1 command point", effect: "Pick an enemy unit within 9\" of a friendly Awakened Wyldwood. Set up a dormant LORDS OF THE CLAN unit from reserve, or a replacement for a destroyed LORDS OF THE CLAN MONSTER (which starts with 6 damage points), within 9\" of that enemy unit, wholly within 6\" of the Wyldwood and not in combat. Then remove that Wyldwood." },
         { id: "might", name: "Ancient Might", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "This HERO can use CHARGE abilities while in combat. If the charge roll is 3 or less, it doesn't count as having charged." },
-        { id: "companions", name: "Rejuvenating Companions", kind: "other", optional: true, source: "Artefact", timing: "End of any turn", effect: "Heal (3) the bearer." }
+        { id: "companions", name: "Rejuvenating Companions", kind: "other", optional: true, source: "Artefact", timing: "End of any turn", effect: "Heal (3) the bearer." },
+        { id: "lc-forest", name: "Call Forth the Forest", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "If you have fewer than 9 friendly Awakened Wyldwoods, set one up wholly within 24\" of the caster, more than 3\" from all objectives and more than 1\" from all enemy units and other terrain. If you have 9, Heal (3) each of them instead." },
+        { id: "lc-persistence", name: "Song of Persistence", kind: "other", source: "Prayer, chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a friendly LORDS OF THE CLAN MONSTER wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Until the start of your next turn, ignore Battle Damaged on it. On a chanting roll of 6+, it also has WARD (6+)." },
+        { id: "lc-winds", name: "Jade Winds", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "Pick one that isn't on the battlefield and set it up wholly within 12\" of the caster and visible to them: a Gladewyrm or Vengeful Skullroot (also more than 9\" from all enemy units) or a Spiteswarm Hive." }
       ]
     },
     {
@@ -108,7 +159,10 @@ window.FACTION_DATA = {
         { id: "vengeance", name: "Vengeance for the Lost", kind: "passive", timing: "Passive", effect: "If your Soulpod Grove has been demolished this battle, add 2 to the Attacks of friendly SOULPOD GUARDIANS units' melee weapons.", updates: [{ page: 76 }] },
         { id: "heart", name: "Heart of the Forest", kind: "passive", timing: "Passive", effect: "A friendly SOULPOD GUARDIANS unit wholly within 12\" of your Soulpod Grove can't be allocated more than 10 damage points each phase." },
         { id: "protector", name: "Devoted Protector", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "If this HERO is destroyed within 12\" of your Soulpod Grove, Heal (10) the grove before removing the HERO." },
-        { id: "clarionbuds", name: "Clarionbuds", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "If an enemy unit is wholly within 12\" of your Soulpod Grove, pick up to 3 friendly SOULPOD GUARDIANS units and set them up again within 12\" of the grove and more than 6\" from all enemy units." }
+        { id: "clarionbuds", name: "Clarionbuds", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "If an enemy unit is wholly within 12\" of your Soulpod Grove, pick up to 3 friendly SOULPOD GUARDIANS units and set them up again within 12\" of the grove and more than 6\" from all enemy units." },
+        { id: "sp-vines", name: "Cradling Vines", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick an objective within 18\" of the caster that this spell hasn't targeted this turn. Until the start of your next turn, add 5 to the control scores of friendly units while they are contesting it." },
+        { id: "sp-song", name: "Song of Vengeance", kind: "other", source: "Prayer, chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly SOULPOD GUARDIANS unit that is either wholly within 12\" of the chanter and not in combat, or wholly within 12\" of your Soulpod Grove. It can move up to 5\" and can end in combat. On a chanting roll of 8+, pick a second unit." },
+        { id: "sp-winds", name: "Jade Winds", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "Pick one that isn't on the battlefield and set it up wholly within 12\" of the caster and visible to them: a Gladewyrm or Vengeful Skullroot (also more than 9\" from all enemy units) or a Spiteswarm Hive." }
       ]
     },
     {

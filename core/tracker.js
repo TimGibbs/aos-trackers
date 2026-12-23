@@ -106,13 +106,48 @@
 
   const abilitySrc = (x) => `${x.source || "Battle trait"} · ${x.timing}`;
 
-  function abilityRow(x, used, action, label, meta) {
-    return `<div class="opb${used ? " used" : ""}${phaseClass(x)}">
-      <button class="opb-toggle" data-action="${action}" data-id="${esc(x.id)}" aria-pressed="${!!used}">${esc(label)}</button>
+  // ---------- Rules held by one unit ----------
+
+  // A rule with `holder: true` belongs to a single unit, such as an artefact
+  // or a warscroll ability. The player can mark that unit dead, which silences
+  // the rule until it comes back. `whenDead` is a note for the rare rule that
+  // still works then, so it is marked but not silenced.
+  // Dead holders live in `opb.dead` (id -> true), which is only there while
+  // there are any.
+  const held = (list) => list.map((x) => ("holder" in x ? x : Object.assign({ holder: true }, x)));
+  const holderDead = (x, c) => !!(x.holder && c && c.opb && c.opb.dead && c.opb.dead[x.id]);
+  const silenced = (x, c) => holderDead(x, c) && !x.whenDead;
+
+  function revive(c, id) {
+    if (!c.opb.dead) return;
+    delete c.opb.dead[id];
+    if (!Object.keys(c.opb.dead).length) delete c.opb.dead;
+  }
+
+  function holderToggle(x, c) {
+    if (!x.holder) return "";
+    const dead = holderDead(x, c);
+    return `<div class="holder">${dead ? `<span class="tag">Holder dead</span>${x.whenDead ? `<small>${esc(x.whenDead)}</small>` : ""}` : ""}
+      <button class="small" data-action="holder-dead" data-id="${esc(x.id)}" aria-label="${dead ? `Bring back the holder of ${esc(x.name)}` : `Mark the holder of ${esc(x.name)} as dead`}">${dead ? "Holder is back" : "Mark holder dead"}</button>
+    </div>`;
+  }
+
+  // A card with the holder's button, faded while the rule is silenced.
+  function heldCard(x, c, opts) {
+    const o = opts || {};
+    const cls = silenced(x, c) ? "silenced" : o.cls || "";
+    return card(x, Object.assign({}, o, { cls, extra: (o.extra || "") + holderToggle(x, c) }));
+  }
+
+  // `c` is the battle state, needed for rules with a holder.
+  function abilityRow(x, used, action, label, meta, c) {
+    const off = silenced(x, c);
+    return `<div class="opb${used ? " used" : ""}${off ? " silenced" : ""}${phaseClass(x)}">
+      <button class="opb-toggle" data-action="${action}" data-id="${esc(x.id)}" aria-pressed="${!!used}"${off ? " disabled" : ""}>${esc(off && !used ? "Silenced" : label)}</button>
       <div class="opb-body">
         <div class="opb-name">${esc(x.name)}</div>
         <div class="opb-meta">${esc(meta)}</div>
-        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}${ruleRef(x)}
+        ${x.effect ? `<div class="opb-effect">${esc(x.effect)}</div>` : ""}${ruleRef(x)}${holderToggle(x, c)}
       </div>
     </div>`;
   }
@@ -142,23 +177,25 @@
   // which have been used (id -> label of the turn it was used in).
   const freshOnce = (prev) => ({ enabled: (prev && prev.opb && prev.opb.enabled) || {}, used: {} });
 
+  // Not used yet, and its holder, if it has one, is alive.
+  const isLeft = (mode, c, x) => !usedOf(mode, c, x) && !silenced(x, c);
   const usedOf = (mode, c, x) => (mode && mode.usedLabel ? mode.usedLabel(c, x) : c.opb.used[x.id]) || null;
   const isDeployment = (x) => /^Deployment/.test(x.timing || "");
 
   function onceRow(mode, c, x) {
     const used = usedOf(mode, c, x);
-    return abilityRow(x, used, "once-toggle", used ? (used === "Used" ? "Used" : `Used · ${used}`) : "Available", abilitySrc(x));
+    return abilityRow(x, used, "once-toggle", used ? (used === "Used" ? "Used" : `Used · ${used}`) : "Available", abilitySrc(x), c);
   }
 
   function oncePanel(items, c, mode) {
-    const left = items.filter((x) => !usedOf(mode, c, x)).length;
+    const left = items.filter((x) => isLeft(mode, c, x)).length;
     return fold("once", `Once per battle <small class="count">${left} of ${items.length} left</small>`, true,
       `<p class="hint">Tap an ability to mark it used. It records the turn you used it in.</p>
       <div class="opb-list">${items.map((x) => onceRow(mode, c, x)).join("") || '<p class="hint">Nothing tracked yet.</p>'}</div>`);
   }
 
   function onceReminder(items, c, mode) {
-    const left = items.filter((x) => !usedOf(mode, c, x));
+    const left = items.filter((x) => isLeft(mode, c, x));
     if (!left.length) return "";
     return `<p class="reminder">Still available once per battle: ${left
       .map((x) => `<span class="chip" title="${esc(x.timing)}">${esc(x.name)}</span>`)
@@ -170,20 +207,70 @@
   function perTurnList(items, c) {
     if (!items.length) return "";
     return `<h3>Once per turn</h3><p class="hint">These reset when you move to the next turn.</p><div class="opb-list">${items
-      .map((x) => abilityRow(x, c.perTurn[x.id], "turn-toggle", c.perTurn[x.id] ? "Used" : "Available", x.timing))
+      .map((x) => abilityRow(x, c.perTurn[x.id], "turn-toggle", c.perTurn[x.id] ? "Used" : "Available", x.timing, c))
       .join("")}</div>`;
+  }
+
+  // Cards for the ticked ones of a list of enhancements.
+  function heldCards(items, c) {
+    const on = held(items).filter((x) => c.opb.enabled[x.id]);
+    return on.length ? `<div class="options picked">${on.map((x) => heldCard(x, c, { src: abilitySrc(x) })).join("")}</div>` : "";
   }
 
   // Extra rules a player can switch on under "Your army", such as a
   // campaign supplement's battle formations. `group` is { name, hint, items }.
-  // Ticked items show as cards. The ticks live in the once-per-battle
+  // Ticked items show as cards. Each belongs to one unit, so it gets the
+  // holder's button, unless it sets `holder: false`. The ticks live in the once-per-battle
   // `enabled` list, so they carry over to a new battle: give items ids that
   // don't clash with `oncePerBattle`.
   function pickList(group, c) {
     if (!group) return "";
     return `<h3>${esc(group.name)}</h3>${group.hint ? `<p class="hint">${esc(group.hint)}</p>` : ""}
       <div class="checks">${group.items.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, x.source)).join("")}</div>
-      ${group.items.filter((x) => c.opb.enabled[x.id]).map((x) => card(x, { src: abilitySrc(x) })).join("")}`;
+      ${heldCards(group.items, c)}`;
+  }
+
+  // ---------- Battle formations, enhancements and lores ----------
+
+  // `formations` is a list of { id, name, ability }. The state keeps the
+  // picked one in `formation`, and the core "formation" action changes it.
+  // Give each ability an id starting "f-".
+  const formationOf = (formations, c) => formations.find((x) => x.id === c.formation) || null;
+
+  function formationPick(formations, c) {
+    const f = formationOf(formations, c);
+    return `<h3>Battle formation</h3>
+      <div class="segs wrap">${formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
+      ${f ? `<div class="options picked">${card(f.ability, { src: abilitySrc(f.ability) })}</div>` : '<p class="hint">Pick your battle formation.</p>'}`;
+  }
+
+  // For saves from before a mode had `formation`: a formation that used to be
+  // a tick under Your army names its old id in `was`.
+  function upgradeFormation(formations, c) {
+    if (typeof c.formation !== "string") c.formation = "";
+    formations.forEach((x) => {
+      if (!x.was || !(x.was in c.opb.enabled)) return;
+      if (c.opb.enabled[x.was] && !c.formation) c.formation = x.id;
+      delete c.opb.enabled[x.was];
+    });
+  }
+
+  // The ticked rules of one kind ("battle" or "turn") from a list of
+  // pickList groups, for the once-per-battle and once-per-turn lists.
+  const pickedRules = (groups, kind, c) => held(groups.flatMap((g) => g.items)).filter((x) => x.kind === kind && c.opb.enabled[x.id]);
+
+  // The once-per-turn ability of the picked formation, as a list.
+  const formationTurn = (formations, c) => {
+    const f = formationOf(formations, c);
+    return f && f.perTurn ? [f.ability] : [];
+  };
+
+  // Spell, prayer and manifestation lores, for reference. Each lore is
+  // { name, hint, items }.
+  function loresPanel(lores) {
+    return fold("lores", "Spells, prayers and manifestations", false,
+      lores.map((l) => `<h3>${esc(l.name)}</h3>${l.hint ? `<p class="hint">${esc(l.hint)}</p>` : ""}
+        <div class="options">${l.items.map((x) => card(x, { src: abilitySrc(x) })).join("")}</div>`).join(""));
   }
 
   // Deployment step. The mode's state needs `deploy: true` when fresh.
@@ -223,7 +310,10 @@
   function renderArmy(army, c, config) {
     const n = c.turn;
     const round = roundOf(n);
-    const abilities = army.abilities.filter((x) => !x.optional || c.opb.enabled[x.id]);
+    // Heroic traits and artefacts belong to one unit each.
+    const optional = held(army.abilities.filter((x) => x.optional));
+    const own = byId(optional);
+    const abilities = army.abilities.map((x) => own[x.id] || x).filter((x) => !x.optional || c.opb.enabled[x.id]);
     const once = abilities.filter((x) => x.kind === "battle");
     const now = abilities.filter((x) => armyRounds(x) && armyRounds(x).includes(round));
 
@@ -231,14 +321,14 @@
       <h2>${esc(army.name)}</h2>
       <p class="hint">${esc(army.requirement)}</p>
       <p class="army-note">${esc(config.armyNote)}</p>
-      ${now.length ? `<div class="always"><span class="tag">This battle round</span>${now.map((x) => card(x, { src: abilitySrc(x) })).join("")}</div>` : ""}
+      ${now.length ? `<div class="always"><span class="tag">This battle round</span>${now.map((x) => heldCard(x, c, { src: abilitySrc(x) })).join("")}</div>` : ""}
     </section>${config.armyPanel ? config.armyPanel(army, c) : ""}`;
 
     let turn;
     if (n === 0) {
       const rows = abilities
         .filter(isDeployment)
-        .map((x) => (x.kind === "battle" ? onceRow(null, c, x) : card(x, { src: abilitySrc(x) })))
+        .map((x) => (x.kind === "battle" ? onceRow(null, c, x) : heldCard(x, c, { src: abilitySrc(x) })))
         .join("");
       turn = `<section class="panel turn">
         <h2>Deployment <small>before battle round 1</small></h2>
@@ -261,11 +351,11 @@
       </section>`;
     }
 
-    const optional = army.abilities.filter((x) => x.optional);
     const setup = optional.length
       ? fold("army", "Your army", n === 0,
-          `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker.</p>
-          <div class="checks">${optional.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, abilitySrc(x))).join("")}</div>`)
+          `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker. If the unit holding one dies, mark it here to silence the rule.</p>
+          <div class="checks">${optional.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, abilitySrc(x))).join("")}</div>
+          ${heldCards(optional, c)}`)
       : "";
 
     const kinds = { passive: "Passive", turn: "Once per turn", battle: "Once per battle" };
@@ -273,7 +363,7 @@
       `<div class="options">${abilities
         .map((x) => {
           const rs = armyRounds(x);
-          return card(x, {
+          return heldCard(x, c, {
             src: abilitySrc(x),
             cls: rs && round ? (rs.includes(round) ? "selected" : "dim") : "",
             extra: kinds[x.kind] ? `<span class="tag">${kinds[x.kind]}</span>` : ""
@@ -413,10 +503,24 @@
       },
       "once-enable": (c, el) => {
         c.opb.enabled[el.dataset.id] = el.checked;
-        if (!el.checked) delete c.opb.used[el.dataset.id];
+        if (el.checked) return;
+        delete c.opb.used[el.dataset.id];
+        revive(c, el.dataset.id);
+      },
+      "holder-dead": (c, el) => {
+        const id = el.dataset.id;
+        if (c.opb.dead && c.opb.dead[id]) return revive(c, id);
+        c.opb.dead = Object.assign({}, c.opb.dead, { [id]: true });
       },
       "turn-toggle": (c, el) => {
         c.perTurn[el.dataset.id] = !c.perTurn[el.dataset.id];
+      },
+      formation: (c, el) => {
+        const id = el.dataset.value;
+        c.formation = c.formation === id ? "" : id;
+        Object.keys(c.perTurn || {}).forEach((k) => {
+          if (/^f-/.test(k)) delete c.perTurn[k];
+        });
       },
       "army-turn": (c, el) => {
         const step = Number(el.dataset.value);
@@ -532,6 +636,8 @@
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
-    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList
+    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList,
+    held, heldCard, silenced, revive,
+    formationPick, formationTurn, formationOf, upgradeFormation, pickedRules, loresPanel
   };
 })();

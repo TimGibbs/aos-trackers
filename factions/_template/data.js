@@ -34,18 +34,48 @@ window.FACTION_DATA = {
   // The timing text sets the colour and decides what shows at deployment.
   oncePerBattle: [
     { id: "trait", name: "Example Battle Trait", source: "Battle trait", timing: "Any combat phase", always: true, effect: "What it does.", page: "Battletome: Example Faction p. 80", updates: [{ page: 12 }] },
-    { id: "scout", name: "Example Scouts", source: "Battle formation", timing: "Deployment phase", effect: "What it does." },
-    { id: "relic", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." }
+    // `holder: true`: one unit has this rule, so the player can mark that unit
+    // dead and silence it.
+    { id: "scout", name: "Example Scouts", source: "Example Scouts warscroll", holder: true, timing: "Deployment phase", effect: "What it does." }
   ],
 
-  // Optional. Rules to switch on under Your army, shown as cards (T.pickList).
-  extras: {
-    name: "Example Supplement",
-    hint: "Extra battle formations and spells from a campaign supplement.",
-    items: [
-      { id: "x-formation", name: "Example Formation", source: "Battle formation", timing: "Passive", effect: "What it does." }
-    ]
-  },
+  // Once per turn (army) battle traits.
+  perTurn: [
+    { id: "rally", name: "Example Rally", source: "Battle trait", timing: "Your hero phase", effect: "What it does." }
+  ],
+
+  // Battle formations. The army has one. `perTurn` ones join the once-per-turn
+  // list. Give each ability an id starting "f-".
+  formations: [
+    { id: "wall", name: "Example Wall", ability: { id: "f-wall", name: "Hold Fast", source: "Example Wall", timing: "Passive", effect: "What it does." } },
+    { id: "raid", name: "Example Raid", perTurn: true, ability: { id: "f-raid", name: "Quick Raid", source: "Example Raid", timing: "End of your turn", effect: "What it does." } }
+  ],
+
+  // Heroic traits, artefacts and other enhancements, ticked under Your army
+  // and shown as cards. kind "battle" or "turn" also puts one in the
+  // once-per-battle or once-per-turn list. Each belongs to one unit, which can
+  // be marked dead: set `holder: false` on a rule that doesn't, or `whenDead`
+  // to a short note on one that still works when its holder is dead.
+  options: [
+    {
+      name: "Heroic traits and artefacts",
+      hint: "HEROES only.",
+      items: [
+        { id: "brave", name: "Example Bravery", source: "Heroic trait", timing: "Passive", effect: "What it does." },
+        { id: "relic", kind: "battle", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." }
+      ]
+    }
+  ],
+
+  // Spell, prayer and manifestation lores, shown for reference.
+  lores: [
+    {
+      name: "Example Lore",
+      items: [
+        { id: "l-bolt", name: "Example Bolt", source: "Spell · casting value 6", timing: "Your hero phase", effect: "What it does." }
+      ]
+    }
+  ],
 
   // Armies of Renown need no code. Leave the list empty if there are none.
   // kind: "passive", "turn" (once per turn), "battle" (once per battle) or "other"

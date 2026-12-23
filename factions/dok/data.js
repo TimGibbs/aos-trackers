@@ -10,9 +10,10 @@ window.DOK_DATA = {
   // Where the latest official rules are published. `for` lists the mode and
   // army ids each one covers.
   sources: [
-    { name: "Battletome: Daughters of Khaine (2026)", covers: "Battle traits, blood rites, Blessings of Khaine, warscrolls, and the Champions of the Arena and Zainthar Kai Armies of Renown", where: "Printed book", for: ["battletome", "arena", "zainthar"] },
-    { name: "Scourge of Ghyran: Daughters of Khaine", covers: "Coven Zealots and Arena Veterans battle formations, the Bloodshadow Rites prayer lore, and the Bloodwrack Shrine and Krethusa the Croneseer warscrolls", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
-    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["battletome"] },
+    { name: "Battletome: Daughters of Khaine (2026)", covers: "Battle traits, blood rites, Blessings of Khaine, battle formations, heroic traits, artefacts, lores, warscrolls, and the Champions of the Arena and Zainthar Kai Armies of Renown", where: "Printed book", for: ["battletome", "arena", "zainthar"] },
+    { name: "Scourge of Aqshy: Daughters of Khaine", covers: "Murder Manifested, Loyal Unto Death and Honoured Among Sects heroic traits, and the Boons of Shadow", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
+    { name: "Scourge of Ghyran: Daughters of Khaine", covers: "Coven Zealots and Arena Veterans battle formations, the Bloodshadow Rites prayer lore, and the Bloodwrack Shrine and Krethusa the Croneseer warscrolls", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
+    { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "The Croneseer's Pariahs", where: "Free download from Warhammer Community", download: true, for: ["pariahs"] },
     { name: "Spearhead: Heartflayer Troupe", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
     { name: "Spearhead: Khainite Shadow Coven", covers: "Boiling Blood", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
@@ -176,7 +177,11 @@ window.DOK_DATA = {
         { id: "frenzied-restoration", name: "Frenzied Restoration", kind: "turn", timing: "End of any turn, 1 CP", effect: "Replace a destroyed friendly Champions of the Arena Hero with an identical unit within 12\" of a friendly Shrine of Dark Tribute and more than 9\" from enemy units." },
         { id: "explosive-fury", name: "Explosive Fury", kind: "turn", timing: "Once per turn (army), any combat phase", effect: "Pick a friendly Slaughter Queen. Each Blood Hags unit and each Champions of the Arena unit within 12\" of her adds 3\" to pile-in moves until the end of the turn." },
         { id: "hero-killing-games", name: "Hero of the Killing Games", kind: "passive", optional: true, source: "Heroic trait", timing: "Any combat phase", effect: "While in combat with enemy Heroes, +1 Attacks, Rend and Damage on melee weapons, but all its attacks must target the same enemy Hero." },
-        { id: "death-razor", name: "Death Razor", kind: "passive", optional: true, source: "Artefact", timing: "Reaction: this unit used a Fight ability", effect: "If its attacks slew any enemy models, a friendly Champions Priest within 12\" can use an unmodified chanting roll of 10 for its next prayer, even if this unit was destroyed." }
+        { id: "death-razor", name: "Death Razor", kind: "passive", optional: true, source: "Artefact", timing: "Reaction: this unit used a Fight ability", effect: "If its attacks slew any enemy models, a friendly Champions Priest within 12\" can use an unmodified chanting roll of 10 for its next prayer, even if this unit was destroyed." },
+        { id: "a-consecration", name: "Violent Consecration", kind: "other", source: "Manifestation lore, chanting value 4", timing: "Your hero phase", effect: "Pick one that isn't on the battlefield. A Bloodwrack Viper or Bladewind is set up wholly within 12\" of the chanter, visible to them and more than 9\" from all enemy units. A Heart of Fury is set up wholly within 18\" of the chanter and visible to them. On a chanting roll of 10+, set up a second one as well." },
+        { id: "a-rush", name: "Divine Rush", kind: "other", source: "Prayer, chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Champions of the Arena unit wholly within 12\" of the chanter. If it is not in combat, it can move D6\" but can't end in combat. If it is in combat, it can pile in. On a chanting roll of 6+, pick a second unit." },
+        { id: "a-call", name: "Call of the Arena", kind: "other", source: "Prayer, chanting value 3", timing: "Your hero phase", effect: "For the rest of the turn, add 1 to run rolls for friendly Champions of the Arena units while they are wholly within 12\" of the chanter. On a chanting roll of 6+, add 1 to their charge rolls as well." },
+        { id: "a-shield", name: "Shield of Blood", kind: "other", source: "Prayer, chanting value 3", timing: "Your hero phase", effect: "Pick a visible friendly Champions of the Arena unit wholly within 12\" of the chanter. It has Ward (5+) until the start of your next turn. On a chanting roll of 10+, pick up to 2 more units." }
       ]
     },
     {
@@ -191,7 +196,10 @@ window.DOK_DATA = {
         { id: "blood-reveals", name: "The Blood Reveals All", kind: "battle", timing: "Once per battle (army), your hero phase", effect: "A friendly Pariahs Hero near an empty Cauldron of Blood picks an enemy unit in its combat range and rolls a dice: inflict that many damage points (no ward). The cauldron then becomes full.", updates: [{ page: 30 }] },
         { id: "guided-morai-heg", name: "Guided by Morai-Heg", kind: "passive", timing: "Passive", effect: "Friendly non-Hero Infantry within 9\" of Krethusa add 1 to the Rend of their combat attacks." },
         { id: "proselyte", name: "Proselyte of Morai-Heg", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Enemy units in combat with this unit can't use commands." },
-        { id: "prophetic-doom", name: "Blade of Prophetic Doom", kind: "turn", optional: true, source: "Artefact", timing: "Once per turn, end of any turn", effect: "Pick an enemy unit in combat and roll a dice. On a 2+, an undamaged target takes 1 mortal damage; a damaged target takes mortal damage equal to the roll." }
+        { id: "prophetic-doom", name: "Blade of Prophetic Doom", kind: "turn", optional: true, source: "Artefact", timing: "Once per turn, end of any turn", effect: "Pick an enemy unit in combat and roll a dice. On a 2+, an undamaged target takes 1 mortal damage; a damaged target takes mortal damage equal to the roll." },
+        { id: "p-wings", name: "Wings of the Crone Goddess", kind: "other", source: "Prayer, chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Pariahs unit wholly within 12\" of the chanter. Until the start of your next turn it has Fly and adds 2\" to its Move, or 6\" on a chanting roll of 8+." },
+        { id: "p-augury", name: "Augury of Battle", kind: "other", source: "Prayer, chanting value 5", timing: "Your hero phase", effect: "Pick a visible friendly Pariahs unit wholly within 18\" of the chanter, or up to 2 on a chanting roll of 10+. It has Ward (5+) until the start of your next turn." },
+        { id: "p-strike", name: "Auspicious Strike", kind: "other", source: "Prayer, chanting value 4", timing: "Your hero phase", effect: "Pick a visible friendly Pariahs unit wholly within 12\" of the chanter. Until the start of your next turn, each unmodified hit roll of 1 for attacks against it inflicts 1 mortal damage on the attacker once the fight is resolved. On a chanting roll of 10+, rolls of 1–2 do." }
       ]
     },
     {
@@ -205,7 +213,11 @@ window.DOK_DATA = {
         { id: "dark-majesty", name: "Dark Majesty", kind: "passive", timing: "Passive", effect: "Attacks by non-Hero units that target Morathi-Khaine fail on an unmodified hit roll of 1-4." },
         { id: "blood-saints", name: "The Blood Saints", kind: "passive", timing: "Passive", effect: "While The Shadow Queen is within 6\" of a friendly non-Hero Zainthar Kai unit, both have Ward (5+)." },
         { id: "khaines-inheritor", name: "Khaine's Inheritor", kind: "turn", optional: true, source: "Heroic trait", timing: "Your shooting phase", effect: "Pick an enemy unit within 12\". On a 2+ it suffers D3 mortal damage and its Move is halved until your next turn." },
-        { id: "bladed-queen", name: "Amulet of the Bladed Queen", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Ward (5+) and add 1 to save rolls." }
+        { id: "bladed-queen", name: "Amulet of the Bladed Queen", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Ward (5+) and add 1 to save rolls." },
+        { id: "z-manifest", name: "Manifestations of Murder", kind: "other", source: "Manifestation lore, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick one that isn't on the battlefield. A Bloodwrack Viper or Bladewind is set up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units. A Heart of Fury is set up wholly within 18\" of the caster and visible to them." },
+        { id: "z-grace", name: "Ethereal Grace", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Zainthar Kai unit wholly within 12\" of the caster. Add 2\" to its Move this turn." },
+        { id: "z-wings", name: "On Wings of Shadow", kind: "other", source: "Spell, casting value 7", timing: "Your hero phase", effect: "Pick a visible friendly Zainthar Kai unit wholly within 12\" of the caster. Remove it and set it up again more than 9\" from all enemy units." },
+        { id: "z-speed", name: "Speed of the Scáthborn", kind: "other", source: "Spell, casting value 7", timing: "Your hero phase", effect: "Pick a visible friendly Zainthar Kai unit wholly within 12\" of the caster. It has Strike-first for the rest of the turn." }
       ]
     }
   ],
@@ -226,19 +238,90 @@ window.DOK_DATA = {
   // (wholly within) range of a friendly Shrine of Dark Tribute (9" in round 1 up to 21" in round 5).
   bloodFlowRange: [9, 12, 15, 18, 21],
 
-  // Scourge of Ghyran: Daughters of Khaine. Ticked under Your army and shown
-  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
-  ghyran: {
-    name: "Scourge of Ghyran",
-    hint: "Extra battle formations and the Bloodshadow Rites prayer lore. Pick a formation from here or the battletome.",
-    items: [
-      { id: "sog-zealots", name: "Higher Purpose", source: "Battle formation: Coven Zealots", timing: "Once per turn (army), end of any turn", effect: "Return D3 slain models to each friendly Daughters of Khaine AELF INFANTRY unit." },
-      { id: "sog-veterans", name: "Graceful Elusion", source: "Battle formation: Arena Veterans", timing: "Any combat phase", effect: "For the rest of the phase, friendly Daughters of Khaine AELF INFANTRY units have Ward (5+) until they have used a Fight ability." },
-      { id: "sog-scathscale", name: "Scáthscale", source: "Prayer (Bloodshadow Rites), chanting value 3", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, subtract 1 from wound rolls for combat attacks that target it. On a chanting roll of 8+, this applies instead to friendly Daughters of Khaine AELF INFANTRY units wholly within 12\" of that unit." },
-      { id: "sog-exultation", name: "Exultation of Murder", source: "Prayer (Bloodshadow Rites), chanting value 4", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, add 1 to its wound rolls for combat attacks. On a chanting roll of 9+, also add 1 to the Attacks of its melee weapons." },
-      { id: "sog-shadowstep", name: "Shadowstep", source: "Prayer (Bloodshadow Rites), chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST that hasn't been picked for this prayer this turn. It can move up to 6\", through enemy combat ranges but not ending in combat. On a chanting roll of 8+, pick a second eligible unit as well." }
-    ]
-  },
+  // Battle formations. `perTurn` ones join the once-per-turn list. `was` is
+  // the id of the tick that older saves used.
+  formations: [
+    { id: "blood", name: "Coven of Blood", ability: { id: "f-blood", name: "The Breath of Khaine", source: "Coven of Blood", timing: "Passive", effect: "While every model in a friendly Daughters of Khaine unit is contesting an objective you control, that unit isn't visible to enemy models more than 9\" away." } },
+    { id: "murderers", name: "Cold-Hearted Murderers", ability: { id: "f-murderers", name: "Bloody-Handed Worshippers", source: "Cold-Hearted Murderers", timing: "Reaction: you declared a Fight ability for an anointed unit", effect: "Pick a friendly non-Hero Daughters of Khaine unit within its combat range that hasn't fought this turn. It can fight straight after the anointed unit. If it does, its melee weapons have Crit (Auto-wound) for the rest of the turn, or Crit (Mortal) if they already had Crit (Auto-wound)." } },
+    { id: "devotees", name: "Frenzied Devotees", perTurn: true, ability: { id: "f-devotees", name: "Heretic's Bane", source: "Frenzied Devotees", timing: "Start of enemy turn", effect: "Pick an enemy Wizard or Priest and roll a dice for each objective you control. For each 3+, subtract 1 from its casting and chanting rolls this turn." } },
+    { id: "ritualists", name: "Fervent Ritualists", perTurn: true, ability: { id: "f-ritualists", name: "Final Frenzy", source: "Fervent Ritualists", timing: "End of any turn", effect: "For each friendly Daughters of Khaine unit contesting an objective, return up to D3 slain models if its Health is 1 or 2, or 1 slain model if its Health is 3 or more." } },
+    { id: "zealots", was: "sog-zealots", name: "Coven Zealots", perTurn: true, ability: { id: "f-zealots", name: "Higher Purpose", source: "Coven Zealots (Scourge of Ghyran, not current)", timing: "End of any turn", effect: "Return D3 slain models to each friendly Daughters of Khaine AELF INFANTRY unit." } },
+    { id: "veterans", was: "sog-veterans", name: "Arena Veterans", ability: { id: "f-veterans", name: "Graceful Elusion", source: "Arena Veterans (Scourge of Ghyran, not current)", timing: "Any combat phase", effect: "For the rest of the phase, friendly Daughters of Khaine AELF INFANTRY units have Ward (5+) until they have used a Fight ability." } }
+  ],
+
+  // Options ticked under Your army. Ticked ones show as cards. Those with kind
+  // "battle" or "turn" also join the once-per-battle or once-per-turn list.
+  options: [
+    {
+      name: "Heroic traits and artefacts",
+      hint: "From the battletome and the General's Handbook. HEROES only.",
+      items: [
+        { id: "shadow-blooded", name: "Shadow-blooded", source: "Heroic trait", timing: "Reaction: you declared Redeploy for a Daughters of Khaine unit wholly within 12\" of this Hero", effect: "If the move roll is 1–3, you can use 4 instead." },
+        { id: "hand-khaine", name: "Hand of Khaine", source: "Heroic trait", timing: "Any combat phase", effect: "Pick an enemy Hero in combat with this Hero and roll 2D6. If you beat its Health characteristic, it is destroyed, and this Hero can use 2 Fight abilities this phase. After the first, this Hero has Strike-last for the rest of the turn." },
+        { id: "duellist", name: "Murderous Duellist", source: "Heroic trait", timing: "Any combat phase", effect: "Pick a single-model enemy unit in combat with this Hero and roll 2D6. If you equal or beat its Control characteristic, all its attacks this turn must target this Hero while they are in combat." },
+        { id: "draught", name: "Crimson Draught", source: "Artefact", timing: "Passive", effect: "You can re-roll charge rolls for the bearer." },
+        { id: "elixir", name: "Darkling Elixir", source: "Artefact", timing: "End of your turn", effect: "Pick a visible friendly Daughters of Khaine unit wholly within 12\" of the bearer. On a 3+, it can Retreat as if it were your movement phase." },
+        { id: "witchbrew", name: "Witchbrew", source: "Artefact", timing: "Your hero phase", effect: "Pick a visible friendly non-Unique Daughters of Khaine unit wholly within 12\" of the bearer. On a 3+, ignore negative modifiers to its save rolls until the start of your next turn." },
+        { id: "magma-map", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
+        { id: "tinderbox", name: "Tinderbox Charge", source: "Artefact (Sparks of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible Place of Power within 12\" of the bearer. Each unit within 3\" of it, yours and theirs, suffers D3 mortal damage. It can't be picked for Activate Place of Power until the start of your next turn.", page: "General's Handbook 2026-27" },
+        { id: "rage-runes", name: "Rage Runes", source: "Artefact (Sparks of Aqshy)", timing: "End of any turn, up to 3 rage dice", effect: "Pick an enemy unit in combat with the bearer, and another friendly unit out of combat that hasn't used Eruption of Fury this phase. Spend up to 3 rage dice and make that many attacks against the enemy unit with one of the friendly unit's ranged weapons. They can't score critical hits. Each unmodified hit roll of 6 also inflicts D3 mortal damage on each enemy unit within 3\" of the target and raises your opponent's fury level by 1 (to a maximum of 7). Each unmodified hit roll of 1 inflicts D3 mortal damage, with no ward rolls, on each friendly unit in combat with the target. The friendly unit can't use Eruption of Fury for the rest of the phase.", page: "General's Handbook 2026-27" }
+      ]
+    },
+    {
+      name: "Scourge of Aqshy",
+      hint: "You can take one of these heroic traits instead of a battletome one. Boons of Shadow go on non-HERO units, one per unit.",
+      items: [
+        { id: "soa-manifested", name: "Murder Manifested", source: "Heroic trait (Scourge of Aqshy)", timing: "Reaction: this HERO used Activate Place of Power", effect: "Use this instead of the Place of Power's own effect. Roll a dice. On a 1, this HERO suffers D3 mortal damage. On a 2+, if you have no Avatar of Khaine on the battlefield, set one up wholly within 12\" of this HERO, visible to them and more than 9\" from all enemy units." },
+        { id: "soa-loyal", kind: "battle", name: "Loyal Unto Death", source: "Heroic trait (Scourge of Aqshy)", timing: "Deployment phase", effect: "Pick another friendly DAUGHTERS OF KHAINE HERO with at least as much Health as this one. For the rest of the battle, if that HERO would be destroyed while this one is within its combat range, it isn't: the remaining damage has no effect and you Heal (D3) it, then this HERO is destroyed instead." },
+        { id: "soa-honoured", name: "Honoured Among Sects", source: "Heroic trait (Scourge of Aqshy)", timing: "Passive", effect: "While this HERO is anointed, every Blessing of Khaine applies to them as if it were active. Tick it in the Anointed hero panel when you anoint them." },
+        { id: "soa-ulguan", name: "Ulguan Reactions", source: "Boon of Shadow (Scourge of Aqshy)", timing: "Passive", effect: "Each unmodified save roll of 6 for a combat attack that targets this unit inflicts 1 mortal damage on the attacker once the fight is resolved." },
+        { id: "soa-talismans", name: "Talismans of Shadow", source: "Boon of Shadow (Scourge of Aqshy)", timing: "Reaction: you declared a SPELL, PRAYER or Unbind for a unit within 3\" of this unit", effect: "Spend 1 rage dice to add 1 to that casting, chanting or unbinding roll. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7)." },
+        { id: "soa-tenebrous", name: "Tenebrous Aura", source: "Boon of Shadow (Scourge of Aqshy)", timing: "Start of any turn", effect: "Pick an enemy unit in combat with this unit. For the rest of the turn it can't Retreat, and abilities can't heal it or return slain models to it." }
+      ]
+    }
+  ],
+
+  // Spell, prayer and manifestation lores, shown for reference.
+  lores: [
+    {
+      name: "Lore of Shadows",
+      items: [
+        { id: "l-steed", name: "Steed of Shadows", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine unit wholly within 12\" of the caster. It can charge this turn even if it used a Run ability." },
+        { id: "l-mindrazor", name: "Mindrazor", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine unit wholly within 12\" of the caster. Its melee weapons have Charge (+1 Damage) until the start of your next turn." },
+        { id: "l-horror", name: "Black Horror of Ulgu", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a point within 18\" of the caster and up to 3 enemy units within 3\" of it. They can't use Run abilities until the start of your next turn." }
+      ]
+    },
+    {
+      name: "Prayers of the Khainite Cult",
+      items: [
+        { id: "l-catechism", name: "Catechism of Murder", source: "Prayer · chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine unit wholly within 12\" of the chanter. Its melee weapons have Crit (Auto-wound) until the start of your next turn. On a chanting roll of 7+, its combat attacks also score critical hits on unmodified 5+." },
+        { id: "l-covenant", name: "Covenant of the Iron Heart", source: "Prayer · chanting value 3", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine unit wholly within 12\" of the chanter. Add 10 to its control score until the start of your next turn. On a chanting roll of 6+, also ignore the first damage point allocated to it each phase." },
+        { id: "l-dance", name: "Dance of Doom", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick a visible friendly non-Unique Daughters of Khaine unit wholly within 12\" of the chanter. Add 1 to the Attacks of its melee weapons this turn. On a chanting roll of 10+, it can also use 2 Fight abilities this turn: after the first, it has Strike-last for the rest of the turn." }
+      ]
+    },
+    {
+      name: "Bloodshadow Rites (Scourge of Ghyran)",
+      hint: "Not current: this lore was for the General's Handbook 2025-26 season.",
+      items: [
+        { id: "sog-scathscale", name: "Scáthscale", source: "Prayer · chanting value 3", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, subtract 1 from wound rolls for combat attacks that target it. On a chanting roll of 8+, this applies instead to friendly Daughters of Khaine AELF INFANTRY units wholly within 12\" of that unit." },
+        { id: "sog-exultation", name: "Exultation of Murder", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick a friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST. Until the start of your next turn, add 1 to its wound rolls for combat attacks. On a chanting roll of 9+, also add 1 to the Attacks of its melee weapons." },
+        { id: "sog-shadowstep", name: "Shadowstep", source: "Prayer · chanting value 3, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly Daughters of Khaine AELF INFANTRY unit wholly within 12\" of the PRIEST that hasn't been picked for this prayer this turn. It can move up to 6\", through enemy combat ranges but not ending in combat. On a chanting roll of 8+, pick a second eligible unit as well." }
+      ]
+    },
+    {
+      name: "Manifestations of Khaine",
+      items: [
+        { id: "l-viper", name: "Summon Bloodwrack Viper", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Bloodwrack Viper on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-heart", name: "Summon Heart of Fury", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Heart of Fury on the battlefield, set one up wholly within 18\" of the caster, visible to them." },
+        { id: "l-bladewind", name: "Summon Bladewind", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Bladewind on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." }
+      ]
+    }
+  ],
+
+  // Once per turn (army) battle trait, next to Blessings of Khaine.
+  perTurn: [
+    { id: "war-cry", name: "Strident War Cry", source: "Battle trait", timing: "Reaction: you declared a Charge ability for an anointed unit", effect: "Pick a friendly non-Hero Daughters of Khaine unit wholly within 12\" of the anointed unit that is not in combat and hasn't charged this turn. If the anointed unit charges, that unit can charge straight after it. You can re-roll that unit's charge rolls this phase." }
+  ],
 
   // Once-per-battle abilities. Tick the ones in your army under Your army.
   oncePerBattle: [
@@ -253,17 +336,10 @@ window.DOK_DATA = {
     {
       id: "krethusa",
       name: "Gift of Foresight",
+      holder: true,
       source: "Krethusa the Croneseer",
       timing: "Once per battle, your movement phase",
       effect: "Set up a replacement for a destroyed non-Unique Daughters of Khaine Aelf Infantry or Cavalry unit at half strength (rounded up), within 9\" of a battlefield edge and more than 9\" from enemy units."
-    },
-    {
-      id: "magma-map",
-      name: "Magma-Tunnel Map",
-      source: "Artefact (Sparks of Aqshy)",
-      page: "General's Handbook 2026-27",
-      timing: "Once per battle, your movement phase",
-      effect: "Remove a friendly unit near a Place of Power and set it up near another Place of Power, away from enemy units."
     }
   ],
 
@@ -279,10 +355,23 @@ window.DOK_DATA = {
     ],
     epiphany:
       "Murderous Epiphany (regiment ability, once per battle, your hero phase): friendly units gain the Blood Rite they would get at the start of the next battle round now. They don't gain it twice.",
+    // Heartflayer Troupe enhancements and regiment ability that aren't once
+    // per battle. Ticked ones show as cards.
+    enhancements: {
+      name: "Heartflayer Troupe extras",
+      hint: "Tick the regiment ability and the enhancement you took. Your general has one enhancement.",
+      items: [
+        { id: "blessing", holder: false, name: "Blessing of Khaine", source: "Regiment ability", timing: "Once per turn, any combat phase", effect: "Pick a friendly unit, other than your general, wholly within 12\" of your general. Add 1 to its ward rolls this phase." },
+        { id: "bathed", name: "Bathed in Blood", source: "Enhancement", timing: "Passive", effect: "Each time your general slays a model, Heal (1) your general." },
+        { id: "revenge", name: "Fuelled by Revenge", source: "Enhancement", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly Blood Stalkers while they are wholly within 12\" of your general." },
+        { id: "orator", name: "Zealous Orator", source: "Enhancement", timing: "Your hero phase", effect: "Pick a friendly unit wholly within 9\" of your general that is not in combat and roll a dice for each of its slain models. For each 5+, return 1 slain model to it." }
+      ]
+    },
     oncePerBattle: [
       {
         id: "shademist",
         name: "Flask of Shademist",
+        holder: true,
         source: "Heartflayer Troupe enhancement",
         timing: "Once per battle, any combat phase",
         effect: "Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units wholly within 12\" of your general."
@@ -290,6 +379,7 @@ window.DOK_DATA = {
       {
         id: "boiling-blood",
         name: "Boiling Blood",
+        holder: true,
         source: "Khainite Shadow Coven",
         timing: "Once per battle",
         effect: "Roll a dice for a visible enemy unit within 12\" of your general. If it equals or beats that unit's Save, halve its Move until your next turn."

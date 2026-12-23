@@ -10,24 +10,27 @@
 
   // ---------- Battletome ----------
 
-  const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]);
+  const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]).concat(T.pickedRules(DATA.options, "battle", c));
+  const perTurnItems = (c) => DATA.perTurn.concat(T.formationTurn(DATA.formations, c), T.pickedRules(DATA.options, "turn", c));
 
   const renderArmy = (c) =>
     fold("army", "Your army", !!c.deploy,
-      `<div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${T.pickList(DATA.extras, c)}`);
+      `${T.formationPick(DATA.formations, c)}
+      <h3>Units</h3>
+      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
+      ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
 
   const battletome = {
     id: "battletome",
     slot: "bt", // where this mode is saved. Never change it after release.
     name: "Battletome",
     // State for a new battle. `prev` is the last battle: keep army choices.
-    fresh: (prev) => ({ deploy: true, turn: 1, points: 0, opb: T.freshOnce(prev) }),
+    fresh: (prev) => ({ deploy: true, turn: 1, points: 0, formation: (prev && prev.formation) || "", perTurn: {}, opb: T.freshOnce(prev) }),
     turnLabel: (c) => T.turnLabel(c.deploy ? 0 : c.turn),
     // Returns HTML. Wrap any text from data.js in esc().
     render(c) {
       const once = onceItems(c);
-      if (c.deploy) return T.deployPanel(once, c, battletome, "Tick what's in your army below.") + renderArmy(c);
+      if (c.deploy) return T.deployPanel(once, c, battletome, "Tick what's in your army below.") + renderArmy(c) + T.loresPanel(DATA.lores);
       const r = DATA.resource;
       return `<section class="feature">
           <h2>${esc(r.name)}: ${c.points}</h2>
@@ -41,10 +44,11 @@
           <h2>Battle round ${T.roundOf(c.turn)} · Turn ${T.turnInRound(c.turn)}</h2>
           ${T.pips(c.turn, T.TURNS, true)}
           ${T.onceReminder(once, c, battletome)}
+          ${T.perTurnList(perTurnItems(c), c)}
           <div class="options">${r.levels.map((l) => card({ name: `${l.at}+`, effect: l.effect }, { cls: c.points >= l.at ? "selected" : "dim" })).join("")}</div>
           <button class="primary" data-action="end-turn" ${c.turn >= T.TURNS ? "disabled" : ""}>Next turn</button>
         </section>
-        ${T.oncePanel(once, c, battletome)}${renderArmy(c)}`;
+        ${T.oncePanel(once, c, battletome)}${renderArmy(c)}${T.loresPanel(DATA.lores)}`;
     },
     // One function per data-action. Change `c` directly: the core then saves,
     // adds an undo step and redraws. Return "top" to scroll up.
@@ -54,6 +58,7 @@
       },
       "end-turn"(c) {
         c.turn = Math.min(T.TURNS, c.turn + 1);
+        c.perTurn = {};
         return "top";
       }
     }

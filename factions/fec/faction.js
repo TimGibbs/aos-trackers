@@ -10,7 +10,7 @@
   const M_SOURCES = T.byId(DATA.matched.sources);
   const S_DELUSIONS = T.byId(DATA.spearhead.delusions);
   const HEROES = DATA.matched.sources.filter((s) => !s.always);
-  const LUCID = { id: "lucid", name: "Almost Lucid", source: "Charnel Watch", timing: "Reaction: delusion roll", phase: "black", effect: "Re-roll the delusion roll." };
+  const LUCID = { id: "lucid", holder: true, name: "Almost Lucid", source: "Charnel Watch", timing: "Reaction: delusion roll", phase: "black", effect: "Re-roll the delusion roll." };
 
   const OUTCOME_TEXT = {
     first: { label: "First turn", text: "Pick any delusion that is available to you." },
@@ -89,7 +89,8 @@
     return { outcome, options };
   }
 
-  const matchedOnce = (m) => DATA.matched.oncePerBattle.filter((a) => a.always || m.opb.enabled[a.id]);
+  const matchedOnce = (m) => DATA.matched.oncePerBattle.filter((a) => a.always || m.opb.enabled[a.id]).concat(T.pickedRules(DATA.options, "battle", m));
+  const matchedPerTurn = (m) => DATA.matched.perTurn.concat(T.formationTurn(DATA.formations, m), T.pickedRules(DATA.options, "turn", m));
 
   function renderMatchedTurn(m) {
     const n = m.history.length + 1;
@@ -114,7 +115,7 @@
       ${T.pips(n, T.TURNS, true)}
       <p class="hint">Use this at the start of every turn, yours and your opponent's.</p>
       ${T.ruleRef(DATA.matched.kingdomDeluded)}
-      ${T.onceReminder(matchedOnce(m), m, matched)}${body}
+      ${T.onceReminder(matchedOnce(m), m, matched)}${T.perTurnList(matchedPerTurn(m), m)}${body}
     </section>`;
   }
 
@@ -128,12 +129,14 @@
       .map((a) => check("once-enable", a.id, m.opb.enabled[a.id], a.source, `${a.name} (${a.timing.toLowerCase()})`))
       .join("");
     return fold("army", "Your army", !!m.deploy,
-      `<p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions. The Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden have no delusion, so don't tick those.</p>
+      `${T.formationPick(DATA.formations, m)}
+      <h3>Heroes with delusions</h3>
+      <p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions. The Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden have no delusion, so don't tick those.</p>
       <div class="checks">${heroes}</div>
       <h3>Once-per-battle extras</h3>${extras}
       <h3>Regiments of renown</h3>
       ${check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion.")}
-      ${T.pickList(DATA.ghyran, m)}`);
+      ${DATA.options.map((g) => T.pickList(g, m)).join("")}`);
   }
 
   function renderBattlefield(m) {
@@ -159,16 +162,23 @@
       army: prev ? prev.army : {},
       status: {}, // hero id -> "field" | "reserve" | "gone"
       scarletJury: prev ? prev.scarletJury : false,
+      formation: (prev && prev.formation) || "",
+      perTurn: {},
       opb: T.freshOnce(prev),
       history: [], // { roll, mod, outcome, delusion }
       pending: { roll: null, mod: 0 },
       selected: null
     }),
+    // Saves from before battle formations could be picked.
+    upgrade(m) {
+      if (!m.perTurn) m.perTurn = {};
+      T.upgradeFormation(DATA.formations, m);
+    },
     turnLabel: (m) => T.turnLabel(m.deploy ? 0 : Math.min(m.history.length + 1, T.TURNS)),
     render(m) {
       const once = matchedOnce(m);
       if (m.deploy) {
-        return T.deployPanel(once, m, matched, "Tick the heroes in your army below and set any that start in reserve.") + renderMatchedArmy(m) + renderBattlefield(m);
+        return T.deployPanel(once, m, matched, "Tick the heroes in your army below and set any that start in reserve.") + renderMatchedArmy(m) + renderBattlefield(m) + T.loresPanel(DATA.lores);
       }
       const prev = last(m.history);
       const jury = m.scarletJury
@@ -181,6 +191,7 @@
         renderHistory(m.history, M_DELUSIONS, T.turnLabel),
         renderMatchedArmy(m),
         renderBattlefield(m),
+        T.loresPanel(DATA.lores),
         fold("all", "All available delusions", false, `<div class="options">${available(m).map((d) => delusion(d)).join("")}</div>`),
         '<p class="footnote">Nagash ignores delusion abilities.</p>'
       ].join("");
@@ -213,6 +224,7 @@
         m.history.push({ roll: m.pending.roll, mod: m.pending.mod, outcome: choice.outcome, delusion: sel });
         m.pending = { roll: null, mod: 0 };
         m.selected = null;
+        m.perTurn = {};
         return "top";
       },
       "undo-turn"(m) {
@@ -220,6 +232,7 @@
         if (!h) return;
         m.pending = { roll: h.roll, mod: h.mod || 0 };
         m.selected = h.delusion;
+        m.perTurn = {};
       }
     }
   };
@@ -240,6 +253,8 @@
     return { outcome: "change", options: options.filter((d) => d.id !== prev.delusion) };
   }
 
+  const spearheadOnce = (s) => [LUCID].concat(T.pickedRules([DATA.spearhead.enhancements], "battle", s));
+
   function renderSpearheadTurn(s) {
     const n = s.history.length + 1;
     if (n > T.ROUNDS) {
@@ -250,7 +265,7 @@
     if (prev && s.pending.roll != null) {
       if (s.pending.rerolledFrom != null) body += `<p class="hint">Re-rolled from ${s.pending.rerolledFrom} with Almost Lucid.</p>`;
       else if (s.lucidUsed) body += '<p class="hint">Almost Lucid has been used this battle.</p>';
-      else body += '<button class="secondary" data-action="lucid">Use Almost Lucid (re-roll, once per battle)</button>';
+      else if (!T.silenced(LUCID, s)) body += '<button class="secondary" data-action="lucid">Use Almost Lucid (re-roll, once per battle)</button>';
     }
     body += renderChoice(spearheadChoice(s), s.selected, prev ? 2 : 1, prev ? "Lock in for this round" : "Lock in for round 1");
     return `<section class="panel turn">
@@ -258,14 +273,15 @@
       ${T.pips(n, T.ROUNDS)}
       <p class="hint">Use this at the start of each battle round. On later rounds: 1–3 you must change, 4+ you must keep.</p>
       ${T.ruleRef(DATA.spearhead.madness)}
-      ${T.onceReminder([LUCID], s, spearhead)}${body}
+      ${T.onceReminder(spearheadOnce(s), s, spearhead)}${body}
     </section>`;
   }
 
   const renderSpearheadArmy = (s) =>
-    fold("army", "Your delusions", !!s.deploy,
+    fold("army", "Your Spearhead", !!s.deploy,
       `<p class="hint">Tick the delusions your Charnel Watch can pick from this battle, based on the regiment ability you chose.</p>
-      <div class="checks">${DATA.spearhead.delusions.map((d) => check("available", d.id, s.available.includes(d.id), d.name, d.effect.join(" "))).join("")}</div>`);
+      <div class="checks">${DATA.spearhead.delusions.map((d) => check("available", d.id, s.available.includes(d.id), d.name, d.effect.join(" "))).join("")}</div>
+      ${T.pickList(DATA.spearhead.enhancements, s)}`);
 
   const spearhead = {
     id: "spearhead",
@@ -281,7 +297,8 @@
       selected: null
     }),
     turnLabel: (s) => `Round ${Math.min(s.history.length + 1, T.ROUNDS)}`,
-    usedLabel(s) {
+    usedLabel(s, x) {
+      if (x.id !== LUCID.id) return s.opb.used[x.id];
       if (!s.lucidUsed) return null;
       const i = s.history.findIndex((h) => h.rerolledFrom != null);
       return i < 0 ? "Used" : `Round ${i + 1}`;
@@ -292,7 +309,7 @@
       return [
         renderCurrent(prev && S_DELUSIONS[prev.delusion]),
         renderSpearheadTurn(s),
-        T.oncePanel([LUCID], s, spearhead),
+        T.oncePanel(spearheadOnce(s), s, spearhead),
         renderHistory(s.history, S_DELUSIONS, (n) => `Round ${n}`),
         renderSpearheadArmy(s)
       ].join("");
@@ -311,8 +328,11 @@
         s.pending = { roll: T.d6(), rerolledFrom: s.pending.roll };
         s.selected = null;
       },
-      "once-toggle"(s) {
-        s.lucidUsed = !s.lucidUsed;
+      "once-toggle"(s, el) {
+        const id = el.dataset.id;
+        if (id === LUCID.id) s.lucidUsed = !s.lucidUsed;
+        else if (s.opb.used[id]) delete s.opb.used[id];
+        else s.opb.used[id] = spearhead.turnLabel(s);
       },
       select: matched.actions.select,
       confirm(s) {
