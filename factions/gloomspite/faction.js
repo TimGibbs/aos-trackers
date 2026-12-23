@@ -219,7 +219,7 @@
       <h3>Units in my army</h3>
       <p class="hint">Only Bad Moon effects for these keywords are shown.</p>
       <div class="checks cols">${DATA.keywords.map((k) => check("kw", k.id, c.keywords[k.id], k.name, k.note)).join("")}</div>
-      ${DATA.options.map((x) => T.pickList(x, c)).join("")}`);
+      ${T.pickList(DATA.options, c)}`);
 
   function renderLog(c) {
     if (!c.log.length) return "";

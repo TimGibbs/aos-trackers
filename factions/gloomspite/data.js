@@ -138,7 +138,7 @@ window.GG_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "Special Knick-knacks go on non-HERO units, one per unit.",
+      hint: "Your army can also have one of the Special Knick-knacks, on a non-HERO unit.",
       items: [
         { id: "soa-fizzcap", kind: "battle", name: "Fizzcap", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Any hero phase", effect: "This unit can use a Summon spell from your manifestation lore as if it had WIZARD (1). The casting roll counts as an unmodifiable 12 and can't be unbound. Then, if this unit isn't MOONCLAN, roll a dice: on a 1–4, 1 model in it is slain." },
         { id: "soa-spoofshrooms", name: "Spoofshrooms", source: "Special Knick-knack (Scourge of Aqshy)", timing: "End of any turn", effect: "Roll a dice, or D3+3 if this unit is GITMOB. The unit can move up to that many inches, through enemy combat ranges but not ending in combat." },
@@ -209,7 +209,7 @@ window.GG_DATA = {
       abilities: [
         { id: "moon-and-loon", name: "The Moon and the Loon", kind: "passive", timing: "Passive", effect: "While a friendly unit is wholly within 9\" of a friendly Skragrott, Malevolent Moon or Bad Moon Loonshrine: non-Squig Moonclan units add 5 to their control scores, and Squig units can use a Move of 4 instead of rolling.", updates: [{ page: 46 }, { page: 47, faq: true }] },
         { id: "kings-guards", name: "Da King's Guards", kind: "passive", timing: "Passive", effect: "A friendly Hero with a friendly Troggoth unit in its combat range has Ward (4+). For each successful ward roll, you can allocate 1 damage to that Troggoth unit instead." },
-        { id: "loonkings-court", name: "Da Loonking's Court", kind: "battle", timing: "Deployment phase", effect: "Up to D3 non-Unique King's Gitz Heroes without an enhancement each get an enhancement." },
+        { id: "loonkings-court", name: "Da Loonking's Court", kind: "battle", extraPicks: { count: 3 }, timing: "Deployment phase", effect: "Up to D3 non-Unique King's Gitz Heroes without an enhancement each get an enhancement." },
         { id: "kings-adjutant", name: "Da King's Adjutant", kind: "battle", optional: true, source: "Heroic trait", timing: "End of your turn", effect: "If this unit is within 12\" of a friendly Bad Moon Loonshrine, replace a destroyed non-reinforced, non-Hero, non-Monster King's Gitz unit. Can't be used in the same turn as the Loonshrine's Moonclan Lairs.", updates: [{ page: 46 }] },
         { id: "glarejester", name: "Glarejester", kind: "other", optional: true, source: "Heroic trait", timing: "Your movement phase", effect: "Roll a D3 and add it to a friendly Infantry unit's Move. If it ends within 3\" of this Hero, the Hero takes mortal damage equal to the roll." },
         { id: "moonhoned-shiv", name: "Moonhoned Shiv", kind: "other", optional: true, source: "Artefact", timing: "Deployment phase", effect: "Add 1 to the Attacks of one of the bearer's melee weapons, plus 1 more each time the bearer Retreats. The effects stack.", updates: [{ page: 46 }] },

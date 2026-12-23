@@ -76,9 +76,9 @@
     return `<button class="seg${active ? " active" : ""}" data-action="${action}" data-value="${esc(value)}"${extra || ""}>${label}</button>`;
   }
 
-  function check(action, id, checked, title, note, cls) {
-    return `<label class="check${cls || ""}">
-      <input type="checkbox" data-action="${action}" data-id="${esc(id)}" ${checked ? "checked" : ""}>
+  function check(action, id, checked, title, note, cls, disabled) {
+    return `<label class="check${cls || ""}${disabled ? " off" : ""}">
+      <input type="checkbox" data-action="${action}" data-id="${esc(id)}" ${checked ? "checked" : ""}${disabled ? " disabled" : ""}>
       <span><strong>${esc(title)}</strong>${note ? `<small>${esc(note)}</small>` : ""}</span>
     </label>`;
   }
@@ -217,17 +217,63 @@
     return on.length ? `<div class="options picked">${on.map((x) => heldCard(x, c, { src: abilitySrc(x) })).join("")}</div>` : "";
   }
 
+  // ---------- One enhancement of each type ----------
+
+  // An army takes one enhancement of each type: one heroic trait, one artefact
+  // and so on, whichever table it comes from. The type is the item's `source`
+  // without anything in brackets, so "Artefact (Scourge of Aqshy)" is an
+  // Artefact. Set `type` on an item to override that.
+  const typeOf = (x) => x.type || String(x.source || "").replace(/\s*\(.*$/, "");
+
+  // The ticked item of a type, or null. `groups` is a list of pickList groups.
+  const pickedOf = (groups, type, c) => groups.flatMap((g) => g.items).find((x) => typeOf(x) === type && c.opb.enabled[x.id]) || null;
+
+  // Works out what can still be ticked. `rules` are the army's own rules: one
+  // with `extraPicks: { count, types }` lets it take that many more, of any
+  // type if `types` is left out.
+  function pickLimits(items, c, rules) {
+    const grants = (rules || []).filter((x) => x.extraPicks);
+    const ticked = {};
+    items.forEach((x) => {
+      if (c.opb.enabled[x.id]) (ticked[typeOf(x)] = ticked[typeOf(x)] || []).push(x.name);
+    });
+    const count = (type) => (ticked[type] || []).length;
+    const limit = (type) => 1 + grants.reduce((n, x) => n + (x.extraPicks.types && x.extraPicks.types.includes(type) ? x.extraPicks.count : 0), 0);
+    const spare = grants.reduce((n, x) => n + (x.extraPicks.types ? 0 : x.extraPicks.count), 0);
+    const over = (skip) => Object.keys(ticked).reduce((n, type) => n + (type === skip ? 0 : Math.max(0, count(type) - limit(type))), 0);
+    const max = (type) => limit(type) + Math.max(0, spare - over(type));
+    return {
+      full: (x) => !c.opb.enabled[x.id] && count(typeOf(x)) >= max(typeOf(x)),
+      names: (x) => ticked[typeOf(x)].join(", "),
+      // Saves from before this limit can have too many ticked. They are left
+      // for the player to sort out.
+      warning: Object.keys(ticked)
+        .filter((type) => count(type) > max(type))
+        .map((type) => `<p class="warn over-limit">${esc(type)}: you have ${count(type)} ticked (${esc(ticked[type].join(", "))}), but your army can take ${max(type)}.</p>`)
+        .join(""),
+      hint: grants.map((x) => `<p class="hint">${esc(x.name)} lets you tick up to ${x.extraPicks.count} more${x.extraPicks.types ? ` (${esc(x.extraPicks.types.join(", "))})` : ""}.</p>`).join("")
+    };
+  }
+
+  const pickCheck = (x, c, limits, note) => {
+    const full = limits.full(x);
+    return check("once-enable", x.id, c.opb.enabled[x.id], x.name, full ? `${note} · You already have ${limits.names(x)}` : note, "", full);
+  };
+
   // Extra rules a player can switch on under "Your army", such as a
-  // campaign supplement's battle formations. `group` is { name, hint, items }.
+  // campaign supplement's battle formations. Each group is { name, hint, items }.
+  // Pass all of an army's groups together, so that the limit of one
+  // enhancement of each type counts across them.
   // Ticked items show as cards. Each belongs to one unit, so it gets the
   // holder's button, unless it sets `holder: false`. The ticks live in the once-per-battle
   // `enabled` list, so they carry over to a new battle: give items ids that
   // don't clash with `oncePerBattle`.
-  function pickList(group, c) {
-    if (!group) return "";
-    return `<h3>${esc(group.name)}</h3>${group.hint ? `<p class="hint">${esc(group.hint)}</p>` : ""}
-      <div class="checks">${group.items.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, x.source)).join("")}</div>
-      ${heldCards(group.items, c)}`;
+  function pickList(groups, c) {
+    const list = [].concat(groups || []);
+    const limits = pickLimits(list.flatMap((g) => g.items), c);
+    return limits.warning + list.map((g) => `<h3>${esc(g.name)}</h3>${g.hint ? `<p class="hint">${esc(g.hint)}</p>` : ""}
+      <div class="checks">${g.items.map((x) => pickCheck(x, c, limits, x.source)).join("")}</div>
+      ${heldCards(g.items, c)}`).join("");
   }
 
   // ---------- Battle formations, enhancements and lores ----------
@@ -351,10 +397,11 @@
       </section>`;
     }
 
+    const limits = pickLimits(optional, c, army.abilities);
     const setup = optional.length
       ? fold("army", "Your army", n === 0,
-          `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker. If the unit holding one dies, mark it here to silence the rule.</p>
-          <div class="checks">${optional.map((x) => check("once-enable", x.id, c.opb.enabled[x.id], x.name, abilitySrc(x))).join("")}</div>
+          `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker. If the unit holding one dies, mark it here to silence the rule.</p>${limits.hint}${limits.warning}
+          <div class="checks">${optional.map((x) => pickCheck(x, c, limits, abilitySrc(x))).join("")}</div>
           ${heldCards(optional, c)}`)
       : "";
 
@@ -636,7 +683,7 @@
   window.Tracker = {
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
-    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList,
+    freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList, pickedOf,
     held, heldCard, silenced, revive,
     formationPick, formationTurn, formationOf, upgradeFormation, pickedRules, loresPanel
   };

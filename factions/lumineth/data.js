@@ -89,7 +89,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Flawless Manoeuvres go on units that aren't HEROES or MONSTERS, one per unit.",
+      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Flawless Manoeuvres, on a unit that isn't a HERO or MONSTER.",
       items: [
         // Takes one rune out of Depict Rune: see faction.js.
         { id: "soa-scholar", name: "Scholar of the Sigils", source: "Heroic trait (Scourge of Aqshy)", timing: "Deployment phase", effect: "Pick a rune. This HERO has its effect for the rest of the battle, but you can't depict that rune this battle." },
@@ -191,7 +191,7 @@ window.FACTION_DATA = {
       requirement: "VANARI units that aren't UNIQUE, plus The Light of Eltharion. No Regiments of Renown.",
       widget: "labours",
       abilities: [
-        { id: "valour", name: "Rewards of Valour", kind: "battle", timing: "Deployment phase", effect: "Pick a friendly VANARI HERO that isn't UNIQUE and has no artefact of power. Give it one of the artefacts below: tick it under Your army." },
+        { id: "valour", name: "Rewards of Valour", kind: "battle", extraPicks: { count: 1, types: ["Artefact"] }, timing: "Deployment phase", effect: "Pick a friendly VANARI HERO that isn't UNIQUE and has no artefact of power. Give it one of the artefacts below: tick it under Your army." },
         // `labour` abilities count towards the Blessing of Tyrion.
         { id: "control", name: "Labour of Control", kind: "battle", labour: "At least 1 different friendly unit within 6\" of each battlefield edge.", timing: "End of any turn", effect: "Needs at least 1 different friendly unit within 6\" of each battlefield edge. For the rest of the battle, add 2\" to the Move of friendly LUMINETH REALM-LORDS units." },
         { id: "might", name: "Labour of Might", kind: "battle", labour: "3 or more enemy units destroyed this battle.", timing: "End of any turn", effect: "Needs 3 or more enemy units destroyed this battle. For the rest of the battle, add 1 to wound rolls for friendly LUMINETH REALM-LORDS units' combat attacks." },

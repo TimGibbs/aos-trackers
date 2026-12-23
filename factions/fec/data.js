@@ -47,7 +47,7 @@ window.FEC_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these artefacts instead of a battletome one. Noble Pursuits go on non-HERO INFANTRY or CAVALRY units, one per unit.",
+      hint: "You can take one of these artefacts instead of a battletome one. Your army can also have one of the Noble Pursuits, on a non-HERO INFANTRY or CAVALRY unit.",
       items: [
         { id: "soa-cap", name: "Fool's Cap", source: "Artefact (Scourge of Aqshy)", timing: "Any movement phase, 1 rage dice", effect: "Pick a visible enemy unit within 12\" of the bearer. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7). For the rest of the turn, add 1 to the target's charge rolls, but it must end charges within 1/2\" of the bearer if it can. While it is in combat with the bearer, subtract 1 from hit rolls for its combat attacks that don't target the bearer." },
         { id: "soa-flags", name: "Flayed Flags", source: "Artefact (Scourge of Aqshy)", timing: "Your hero phase", effect: "Pick an objective you don't control within 18\" of the bearer. Until the start of your next turn, your opponent can't spend rage dice on Fight Through the Pain for units contesting it." },

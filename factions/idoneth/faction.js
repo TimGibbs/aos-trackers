@@ -121,7 +121,7 @@
   function renderArmy(c) {
     return fold("army", "Your army", !!c.deploy,
       `${T.formationPick(DATA.formations, c)}
-      ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
+      ${T.pickList(DATA.options, c)}`);
   }
 
   const renderRules = () => T.loresPanel(DATA.lores);

@@ -79,7 +79,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these artefacts, the Relics of Nature, instead of a battletome one. Aspects of the Deepwoods go on non-HERO, non-MONSTER units, one per unit.",
+      hint: "You can take one of these artefacts, the Relics of Nature, instead of a battletome one. Your army can also have one of the Aspects of the Deepwoods, on a non-HERO, non-MONSTER unit.",
       items: [
         { id: "glamourweave", name: "Glamourweave", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each turn, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer." },
         { id: "soa-mystiflies", name: "Dancing Mystiflies", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "The bearer can Unbind as if it had WIZARD (1), or one extra time each phase if it is already a WIZARD. If it unbinds the spell and the caster is within the creeping overgrowth, inflict mortal damage on the caster equal to the difference between the two rolls, up to 6." },
