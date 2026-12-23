@@ -9,25 +9,64 @@ window.FEC_DATA = {
   // Where the latest official rules are published. `for` lists the mode and
   // army ids each one covers.
   sources: [
-    { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
-    { name: "Scourge of Ghyran: Flesh-eater Courts", covers: "Impassioned Serfs and Questing Courtiers battle formations, Monstrous Traits, and Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden", where: "Free download from Warhammer Community", download: true, for: ["matched"] },
-    { name: "General's Handbook 2026-27", covers: "Magma-Tunnel Map (Sparks of Aqshy)", where: "Printed book", for: ["matched"] },
+    { name: "Battletome: Flesh-eater Courts (2025)", covers: "Battle traits, delusions, battle formations, heroic traits, artefacts, lores, warscrolls, and the Knights of New Summercourt and Equinox Feast Armies of Renown", where: "Printed book", for: ["matched", "knights", "equinox"] },
+    { name: "Scourge of Aqshy: Flesh-eater Courts", covers: "Fool's Cap, Flayed Flags and Ring of Nightmarish Visions artefacts, and the Noble Pursuits", where: "Free download from Warhammer Community", download: true, for: ["matched"] },
+    { name: "Scourge of Ghyran: Flesh-eater Courts", covers: "Impassioned Serfs and Questing Courtiers battle formations, Monstrous Traits, and Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["matched"] },
+    { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["matched"] },
     { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
 
-  // Scourge of Ghyran: Flesh-eater Courts. Ticked under Your army and shown
-  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
-  ghyran: {
-    name: "Scourge of Ghyran",
-    hint: "Extra battle formations, and Monstrous Traits for MONSTERS. Pick a formation from here or the battletome.",
-    items: [
-      { id: "sog-serfs", name: "Overwhelming Hordes", source: "Battle formation: Impassioned Serfs", timing: "Any combat phase", effect: "Pick a friendly SERFS unit that is in combat and did not charge this turn, and an enemy unit in combat with it. That enemy unit can't make pile-in moves for the rest of the turn." },
-      { id: "sog-courtiers", name: "The Blessing of the Chalice", source: "Battle formation: Questing Courtiers", timing: "Passive", effect: "Friendly FEC HEROES that have destroyed a unit this battle have Ward (5+)." },
-      { id: "sog-revered", name: "Revered Monstrosity", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks with Companion weapons made by other friendly non-UNIQUE FEC MONSTERS while they are wholly within 12\" of this unit." },
-      { id: "sog-savage", name: "Savage Abomination", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to the Attacks of this unit's Companion melee weapons." },
-      { id: "sog-resilient", name: "Horribly Resilient", source: "Monstrous Trait", timing: "End of any turn", effect: "Heal (D3) this unit, or Heal (2D3) if it is not a HERO." }
-    ]
-  },
+  // Battle formations. `perTurn` ones join the once-per-turn list. `was` is
+  // the id of the tick that older saves used.
+  formations: [
+    { id: "echelon", name: "Knightly Echelon", ability: { id: "f-echelon", name: "Sound the Charge", source: "Knightly Echelon", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly KNIGHTS units that charged this turn while they are wholly within 12\" of a friendly FEC HERO." } },
+    { id: "hunt", name: "The Royal Hunt", perTurn: true, ability: { id: "f-hunt", name: "Like Snapping Hounds", source: "The Royal Hunt", timing: "End of any turn", effect: "Each friendly SERFS unit in combat makes a pile-in move. Then pick an enemy unit in combat with it and roll a D3: on a 2+, inflict that much mortal damage on the enemy unit." } },
+    { id: "manor", name: "Lords of the Manor", ability: { id: "f-manor", name: "Raise the Banners", source: "Lords of the Manor", timing: "Passive", effect: "When another ability returns slain models to a friendly unit that is not in combat, a SERFS unit gets 1 more model back. A KNIGHTS unit gets 1 more on a 4+.", updates: [{ page: 43 }] } },
+    { id: "menagerie", name: "Royal Menagerie", ability: { id: "f-menagerie", name: "Indulge, My Pretties", source: "Royal Menagerie", timing: "Passive", effect: "Applies to friendly non-HERO FEC MONSTERS and BEASTS wholly within 12\" of a friendly FEC HERO. They can use a RAMPAGE ability on their warscroll even if another friendly MONSTER has already used it this turn. If they charge with an unmodified charge roll of 9+, they have STRIKE-FIRST for the rest of the turn." } },
+    { id: "serfs", was: "sog-serfs", name: "Impassioned Serfs", ability: { id: "f-serfs", name: "Overwhelming Hordes", source: "Impassioned Serfs (Scourge of Ghyran, not current)", timing: "Any combat phase", effect: "Pick a friendly SERFS unit that is in combat and did not charge this turn, and an enemy unit in combat with it. That enemy unit can't make pile-in moves for the rest of the turn." } },
+    { id: "questing", was: "sog-courtiers", name: "Questing Courtiers", ability: { id: "f-questing", name: "The Blessing of the Chalice", source: "Questing Courtiers (Scourge of Ghyran, not current)", timing: "Passive", effect: "Friendly FEC HEROES that have destroyed a unit this battle have Ward (5+)." } }
+  ],
+
+  // Options ticked under Your army. Ticked ones show as cards. Those with kind
+  // "battle" or "turn" also join the once-per-battle or once-per-turn list.
+  options: [
+    {
+      name: "Heroic traits and artefacts",
+      hint: "From the battletome and the General's Handbook. HEROES only.",
+      items: [
+        { id: "stronger", name: "Stronger in Madness", source: "Heroic trait", timing: "Passive", effect: "Ignore the first damage point allocated to this HERO each phase. Weapon abilities, other than Companion, have no effect for combat attacks that target them." },
+        { id: "beyond-reason", name: "Savage Beyond Reason", source: "Heroic trait", timing: "Passive", effect: "Add 1 to the Attacks of this HERO's melee weapons, Companion weapons included, if they didn't use a FIGHT ability in the previous turn. Add 2 instead until they first use a FIGHT ability this battle." },
+        { id: "taskmaster", name: "Cruel Taskmaster", source: "Heroic trait", timing: "Your charge phase", effect: "Pick a friendly non-HERO FEC unit wholly within 12\" of this HERO. You can re-roll its charge rolls this turn." },
+        { id: "femur", name: "The Splintered Femur", source: "Artefact", timing: "End of your turn", effect: "Pick an enemy unit in combat with the bearer and roll a D3. On a 2+, pick one: inflict that much mortal damage on it; lower its power level by 1 (to a minimum of 0) until the start of your next turn; or, if it is a MANIFESTATION, banish it.", updates: [{ page: 43 }] },
+        { id: "vestments", name: "Charnel Vestments", source: "Artefact", timing: "Passive", effect: "The bearer has PRIEST (1), or adds 1 to its chanting rolls if it is already a PRIEST. A WIZARD with this can't use SPELL and PRAYER abilities in the same phase." },
+        { id: "pennant", name: "The Grisly Pennant", source: "Artefact", timing: "Any combat phase", effect: "If the bearer charged this turn, pick an enemy unit in combat with it and roll a dice. On a 6, or if you beat its Control characteristic, for the rest of the turn subtract 1 from its hit rolls for combat attacks and add 1 to hit rolls for friendly combat attacks that target it." },
+        { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
+        { id: "tinderbox", name: "Tinderbox Charge", source: "Artefact (Sparks of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible Place of Power within 12\" of the bearer. Each unit within 3\" of it, yours and theirs, suffers D3 mortal damage. It can't be picked for Activate Place of Power until the start of your next turn.", page: "General's Handbook 2026-27" },
+        { id: "rage-runes", name: "Rage Runes", source: "Artefact (Sparks of Aqshy)", timing: "End of any turn, up to 3 rage dice", effect: "Pick an enemy unit in combat with the bearer, and another friendly unit out of combat that hasn't used Eruption of Fury this phase. Spend up to 3 rage dice and make that many attacks against the enemy unit with one of the friendly unit's ranged weapons. They can't score critical hits. Each unmodified hit roll of 6 also inflicts D3 mortal damage on each enemy unit within 3\" of the target and raises your opponent's fury level by 1 (to a maximum of 7). Each unmodified hit roll of 1 inflicts D3 mortal damage, with no ward rolls, on each friendly unit in combat with the target. The friendly unit can't use Eruption of Fury for the rest of the phase.", page: "General's Handbook 2026-27" }
+      ]
+    },
+    {
+      name: "Scourge of Aqshy",
+      hint: "You can take one of these artefacts instead of a battletome one. Noble Pursuits go on non-HERO INFANTRY or CAVALRY units, one per unit.",
+      items: [
+        { id: "soa-cap", name: "Fool's Cap", source: "Artefact (Scourge of Aqshy)", timing: "Any movement phase, 1 rage dice", effect: "Pick a visible enemy unit within 12\" of the bearer. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7). For the rest of the turn, add 1 to the target's charge rolls, but it must end charges within 1/2\" of the bearer if it can. While it is in combat with the bearer, subtract 1 from hit rolls for its combat attacks that don't target the bearer." },
+        { id: "soa-flags", name: "Flayed Flags", source: "Artefact (Scourge of Aqshy)", timing: "Your hero phase", effect: "Pick an objective you don't control within 18\" of the bearer. Until the start of your next turn, your opponent can't spend rage dice on Fight Through the Pain for units contesting it." },
+        { id: "soa-ring", name: "Ring of Nightmarish Visions", source: "Artefact (Scourge of Aqshy)", timing: "Any combat phase", effect: "Pick an enemy unit in combat with the bearer and roll dice equal to your fury level, adding 1 to each if the bearer charged this turn. Each 4+ inflicts 1 mortal damage on it." },
+        { id: "soa-homage", kind: "battle", name: "Homage and Fealty", source: "Noble Pursuit (Scourge of Aqshy)", timing: "Deployment phase", effect: "A KNIGHTS unit picks a friendly SERFS unit wholly within 12\" of it, or the other way round. For the rest of the battle, add 1 to save rolls for both units while they are within 3\" of and visible to each other." },
+        { id: "soa-chivalry", name: "Defenders of Chivalry", source: "Noble Pursuit (Scourge of Aqshy)", timing: "Passive", effect: "While your fury level is 7, add 1 to the Rend of this unit's melee weapons." },
+        { id: "soa-squires", name: "Loyal Squires", source: "Noble Pursuit (Scourge of Aqshy)", timing: "Any charge phase", effect: "Pick an enemy unit in combat with a friendly Varghulf Courtier. Add 2 to this unit's charge rolls this phase, but it must end any charge in combat with that enemy unit." }
+      ]
+    },
+    {
+      name: "Scourge of Ghyran",
+      hint: "Not current: these rules were for the General's Handbook 2025-26 season. Monstrous Traits are for MONSTERS. The Scourge of Ghyran battle formations are in the list above.",
+      items: [
+        { id: "sog-revered", name: "Revered Monstrosity", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks with Companion weapons made by other friendly non-UNIQUE FEC MONSTERS while they are wholly within 12\" of this unit." },
+        { id: "sog-savage", name: "Savage Abomination", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to the Attacks of this unit's Companion melee weapons." },
+        { id: "sog-resilient", name: "Horribly Resilient", source: "Monstrous Trait", timing: "End of any turn", effect: "Heal (D3) this unit, or Heal (2D3) if it is not a HERO." }
+      ]
+    }
+  ],
 
   matched: {
     // Errata to the A Kingdom Deluded battle trait, shown with the delusion roll.
@@ -56,23 +95,22 @@ window.FEC_DATA = {
         source: "Battle trait",
         timing: "Any combat phase",
         always: true,
-        effect: "Pick a friendly FEC HERO in combat. Until the end of the turn, add 1 to the Attacks of melee weapons used by friendly FEC units wholly within 12\" of that HERO."
-      },
-      {
-        id: "magmamap",
-        name: "Magma-Tunnel Map",
-        source: "Artefact (Sparks of Aqshy)",
-        page: "General's Handbook 2026-27",
-        timing: "Your movement phase",
-        effect: "The bearer, near a Place of Power, can move a nearby friendly unit that is not in combat to another Place of Power, away from enemy units."
+        effect: "Pick a friendly FEC HERO in combat. Until the end of the turn, add 1 to the Attacks of melee weapons, Companion weapons included, used by friendly FEC units wholly within 12\" of that HERO."
       },
       {
         id: "nagash",
         name: "Supreme Lord of the Undead",
+        holder: true,
         source: "Nagash",
         timing: "Your hero phase",
         effect: "Set up a replacement for a destroyed friendly non-HERO, non-UNIQUE DEATH unit within 12\" of Nagash and more than 9\" from all enemy units."
       }
+    ],
+    // Once per turn (army) battle traits.
+    perTurn: [
+      { id: "royal-blood", name: "Royal Blood", source: "Battle trait", timing: "Your hero phase", effect: "Heal (D3) any number of friendly ABHORRANTS." },
+      { id: "subjects", name: "Summon Loyal Subjects", source: "Battle trait", timing: "Your movement phase, 1 command point", effect: "Pick a friendly ABHORRANT and a destroyed friendly SERFS or KNIGHTS unit. Set up a replacement with half its models (rounding up) wholly within 6\" of a battlefield edge and more than 9\" from all enemy units." },
+      { id: "muster", name: "Muster Guard", source: "Battle trait", timing: "Your movement phase", effect: "Each friendly NOBLES unit returns up to 3 slain models to a friendly SERFS unit, or 1 slain model to a friendly KNIGHTS unit, wholly within 12\" of it. The same unit can't get models back from this more than once per turn." }
     ],
     delusions: [
       {
@@ -173,6 +211,34 @@ window.FEC_DATA = {
     ]
   },
 
+  // Spell, prayer and manifestation lores, shown for reference.
+  lores: [
+    {
+      name: "Lore of Madness",
+      items: [
+        { id: "l-feast", name: "Charnel Feast", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster and inflict D3 mortal damage on it. You can also pick a friendly SERFS unit within 6\" of the target: return 1 slain model to it for each damage point allocated." },
+        { id: "l-deranged", name: "Deranged Transformation", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly FEC INFANTRY or CAVALRY unit wholly within 12\" of the caster. Until the start of your next turn, add 2\" to its Move and add 1 to wound rolls for its combat attacks." },
+        { id: "l-miasma", name: "Miasma of Madness", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it suffers 1 mortal damage for each unmodified hit roll of 1 it makes for combat attacks, once the fight is resolved." }
+      ]
+    },
+    {
+      name: "Rites of Delusion",
+      items: [
+        { id: "l-excom", name: "Excommunication!", source: "Prayer · chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the chanter. Until the start of your next turn, ignore positive modifiers to its save rolls. On a chanting roll of 10+, it can't make ward rolls either." },
+        { id: "l-conviction", name: "Charnel Conviction", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick a visible friendly FEC unit wholly within 12\" of the chanter. It has Ward (5+) until the start of your next turn. On a chanting roll of 10+, pick a second unit." },
+        { id: "l-favour", name: "The Summerking's Favour", source: "Prayer · chanting value 5", timing: "Your hero phase", effect: "Pick a visible friendly FEC HERO, other than Nagash, wholly within 12\" of the chanter. Add 1 to the Damage of their melee weapons this turn. On a chanting roll of 10+, you can instead let them use 2 FIGHT abilities this turn: after the first, they have STRIKE-LAST for the rest of the turn." }
+      ]
+    },
+    {
+      name: "Manifested Insanity",
+      items: [
+        { id: "l-barricade", name: "Summon Cadaverous Barricade", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Cadaverous Barricade on the battlefield, set one up wholly within 18\" of the caster, visible to them." },
+        { id: "l-stampede", name: "Summon Corpsemare Stampede", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Corpsemare Stampede on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-chalice", name: "Summon Chalice of Ushoran", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Chalice of Ushoran on the battlefield, set one up wholly within 12\" of the caster, visible to them." }
+      ]
+    }
+  ],
+
   // Armies of Renown. Each replaces the FEC battle traits, so there are no
   // delusions. kind: "passive" | "turn" (once per turn) | "battle" (once per battle)
   // | "other". "optional" items are switched on in setup (heroic traits, artefacts).
@@ -191,7 +257,11 @@ window.FEC_DATA = {
         { id: "nightmarish", name: "Nightmarish Charge", kind: "passive", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target NEW SUMMERCOURT units that charged this turn." },
         { id: "errantry", name: "Red Errantry Hosts", kind: "turn", timing: "Your movement phase", effect: "Set up a replacement for a destroyed KNIGHTS unit with half its models, wholly within friendly territory." },
         { id: "lance", name: "Tip of the King's Lance", kind: "other", optional: true, source: "Heroic trait", timing: "Any combat phase", effect: "If this HERO charged this turn, it can move up to 2D6\" through enemy models and must end in combat." },
-        { id: "coronet", name: "Feted Coronet", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Ward (4+) for the bearer until a friendly NEW SUMMERCOURT unit is destroyed." }
+        { id: "coronet", name: "Feted Coronet", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Ward (4+) for the bearer until a friendly NEW SUMMERCOURT unit is destroyed." },
+        { id: "k-deranged", name: "Deranged Transformation", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly NEW SUMMERCOURT INFANTRY or CAVALRY unit wholly within 12\" of the caster. Until the start of your next turn, add 2\" to its Move and add 1 to wound rolls for its combat attacks." },
+        { id: "k-miasma", name: "Miasma of Madness", kind: "other", source: "Spell, casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it suffers 1 mortal damage for each unmodified hit roll of 1 it makes for combat attacks, once the fight is resolved." },
+        { id: "k-excom", name: "Excommunication!", kind: "other", source: "Prayer, chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the chanter. Until the start of your next turn, ignore positive modifiers to its save rolls. On a chanting roll of 10+, it can't make ward rolls either." },
+        { id: "k-stampede", name: "Summon Corpsemare Stampede", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "If you have no Corpsemare Stampede on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." }
       ]
     },
     {
@@ -206,7 +276,10 @@ window.FEC_DATA = {
         { id: "eat", name: "Eat Your Fill!", kind: "passive", round: 4, timing: "Battle round 4", effect: "After a unit uses a FIGHT ability, heal it if damaged, otherwise return up to 3 slain models." },
         { id: "merry", name: "Make Merry 'Til the Morn", kind: "passive", round: 5, timing: "Battle round 5", effect: "Ward (4+) for units near two or more other friendly units." },
         { id: "revelries", name: "Lord of Revelries", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Ignore the first damage point allocated to this HERO each phase." },
-        { id: "sceptre", name: "Broken Sceptre of the Solstice", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "Set up a replacement for a destroyed EQUINOX FEAST unit near a friendly EQUINOX FEAST unit." }
+        { id: "sceptre", name: "Broken Sceptre of the Solstice", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "Set up an identical replacement for a destroyed EQUINOX FEAST unit wholly within 6\" of a friendly EQUINOX FEAST unit and more than 9\" from all enemy units. The bearer can use this after being destroyed, but only to replace itself.", whenDead: "The bearer can still use this, but only to replace itself." },
+        { id: "e-flares", name: "Solarite Flares", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a point visible to the caster and roll a dice for each unit, yours and theirs, within 3\" of it. On a 3+, subtract 1 from hit rolls for that unit's attacks until the start of your next turn." },
+        { id: "e-mania", name: "A Midsummer Mania", kind: "other", source: "Prayer, chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly unit wholly within 12\" of the chanter that this prayer hasn't targeted this turn. Return D3 slain models to it, or D3+3 on a chanting roll of 8+." },
+        { id: "e-chalice", name: "Summon Chalice of Ushoran", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "If you have no Chalice of Ushoran on the battlefield, set one up wholly within 12\" of the caster and visible to them." }
       ]
     }
   ],
@@ -248,6 +321,15 @@ window.FEC_DATA = {
       }
     ],
     defaultAvailable: ["greatfeast", "knightlyhost"],
-    oncePerBattle: []
+    // Your general has one of these, or Almost Lucid, which is built in.
+    enhancements: {
+      name: "Enhancement",
+      hint: "Your general can have one of these instead of Almost Lucid.",
+      items: [
+        { id: "challenge", kind: "battle", name: "A Worthy Challenge", source: "Enhancement", timing: "Any combat phase", effect: "Pick an enemy unit in combat with your general that started the battle with 3 or fewer models. Your opponent accepts, and this phase your general and that unit must aim all their attacks at each other, or refuses, and that unit has STRIKE-LAST for the rest of the phase." },
+        { id: "companion", name: "Companion of the Hunt", source: "Enhancement", timing: "End of any turn", effect: "If your general is not in combat, they can move 3\", but not into combat." },
+        { id: "choirmaster", kind: "battle", name: "Choirmaster", source: "Enhancement", timing: "Your shooting phase", effect: "Pick a visible enemy unit within 6\" of your general. For the rest of the turn, add 1 to the Damage of friendly units' ranged weapons for attacks that target it." }
+      ]
+    }
   }
 };

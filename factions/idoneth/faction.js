@@ -9,7 +9,6 @@
   const { esc, fold, card, seg } = T;
   const SPEARHEAD_TURNS = 8; // Spearhead battles last 4 battle rounds
   const MAX_POINTS = 30;
-  const FORMATIONS = T.byId(DATA.formations);
 
   // ---------- Shared bits ----------
 
@@ -59,18 +58,13 @@
     return x.lasts === "round" ? used.turn <= c.turn : x.lasts === "turn" && used.turn === c.turn;
   }
 
-  const formation = (c) => FORMATIONS[c.formation] || null;
-  const optionItems = DATA.options.flatMap((g) => g.items);
-  const onceItems = (c) => optionItems.filter((x) => x.kind === "battle" && c.opb.enabled[x.id]);
-  const perTurnItems = (c) => {
-    const f = formation(c);
-    return DATA.perTurn.concat(f && f.perTurn ? [f.ability] : []);
-  };
+  const onceItems = (c) => T.pickedRules(DATA.options, "battle", c);
+  const perTurnItems = (c) => DATA.perTurn.concat(T.formationTurn(DATA.formations, c), T.pickedRules(DATA.options, "turn", c));
 
   function tideCard(c, x) {
     const round = T.roundOf(c.turn);
     const used = tideIn(c, round);
-    const f = formation(c);
+    const f = T.formationOf(DATA.formations, c);
     const note = x.id === "unpredictable" && f && f.tideNote ? `<p class="footnote">${esc(f.tideNote)}</p>` : "";
     if (!c.deploy && used && used.id === x.id) {
       return card(x, {
@@ -125,17 +119,12 @@
   };
 
   function renderArmy(c) {
-    const f = formation(c);
     return fold("army", "Your army", !!c.deploy,
-      `<h3>Battle formation</h3>
-      <div class="segs wrap">${DATA.formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
-      ${f ? card(f.ability, { src: srcOf(f.ability) }) : '<p class="hint">Pick your battle formation.</p>'}
+      `${T.formationPick(DATA.formations, c)}
       ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
   }
 
-  const renderRules = () =>
-    fold("rules", "Spells and manifestations", false,
-      `<div class="options">${DATA.lores.map((x) => card(x, { src: srcOf(x) })).join("")}</div>`);
+  const renderRules = () => T.loresPanel(DATA.lores);
 
   const battletome = {
     id: "battletome",
@@ -176,13 +165,6 @@
       "tide-clear"(c) {
         setTide(c, T.roundOf(c.turn), null);
       },
-      formation(c, el) {
-        const id = el.dataset.value;
-        c.formation = c.formation === id ? "" : id;
-        Object.keys(c.perTurn).forEach((k) => {
-          if (/^f-/.test(k)) delete c.perTurn[k];
-        });
-      },
       turn: stepTurn(T.TURNS)
     }
   };
@@ -192,7 +174,7 @@
   function spearheadMode(id, slot) {
     const S = DATA.spearheads[id];
     const REG = T.byId(S.regiment);
-    const ENH = T.byId(S.enhancements);
+    const ENH = T.byId(T.held(S.enhancements)); // held by your general
     const picked = (c) => [REG[c.regiment], ENH[c.enhancement]].filter(Boolean);
     const once = (c) => S.once.concat(picked(c).filter((x) => x.kind === "battle"));
     const perTurn = (c) => picked(c).filter((x) => x.kind === "turn");
@@ -202,7 +184,7 @@
       <div class="segs wrap">${S.regiment.map((x) => seg("regiment", x.id, esc(x.name), c.regiment === x.id)).join("")}</div>
       <h3>Enhancement for your general</h3>
       <div class="segs wrap">${S.enhancements.map((x) => seg("enhancement", x.id, esc(x.name), c.enhancement === x.id)).join("")}</div>
-      <div class="options">${picked(c).map((x) => card(x, { src: srcOf(x) })).join("")}</div>`);
+      <div class="options">${picked(c).map((x) => T.heldCard(x, c, { src: srcOf(x) })).join("")}</div>`);
 
     // The Tides of Death: one ability per battle round.
     function tides(c) {
@@ -259,7 +241,10 @@
         },
         enhancement(c, el) {
           c.enhancement = el.dataset.value;
-          Object.keys(ENH).forEach((k) => delete c.opb.used[k]);
+          Object.keys(ENH).forEach((k) => {
+            delete c.opb.used[k];
+            T.revive(c, k);
+          });
         },
         turn: stepTurn(SPEARHEAD_TURNS)
       }

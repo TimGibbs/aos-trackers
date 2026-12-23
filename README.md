@@ -45,7 +45,13 @@ A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and 
 
 A mode can also list once-per-turn abilities with `T.perTurnList(items, c)`. Give its state `perTurn: {}`; the core's `turn-toggle` action ticks them, and the mode clears `c.perTurn` when the turn moves on.
 
-Rules a player switches on under Your army, such as a campaign supplement's battle formations or spell lore, can go in a `{ name, hint, items }` list shown with `T.pickList(group, c)`. Ticked items show as cards and are kept for the next battle.
+Everything an army can take that isn't on a warscroll goes in `data.js`:
+
+- `formations`: `T.formationPick(formations, c)` shows the battle formations and `T.formationTurn(formations, c)` gives the picked one's ability for the once-per-turn list. The pick is saved in `c.formation`. If a formation used to be a tick, name its old id in `was` and call `T.upgradeFormation(formations, c)` in the mode's `upgrade`.
+- `options`: heroic traits, artefacts and other enhancements, in `{ name, hint, items }` groups shown with `T.pickList(group, c)`. Ticked items show as cards and are kept for the next battle. `T.pickedRules(options, "battle", c)` and `T.pickedRules(options, "turn", c)` give the ticked ones for the once-per-battle and once-per-turn lists.
+- `lores`: spells, prayers and manifestations for reference, shown with `T.loresPanel(lores)`.
+
+A rule that belongs to one unit gets a "Mark holder dead" button, which silences it until the unit is back. The core adds it to everything in `options` and to the `optional` abilities of Armies of Renown. Elsewhere, set `holder: true` on the rule, or wrap a list in `T.held(list)`, and show its card with `T.heldCard(rule, c, opts)`. Set `holder: false` on an option that no single unit holds, and `whenDead` to a short note on a rule that still works once its holder is dead. `T.silenced(rule, c)` says if it is silenced, for a faction's own controls. Dead holders are saved in `c.opb.dead` and cleared by New battle.
 
 Any rule in `data.js` can have `page` (where it is printed, such as "Battletome: Gloomspite Gitz p. 72") and `updates`, a list of `{ page, faq }` for each errata or FAQ entry in the Rules Updates that changes it. `card()` and the once-per-battle list show them; a faction's own panels show them with `T.ruleRef(rule)`. Keep the effect text paraphrasing the latest wording.
 

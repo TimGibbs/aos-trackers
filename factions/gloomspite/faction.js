@@ -10,7 +10,6 @@
 
   const FACES = T.byId(DATA.faces);
   const FACE_IDS = DATA.faces.map((f) => f.id);
-  const ONCE = T.byId(DATA.oncePerBattle);
 
   const nextFace = (id, steps) => FACE_IDS[(FACE_IDS.indexOf(id) + (steps == null ? 1 : steps)) % FACE_IDS.length];
   const faceName = (id) => (FACES[id] ? FACES[id].name : "—");
@@ -70,7 +69,8 @@
     c.log.push({ turn: c.turn, text });
   }
 
-  const onceItems = (c) => DATA.oncePerBattle.filter((o) => c.opb.enabled[o.id]);
+  const onceItems = (c) => T.pickedRules(DATA.options, "battle", c);
+  const perTurnItems = (c) => T.formationTurn(DATA.formations, c).concat(T.pickedRules(DATA.options, "turn", c));
 
   function renderRoundBar(c) {
     const title = c.finished
@@ -208,18 +208,18 @@
         <span><strong>${esc(g.name)} used</strong><small>${esc(g.timing)}. ${esc(g.effect)}</small></span>
       </label>
       ${T.ruleRef(g)}
+      ${T.perTurnList(perTurnItems(c), c)}
       <button class="primary" data-action="end-turn">${label}</button>
     </section>`;
   }
 
   const renderOptions = (c) =>
     fold("army", "Army options", !!c.deploy,
-      `<h3>Units in my army</h3>
+      `${T.formationPick(DATA.formations, c)}
+      <h3>Units in my army</h3>
       <p class="hint">Only Bad Moon effects for these keywords are shown.</p>
       <div class="checks cols">${DATA.keywords.map((k) => check("kw", k.id, c.keywords[k.id], k.name, k.note)).join("")}</div>
-      <h3>Once-per-battle abilities in my list</h3>
-      <div class="checks">${DATA.oncePerBattle.map((o) => check("once-enable", o.id, c.opb.enabled[o.id], o.name, o.source)).join("")}</div>
-      ${T.pickList(DATA.ghyran, c)}`);
+      ${DATA.options.map((x) => T.pickList(x, c)).join("")}`);
 
   function renderLog(c) {
     if (!c.log.length) return "";
@@ -240,6 +240,21 @@
     }
   }
 
+  // The old site counted turns from 0 and kept once-per-battle choices in
+  // `options.once` with turn numbers in `used`. `options` marks that shape.
+  function upgradeOld(c) {
+    const used = c.used || {};
+    c.keywords = c.options.keywords;
+    c.opb = {
+      enabled: Object.fromEntries((c.options.once || []).map((id) => [id, true])),
+      used: Object.fromEntries(Object.keys(used).map((id) => [id, c.deploy ? "Deployment" : T.turnLabel(used[id] + 1)]))
+    };
+    c.turn += 1;
+    c.log = (c.log || []).map((h) => ({ turn: h.turn + 1, text: h.text }));
+    delete c.options;
+    delete c.used;
+  }
+
   const battletome = {
     id: "battletome",
     slot: "bt",
@@ -255,29 +270,21 @@
       portentPick: false, // rolled a 6 and still choosing
       gloom: false, // Creeping Gloom used this turn
       malevolent: false, // Malevolent Moon on the battlefield
+      formation: (prev && prev.formation) || "",
+      perTurn: {},
       opb: T.freshOnce(prev),
       log: [] // { turn, text }
     }),
-    // The old site counted turns from 0 and kept once-per-battle choices in
-    // `options.once` with turn numbers in `used`. `options` marks that shape.
     upgrade(c) {
-      if (!c.options) return;
-      const used = c.used || {};
-      c.keywords = c.options.keywords;
-      c.opb = {
-        enabled: Object.fromEntries((c.options.once || []).map((id) => [id, true])),
-        used: Object.fromEntries(Object.keys(used).map((id) => [id, c.deploy ? "Deployment" : T.turnLabel(used[id] + 1)]))
-      };
-      c.turn += 1;
-      c.log = (c.log || []).map((h) => ({ turn: h.turn + 1, text: h.text }));
-      delete c.options;
-      delete c.used;
+      if (c.options) upgradeOld(c);
+      if (!c.perTurn) c.perTurn = {};
+      T.upgradeFormation(DATA.formations, c);
     },
     turnLabel: (c) => (c.deploy ? "Deployment" : T.turnLabel(c.turn)),
     render(c) {
       if (c.deploy) {
-        return T.deployPanel(onceItems(c), c, battletome, "Tick your units and once-per-battle abilities (such as Flankin' Force) under Army options below. At the start of battle round 1 you'll pick the Bad Moon's starting face.") +
-          renderRoundBar(c) + renderOptions(c);
+        return T.deployPanel(onceItems(c), c, battletome, "Pick your battle formation and tick your units and enhancements under Army options below. At the start of battle round 1 you'll pick the Bad Moon's starting face.") +
+          renderRoundBar(c) + renderOptions(c) + T.loresPanel(DATA.lores);
       }
       const once = onceItems(c);
       return [
@@ -287,6 +294,7 @@
         renderTurn(c),
         once.length ? T.oncePanel(once, c, battletome) : "",
         renderOptions(c),
+        T.loresPanel(DATA.lores),
         renderLog(c)
       ].join("");
     },
@@ -302,7 +310,7 @@
           delete c.opb.used[id];
         } else {
           c.opb.used[id] = battletome.turnLabel(c);
-          log(c, `${ONCE[id].name} used.`);
+          log(c, `${onceItems(c).find((x) => x.id === id).name} used.`);
         }
       },
       kw(c, el) {
@@ -329,6 +337,7 @@
       "end-turn"(c) {
         if (c.gloom) log(c, "Creeping Gloom used.");
         c.gloom = false;
+        c.perTurn = {};
         c.portents = [];
         c.portentPick = false;
         if (T.turnInRound(c.turn) === 2) c.roundFaces[T.roundOf(c.turn) - 1] = c.face;
@@ -359,9 +368,11 @@
   function renderEnhancement(s) {
     let detail = "";
     if (s.enhancement) {
-      const e = SP.enhancements.find((x) => x.id === s.enhancement);
-      detail = `<div class="ph-note${T.phaseClass(e)}"><p class="hint">${esc(e.effect)}</p></div>`;
-      if (e.id === "brew") {
+      const e = T.held(SP.enhancements).find((x) => x.id === s.enhancement); // held by your general
+      detail = T.heldCard(e, s, { src: e.timing });
+      if (T.silenced(e, s)) {
+        // Its card says the holder is dead.
+      } else if (e.id === "brew") {
         detail += s.round
           ? `<p class="big-stat">Ward (${esc(SP.fungusBrew.wards[s.round])}) <small>this round</small></p>`
           : '<p class="footnote">Ward (4+) in round 1, (5+) in round 2, (6+) in rounds 3 and 4.</p>';
@@ -452,6 +463,12 @@
     slot: "sp",
     name: "Spearhead",
     fresh: () => ({ round: 0, lit: null, enhancement: null, regiment: null, squigIn: null, nightshade: null, opb: T.freshOnce() }),
+    // Fight Another Day used to be listed as a regiment ability.
+    upgrade(s) {
+      if (s.regiment !== "fight") return;
+      s.regiment = null;
+      if (!s.enhancement) s.enhancement = "fight";
+    },
     turnLabel: (s) => (s.round ? `Round ${s.round}` : "Deployment"),
     render: renderSpearhead,
     actions: {
@@ -468,6 +485,7 @@
         s.nightshade = numberOrNull(el.dataset.value);
       },
       "sp-enh"(s, el) {
+        if (s.enhancement) T.revive(s, s.enhancement);
         s.enhancement = s.enhancement === el.dataset.value ? null : el.dataset.value;
       },
       "sp-reg"(s, el) {

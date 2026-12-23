@@ -35,7 +35,9 @@
         a.needsUses
           ? Object.assign({}, a, { effect: `${a.effect} Used so far: ${bt.uses} of ${a.needsUses}${bt.uses >= a.needsUses ? " (ready)" : ""}.` })
           : a
-      );
+      )
+      .concat(T.pickedRules(DATA.options, "battle", bt));
+  const perTurnItems = (bt) => DATA.perTurn.concat(T.formationTurn(DATA.formations, bt), T.pickedRules(DATA.options, "turn", bt));
 
   function renderActive(bt) {
     const active = bt.active.map((id) => BLESSINGS[id]);
@@ -158,6 +160,7 @@
       <h2>Battle round ${T.roundOf(n)} · Turn ${T.turnInRound(n)} <small>(turn ${n} of ${T.TURNS})</small></h2>
       ${T.pips(n, T.TURNS, true)}
       ${T.onceReminder(onceItems(bt), bt, battletome)}
+      ${T.perTurnList(perTurnItems(bt), bt)}
       <h3>Blood rites performed</h3>
       <p class="hint">Tap a rite each time you perform one. Only one blood rite per destroyed unit.</p>
       ${T.ruleRef(DATA.ritesRule)}
@@ -171,10 +174,12 @@
 
   const renderArmy = (bt) =>
     fold("army", "Your army", !!bt.deploy,
-      `${check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")}
+      `${T.formationPick(DATA.formations, bt)}
+      <h3>Units</h3>
+      ${check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")}
       <h3>Once-per-battle abilities in my army</h3>
       <div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${T.pickList(DATA.ghyran, bt)}`);
+      ${DATA.options.map((g) => T.pickList(g, bt)).join("")}`);
 
   function renderHistory(bt) {
     if (!bt.history.length) return "";
@@ -192,6 +197,7 @@
     });
     if (picks.length) bt.uses += 1;
     bt.current = { rites: [], hagOffering: false, picks: [] };
+    bt.perTurn = {};
     if (bt.turn >= T.TURNS - 1) bt.finished = true;
     else bt.turn += 1;
   }
@@ -203,6 +209,8 @@
     fresh: (prev) => ({
       deploy: true,
       options: prev ? Object.assign({}, prev.options) : { bloodHags: false },
+      formation: (prev && prev.formation) || "",
+      perTurn: {},
       opb: T.freshOnce(prev),
       turn: 0,
       finished: false,
@@ -230,14 +238,16 @@
         delete bt.used;
       }
       if (!bt.options) bt.options = { bloodHags: false };
+      if (!bt.perTurn) bt.perTurn = {};
+      T.upgradeFormation(DATA.formations, bt);
     },
     turnLabel: (bt) => (bt.deploy ? T.turnLabel(0) : label(bt.turn)),
     render(bt) {
       const once = onceItems(bt);
       if (bt.deploy) {
-        return T.deployPanel(once, bt, battletome, "Tick Blood Hags and your once-per-battle abilities below. You anoint a hero at the start of battle round 1.") + renderArmy(bt);
+        return T.deployPanel(once, bt, battletome, "Pick your battle formation and tick your enhancements below. You anoint a hero at the start of battle round 1.") + renderArmy(bt) + T.loresPanel(DATA.lores);
       }
-      return renderActive(bt) + renderAnointed(bt) + renderTurn(bt) + T.oncePanel(once, bt, battletome) + renderHistory(bt) + renderArmy(bt);
+      return renderActive(bt) + renderAnointed(bt) + renderTurn(bt) + T.oncePanel(once, bt, battletome) + renderHistory(bt) + renderArmy(bt) + T.loresPanel(DATA.lores);
     },
     actions: {
       opt(bt, el) {
@@ -384,7 +394,8 @@
     turnLabel: (sp) => (sp.deploy ? "Deployment" : `Round ${sp.round}`),
     render(sp) {
       const S = DATA.spearhead;
-      if (sp.deploy) return T.deployPanel(S.oncePerBattle, sp, spearhead, `Set up your ${S.name}.`);
+      const army = T.fold("army", "Your Spearhead", !!sp.deploy, T.pickList(S.enhancements, sp));
+      if (sp.deploy) return T.deployPanel(S.oncePerBattle, sp, spearhead, `Set up your ${S.name}.`) + army;
       const level = spearheadLevel(sp);
       const rounds = [];
       for (let r = 1; r <= T.ROUNDS; r++) rounds.push(seg("sp-round", r, `Round ${r}`, sp.round === r));
@@ -411,7 +422,7 @@
           <button class="small" data-action="epiphany" ${canEpiphany ? "" : "disabled"}>Use Murderous Epiphany now</button>
           ${sp.epiphanyRound != null ? `<p class="footnote">Murderous Epiphany used in round ${sp.epiphanyRound}.</p>` : ""}
         </section>
-        ${T.oncePanel(S.oncePerBattle, sp, spearhead)}`;
+        ${T.oncePanel(S.oncePerBattle, sp, spearhead)}${army}`;
     },
     actions: {
       "sp-round"(sp, el) {

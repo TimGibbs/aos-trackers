@@ -5,11 +5,10 @@
 
   const T = window.Tracker;
   const DATA = window.FACTION_DATA;
-  const { esc, fold, check, card, seg } = T;
+  const { esc, fold, card, seg } = T;
   const SPEARHEAD_TURNS = 8; // Spearhead battles last 4 battle rounds
   const MAX_POINTS = 60;
   const TITHE = T.byId(DATA.tithe);
-  const FORMATIONS = T.byId(DATA.formations);
   const TR = DATA.traits;
 
   // ---------- Shared bits ----------
@@ -52,8 +51,7 @@
 
   // ---------- Battletome: the Blood Tithe ----------
 
-  const formation = (c) => FORMATIONS[c.formation] || null;
-  const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]);
+  const onceItems = (c) => T.pickedRules(DATA.options, "battle", c);
   const isUnlocked = (c, x) => x.cost === 0 || c.unlocked[x.id] != null;
   const reachable = (c, x) => !x.requires || x.requires.some((id) => isUnlocked(c, TITHE[id]));
   const unlockedThisTurn = (c) => Object.values(c.unlocked).includes(c.turn);
@@ -101,21 +99,16 @@
       ${tiers().map((cost) => `<h3>${cost ? plural(cost, "point") : "Free"}</h3><div class="options">${DATA.tithe.filter((x) => x.cost === cost).map((x) => titheCard(c, x)).join("")}</div>`).join("")}`);
 
   function renderArmy(c) {
-    const f = formation(c);
     return fold("army", "Your army", !!c.deploy,
-      `<h3>Battle formation</h3>
-      <div class="segs wrap">${DATA.formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
-      ${f ? card(f.ability, { src: `${f.ability.source} · ${f.ability.timing}` }) : '<p class="hint">Pick your battle formation.</p>'}
-      <h3>Once per battle</h3>
-      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>`);
+      `${T.formationPick(DATA.formations, c)}
+      ${DATA.options.map((g) => T.pickList(g, c)).join("")}`);
   }
 
   // Once-per-turn abilities: the battle traits, unlocked Blood Tithe
   // abilities and the battle formation.
   function perTurnItems(c) {
-    const f = formation(c);
     const tithe = DATA.tithe.filter((x) => x.kind === "turn" && isUnlocked(c, x)).map((x) => Object.assign({ source: "Blood Tithe" }, x));
-    return [TR.skulls, TR.drenched].concat(tithe, f && f.perTurn ? [f.ability] : []);
+    return [TR.skulls, TR.drenched].concat(tithe, T.formationTurn(DATA.formations, c), T.pickedRules(DATA.options, "turn", c));
   }
 
   const battletome = {
@@ -136,7 +129,7 @@
       const once = onceItems(c);
       if (c.deploy) {
         return T.deployPanel(once, c, battletome, "Pick your battle formation below. Blood tithe points start at 0.") +
-          renderArmy(c) + renderTithe(c) + renderTree(c);
+          renderArmy(c) + renderTithe(c) + renderTree(c) + T.loresPanel(DATA.lores);
       }
       const drenched = unlockedThisTurn(c) && !c.perTurn.drenched
         ? `<div class="always"><span class="tag">You unlocked an ability this turn</span>${card(TR.drenched, { src: `${TR.drenched.source} · ${TR.drenched.timing}` })}</div>`
@@ -150,7 +143,7 @@
           ${T.perTurnList(perTurnItems(c), c)}
           ${turnNav(c.turn, T.TURNS)}
         </section>
-        ${renderTree(c)}${T.oncePanel(once, c, battletome)}${renderArmy(c)}`;
+        ${renderTree(c)}${T.oncePanel(once, c, battletome)}${renderArmy(c)}${T.loresPanel(DATA.lores)}`;
     },
     actions: {
       points,
@@ -164,13 +157,6 @@
         c.unlocked[x.id] = c.turn;
         c.perTurn.skulls = true;
       },
-      formation(c, el) {
-        const id = el.dataset.value;
-        c.formation = c.formation === id ? "" : id;
-        Object.keys(c.perTurn).forEach((k) => {
-          if (/^f-/.test(k)) delete c.perTurn[k];
-        });
-      },
       turn: stepTurn(T.TURNS)
     }
   };
@@ -180,7 +166,7 @@
   function spearheadMode(id, slot) {
     const S = DATA.spearheads[id];
     const REG = T.byId(S.regiment);
-    const ENH = T.byId(S.enhancements);
+    const ENH = T.byId(T.held(S.enhancements)); // held by your general
     const SPEND = T.byId(S.spend || []);
     const picked = (c) => [REG[c.regiment], ENH[c.enhancement]].filter(Boolean);
     const once = (c) => picked(c).filter((x) => x.kind === "battle");
@@ -191,7 +177,7 @@
       <div class="segs wrap">${S.regiment.map((x) => seg("regiment", x.id, esc(x.name), c.regiment === x.id)).join("")}</div>
       <h3>Enhancement for your general</h3>
       <div class="segs wrap">${S.enhancements.map((x) => seg("enhancement", x.id, esc(x.name), c.enhancement === x.id)).join("")}</div>
-      <div class="options">${picked(c).map((x) => card(x, { src: `${x.source} · ${x.timing}` })).join("")}</div>`);
+      <div class="options">${picked(c).map((x) => T.heldCard(x, c, { src: `${x.source} · ${x.timing}` })).join("")}</div>`);
 
     // Blood tithe points and the abilities that spend them.
     function tithe(c) {
@@ -252,7 +238,10 @@
         },
         enhancement(c, el) {
           c.enhancement = el.dataset.value;
-          Object.keys(ENH).forEach((k) => delete c.opb.used[k]);
+          Object.keys(ENH).forEach((k) => {
+            delete c.opb.used[k];
+            T.revive(c, k);
+          });
         },
         points,
         destroyed(c) {

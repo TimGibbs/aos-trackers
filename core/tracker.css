@@ -227,6 +227,15 @@ h3 small { color: var(--muted); font-weight: normal; }
 .card.dim { opacity: 0.5; }
 .card .tag { margin: 6px 0 0; }
 
+/* Marking the unit that holds a rule as dead */
+.holder { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-top: 8px; }
+.holder .tag, .card .holder .tag { margin: 0 auto 0 0; }
+.holder small { flex-basis: 100%; order: 1; color: var(--muted); }
+.holder button.small { padding: 4px 10px; font-size: 0.8rem; }
+.card.silenced { border-style: dashed; }
+.card.silenced > :not(.holder) { opacity: 0.5; }
+.options.picked { margin-top: 10px; }
+
 /* Once per battle */
 summary .count { color: var(--muted); font-weight: normal; font-size: 0.85rem; font-family: system-ui, sans-serif; margin-left: 6px; }
 .opb-list { display: grid; gap: 8px; }
@@ -252,6 +261,9 @@ summary .count { color: var(--muted); font-weight: normal; font-size: 0.85rem; f
   border-color: var(--ok);
   color: #10140f;
 }
+.opb.silenced { border-left-color: var(--border); border-style: dashed; }
+.opb.silenced .opb-name, .opb.silenced .opb-effect { opacity: 0.5; }
+.opb.silenced .opb-toggle { background: var(--panel); border-color: var(--border); color: var(--muted); }
 .opb.used .opb-toggle { background: var(--panel); border-color: var(--border); color: var(--muted); }
 .opb-body { flex: 1; min-width: 0; }
 .opb-name { font-weight: 700; font-family: Georgia, serif; color: var(--accent); }

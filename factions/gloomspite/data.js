@@ -10,8 +10,10 @@ window.GG_DATA = {
   // Where the latest official rules are published. `for` lists the mode and
   // army ids each one covers.
   sources: [
-    { name: "Battletome: Gloomspite Gitz (2025)", covers: "Battle traits, the Bad Moon, warscrolls, and the Da King's Gitz and Droggz's Gitmob Armies of Renown", where: "Printed book", for: ["battletome", "kings-gitz", "droggz"] },
-    { name: "Scourge of Ghyran: Gloomspite Gitz", covers: "Sunbiter Pack and Gittish Tide battle formations, the Lore of Frazzlegit spell lore, and the Loonsmasha Fanatics and Sporesplatta Fanatics warscrolls", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
+    { name: "Battletome: Gloomspite Gitz (2025)", covers: "Battle traits, the Bad Moon, battle formations, heroic traits, artefacts, lores, warscrolls, and the Da King's Gitz and Droggz's Gitmob Armies of Renown", where: "Printed book", for: ["battletome", "kings-gitz", "droggz"] },
+    { name: "Scourge of Aqshy: Gloomspite Gitz", covers: "Special Knick-knacks and the Lore of the Little Waaagh!", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
+    { name: "Scourge of Ghyran: Gloomspite Gitz", covers: "Sunbiter Pack and Gittish Tide battle formations, the Lore of Frazzlegit spell lore, and the Loonsmasha Fanatics and Sporesplatta Fanatics warscrolls", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
+    { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "Trugg's Troggherd", where: "Free download from Warhammer Community", download: true, for: ["trugg"] },
     { name: "Spearhead: Bad Moon Madmob", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
   ],
@@ -105,28 +107,92 @@ window.GG_DATA = {
     effect: "If cast, roll a dice. 1-2: nothing happens. 3-5: the Bad Moon moves on to its next face. 6: pick the Bad Moon's face for the rest of the battle round."
   },
 
-  // Scourge of Ghyran: Gloomspite Gitz. Ticked under Army options and shown
-  // as cards. Ids start "sog-" to keep clear of the once-per-battle ids.
-  ghyran: {
-    name: "Scourge of Ghyran",
-    hint: "Extra battle formations and the Lore of Frazzlegit spell lore. Pick a formation from here or the battletome.",
-    items: [
-      { id: "sog-sunbiter", name: "Extra Snappy", source: "Battle formation: Sunbiter Pack", timing: "Once per turn (army), any combat phase", effect: "Pick up to 3 friendly Gitmob units that charged this turn. Add 1 to the Rend of their Companion weapons for the rest of the turn." },
-      { id: "sog-tide", name: "Grots Upon Grots", source: "Battle formation: Gittish Tide", timing: "Once per turn (army), end of any turn", effect: "Pick a friendly non-Squig Moonclan unit contesting an objective. For the rest of the turn, add 1 to its control score for each of its models that is not contesting any objective." },
-      { id: "sog-bright-fright", name: "Bright Fright", source: "Spell (Lore of Frazzlegit), casting value 6, unlimited", timing: "Your hero phase", effect: "Pick up to 3 visible friendly Gloomspite Gitz units wholly within 12\" of the caster. Each can Retreat straight away as if it were your movement phase, and suffers no mortal damage from doing so." },
-      { id: "sog-gitspeed", name: "Gitspeed", source: "Spell (Lore of Frazzlegit), casting value 6", timing: "Your hero phase", effect: "Until the start of your next turn, add 2\" to the Move of friendly non-Troggoth Gloomspite Gitz units while they are wholly within 12\" of the caster." },
-      { id: "sog-gaze", name: "Gaze of Glareface", source: "Spell (Lore of Frazzlegit), casting value 6", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it can't use Run abilities and the Range of its ranged weapons is halved." }
-    ]
-  },
+  // Battle formations. `perTurn` ones join the once-per-turn list. `was` is
+  // the id of the tick that older saves used.
+  formations: [
+    { id: "horde", name: "Gloomspite Horde", perTurn: true, ability: { id: "f-horde", name: "Spreading Loonacy", source: "Gloomspite Horde", timing: "End of your turn", effect: "Pick up to 3 friendly non-Squig Moonclan or Spiderfang units in combat. Each makes a pile-in move, then roll a D3 for an enemy unit in combat with it: on a 2+, that much mortal damage." } },
+    { id: "troggherd", name: "Troggherd", ability: { id: "f-troggherd", name: "Herd Healing", source: "Troggherd", timing: "Passive", effect: "After a friendly Troggoth unit uses a Fight ability, Heal (D3) it." } },
+    { id: "squigs", name: "Squigalanche", ability: { id: "f-squigs", name: "Bouncing Fury", source: "Squigalanche", timing: "Passive", effect: "When a friendly Squig unit charges, add 1 to the Attacks of its Fang-filled Gobs (Massive and Huge ones too) for the rest of the turn." } },
+    { id: "gitmob", name: "Gitmob Pack", ability: { id: "f-gitmob", name: "Git and Run", source: "Gitmob Pack", timing: "Your movement phase", effect: "A friendly Gitmob unit in combat can use this Retreat ability. You can pick an enemy unit in combat with it, once per phase for each enemy unit: roll a D3, and on a 2+ it takes that much mortal damage. Then the Gitmob unit can move up to its Move, through enemy combat ranges but not ending in combat." } },
+    { id: "sunbiter", was: "sog-sunbiter", name: "Sunbiter Pack", perTurn: true, ability: { id: "f-sunbiter", name: "Extra Snappy", source: "Sunbiter Pack (Scourge of Ghyran, not current)", timing: "Any combat phase", effect: "Pick up to 3 friendly Gitmob units that charged this turn. Add 1 to the Rend of their Companion weapons for the rest of the turn." } },
+    { id: "gittish", was: "sog-tide", name: "Gittish Tide", perTurn: true, ability: { id: "f-gittish", name: "Grots Upon Grots", source: "Gittish Tide (Scourge of Ghyran, not current)", timing: "End of any turn", effect: "Pick a friendly non-Squig Moonclan unit contesting an objective. For the rest of the turn, add 1 to its control score for each of its models that is not contesting any objective." } }
+  ],
 
-  // Common once-per-battle abilities. Tick the ones in your list in Army
-  // options and they show up as a checklist during the game.
-  oncePerBattle: [
-    { id: "backstabbers-blade", name: "Backstabber's Blade", source: "Artefact", timing: "End of any turn", effect: "Pick an enemy Hero in combat with the bearer and roll a dice. On a 2+, it takes mortal damage equal to the roll." },
-    { id: "sunsteala-shard", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "Friendly units within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 46 }] },
-    { id: "kunnin-snarlfang", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "Add 1 to the Rend of friendly melee weapons within 12\" of the bearer for the rest of the turn." },
-    { id: "glare-frazzlegit", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Subtract 1 from the target's hit rolls for the rest of the turn." },
-    { id: "flankin-force", name: "Flankin' Force", source: "Snarlpack Huntaz regiment", timing: "Deployment phase", effect: "Pick up to 2 friendly units and set them up again more than 6\" from all enemy units.", updates: [{ page: 46 }] }
+  // Options ticked under Your army. Ticked ones show as cards. Those with kind
+  // "battle" or "turn" also join the once-per-battle or once-per-turn list.
+  options: [
+    {
+      name: "Heroic traits and artefacts",
+      hint: "From the battletome and the General's Handbook. HEROES only.",
+      items: [
+        { id: "clammy-hand", name: "The Clammy Hand", source: "Heroic trait", timing: "Passive", effect: "When a friendly Gloomspite Gitz unit wholly within 12\" of this Hero uses Rally, make 3 extra rally rolls of D6." },
+        { id: "loontouched", name: "Loontouched", source: "Heroic trait", timing: "Passive", effect: "This Hero has WIZARD (1), or adds 1 to casting rolls if they are already a Wizard." },
+        { id: "another-day", name: "Fight Another Day", source: "Heroic trait", timing: "Any combat phase", effect: "If this Hero is in combat, roll a dice. On a 3+, they can Retreat as if it were your movement phase, with no mortal damage." },
+        { id: "clammy-cowl", name: "The Clammy Cowl", source: "Artefact", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target the bearer." },
+        { id: "gitshield", name: "Leering Gitshield", source: "Artefact", timing: "Passive", effect: "Each unmodified hit roll of 1 for an attack that targets the bearer inflicts 1 mortal damage on the attacker once the attack is resolved." },
+        { id: "backstabbers-blade", kind: "battle", name: "Backstabber's Blade", source: "Artefact", timing: "End of any turn", effect: "Pick an enemy Hero in combat with the bearer and roll a dice. On a 2+, it takes mortal damage equal to the roll." },
+        { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
+        { id: "tinderbox", name: "Tinderbox Charge", source: "Artefact (Sparks of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible Place of Power within 12\" of the bearer. Each unit within 3\" of it, yours and theirs, suffers D3 mortal damage. It can't be picked for Activate Place of Power until the start of your next turn.", page: "General's Handbook 2026-27" },
+        { id: "rage-runes", name: "Rage Runes", source: "Artefact (Sparks of Aqshy)", timing: "End of any turn, up to 3 rage dice", effect: "Pick an enemy unit in combat with the bearer, and another friendly unit out of combat that hasn't used Eruption of Fury this phase. Spend up to 3 rage dice and make that many attacks against the enemy unit with one of the friendly unit's ranged weapons. They can't score critical hits. Each unmodified hit roll of 6 also inflicts D3 mortal damage on each enemy unit within 3\" of the target and raises your opponent's fury level by 1 (to a maximum of 7). Each unmodified hit roll of 1 inflicts D3 mortal damage, with no ward rolls, on each friendly unit in combat with the target. The friendly unit can't use Eruption of Fury for the rest of the phase.", page: "General's Handbook 2026-27" }
+      ]
+    },
+    {
+      name: "Scourge of Aqshy",
+      hint: "Special Knick-knacks go on non-HERO units, one per unit.",
+      items: [
+        { id: "soa-fizzcap", kind: "battle", name: "Fizzcap", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Any hero phase", effect: "This unit can use a Summon spell from your manifestation lore as if it had WIZARD (1). The casting roll counts as an unmodifiable 12 and can't be unbound. Then, if this unit isn't MOONCLAN, roll a dice: on a 1–4, 1 model in it is slain." },
+        { id: "soa-spoofshrooms", name: "Spoofshrooms", source: "Special Knick-knack (Scourge of Aqshy)", timing: "End of any turn", effect: "Roll a dice, or D3+3 if this unit is GITMOB. The unit can move up to that many inches, through enemy combat ranges but not ending in combat." },
+        { id: "soa-rolla", name: "Glitzy Bitz Rolla", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Start of any turn, 1 rage dice", effect: "A non-TROGGOTH unit adds 1 to wound rolls for its attacks this turn. A TROGGOTH unit picks one for the turn: Colossal Boulder Club has Damage 6, Throwin' Boulders has Damage 3, or Noxious Vomit has Attacks 3. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7)." }
+      ]
+    },
+    {
+      name: "Snarlpack Huntaz (Spearhead)",
+      hint: "These belong to the Snarlpack Huntaz Spearhead, not to battletome armies.",
+      items: [
+        { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "Friendly units within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 46 }] },
+        { id: "kunnin-snarlfang", kind: "battle", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "Add 1 to the Rend of friendly melee weapons within 12\" of the bearer for the rest of the turn." },
+        { id: "glare-frazzlegit", kind: "battle", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Subtract 1 from the target's hit rolls for the rest of the turn." },
+        { id: "flankin-force", kind: "battle", holder: false, name: "Flankin' Force", source: "Snarlpack Huntaz regiment", timing: "Deployment phase", effect: "Pick up to 2 friendly units and set them up again more than 6\" from all enemy units.", updates: [{ page: 46 }] }
+      ]
+    }
+  ],
+
+  // Spell and manifestation lores, shown for reference.
+  lores: [
+    {
+      name: "Lore of the Clammy Dank",
+      items: [
+        { id: "l-portents", name: "Bad Portents", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Roll a dice. 1–2: nothing happens. 3–5: the Bad Moon moves on to its next face. 6: pick the Bad Moon's face for this battle round." },
+        { id: "l-spore", name: "Spore Maws", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick up to 3 visible enemy units within 12\" of the caster and roll a D3 for each. On a 2+, it takes that much mortal damage." },
+        { id: "l-gork", name: "The Hand of Gork", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible friendly Gloomspite Gitz unit wholly within 12\" of the caster and not in combat. Remove it and set it up again wholly within 24\" of the caster and more than 9\" from all enemy units." }
+      ]
+    },
+    {
+      name: "Dank Manifestations",
+      items: [
+        { id: "l-mushroom", name: "Summon Mork's Mighty Mushroom", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Mork's Mighty Mushroom on the battlefield, set one up wholly within 12\" of the caster, visible to them." },
+        { id: "l-scuttletide", name: "Summon Scuttletide", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Scuttletide on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-cauldron", name: "Summon Scrapskuttle's Arachnacauldron", source: "Manifestation · casting value 7", timing: "Your hero phase", effect: "If you have no Scrapskuttle's Arachnacauldron on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
+        { id: "l-moon", name: "Summon Malevolent Moon", source: "Manifestation · casting value 7", timing: "Your hero phase", effect: "If you have no Malevolent Moon on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." }
+      ]
+    },
+    {
+      name: "Lore of Frazzlegit (Scourge of Ghyran)",
+      hint: "Not current: this lore was for the General's Handbook 2025-26 season.",
+      items: [
+        { id: "sog-bright-fright", name: "Bright Fright", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Pick up to 3 visible friendly Gloomspite Gitz units wholly within 12\" of the caster. Each can Retreat straight away as if it were your movement phase, and suffers no mortal damage from doing so." },
+        { id: "sog-gitspeed", name: "Gitspeed", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Until the start of your next turn, add 2\" to the Move of friendly non-Troggoth Gloomspite Gitz units while they are wholly within 12\" of the caster." },
+        { id: "sog-gaze", name: "Gaze of Glareface", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Until the start of your next turn, it can't use Run abilities and the Range of its ranged weapons is halved." }
+      ]
+    },
+    {
+      name: "Lore of the Little Waaagh! (Scourge of Aqshy)",
+      items: [
+        { id: "itchy", name: "Itchy Nuisance", source: "Spell · casting value 6, unlimited", timing: "Your hero phase", effect: "Pick an objective within 18\" of the caster. Until the start of your next turn, subtract 1 from wound rolls for attacks made by enemy units contesting it." },
+        { id: "puffballoons", name: "Puffballoons", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly GLOOMSPITE GITZ unit wholly within 12\" of the caster. Until the start of your next turn, each time an ability inflicts damage points on it, it can move up to 3\" afterwards. It can pass through enemy combat ranges, but can only end in combat with units it was already in combat with." },
+        { id: "glow", name: "Loonshrine Glow", source: "Spell · casting value 7", timing: "Your hero phase", effect: "This turn, when a friendly Bad Moon Loonshrine uses Moonclan Lairs, you can set up the replacement unit wholly within 6\" of the caster and more than 3\" from all enemy units, instead of wholly within 12\" of the Loonshrine." }
+      ]
+    }
   ],
 
   // Armies of Renown. Each replaces the normal Gloomspite Gitz battle traits,
@@ -167,7 +233,8 @@ window.GG_DATA = {
         { id: "stick-em", name: "Stick 'Em and Run", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "When this unit Retreats or uses Frazzlegit's Flame Stream, roll a D3 for an enemy unit in combat with it: on a 2+, it takes mortal damage equal to the roll.", updates: [{ page: 45 }] },
         { id: "plucky-git", name: "Plucky Git", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "While this unit has no damage points, friendly Gitmob units within 9\" have Ward (6+)." },
         { id: "glarefaces-grin", name: "Glareface's Grin", kind: "battle", optional: true, source: "Artefact", timing: "Your shooting phase", effect: "Pick a point within 9\" of the bearer. Roll a dice for each visible enemy unit within 3\" of it: on a 2+, D3 mortal damage." },
-        { id: "frazzleblast", name: "Frazzleblast", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "The target's melee weapons have Crit (2 Hits) until your next turn." }
+        { id: "frazzleblast", name: "Frazzleblast", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "The target's melee weapons have Crit (2 Hits) until your next turn." },
+        { id: "d-mushroom", name: "Summon Mork's Mighty Mushroom", kind: "other", source: "Spell", timing: "Your hero phase, casting value 6", effect: "If you have no Mork's Mighty Mushroom on the battlefield, set one up wholly within 12\" of the caster and visible to them." }
       ]
     },
     {
@@ -217,13 +284,13 @@ window.GG_DATA = {
       effect: "Once per battle, enemy movement phase: pick a friendly unit in your general's combat range. It can't be targeted by shooting attacks in the next shooting phase."
     },
     enhancements: [
+      { id: "fight", name: "Fight Another Day", timing: "End of any turn", effect: "If your general used a Fight ability this turn, they can move 2D6\" but can't end in combat." },
       { id: "cowl", name: "The Clammy Cowl", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target your general." },
       { id: "brew", name: "Hallucinogenic Fungus Brew", timing: "Passive", effect: "Your general has a Ward that weakens each round." },
       { id: "nightshade", name: "Nightshade Mushroom", timing: "Enemy movement phase", effect: "Once per battle: protect a unit from shooting for a phase." }
     ],
     regiment: [
       { id: "hordes", name: "The Lunatic Hordes", effect: "Pick a friendly Moonclan Stabbas unit and return up to D3 slain models to it." },
-      { id: "fight", name: "Fight Another Day", effect: "If your general used a Fight ability this turn, they can move 2D6\" but can't end in combat." },
       { id: "gork", name: "The Hand of Gork", effect: "Once per battle, your movement phase: remove a friendly unit that isn't in combat and set it up again more than 9\" from all enemy units.", updates: [{ page: 15 }] }
     ]
   }
