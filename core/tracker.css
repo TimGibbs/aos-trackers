@@ -317,3 +317,52 @@ form.inline select, form.inline input {
   border-radius: 8px;
   padding: 8px 10px;
 }
+
+/* Compact mode: only what is tracked. Hides the rules text and packs each
+   ability onto a line with its buttons. A panel's own text that explains a
+   rule gets the class `explain`; a hint about the battle so far gets
+   `status`, which keeps it. */
+.compact .explain,
+.compact .hint:not(.status),
+.compact .effect,
+.compact .card-effect,
+.compact .opb-effect,
+.compact .army-note,
+.compact .rule-ref,
+.compact .rules-src,
+.compact .check:not(.off) small,
+.compact .holder .tag,
+.compact .holder small,
+.compact header.site p,
+.compact details[data-key="lores"],
+.compact details[data-key="rules"],
+.compact details[data-key="all"] { display: none; }
+
+.compact header.site { padding-top: 10px; padding-bottom: 0; }
+.compact header.site h1 { font-size: 1.3rem; }
+.compact .modebar, .compact .panel, .compact .feature { margin: 8px 0; }
+.compact .panel, .compact .feature { padding: 10px 12px; }
+.compact h3 { margin: 10px 0 6px; font-size: 0.85rem; }
+.compact .hint, .compact .footnote { margin: 4px 0; }
+.compact .always { margin-top: 8px; padding-top: 8px; }
+.compact .options, .compact .opb-list { gap: 5px; }
+.compact .checks { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 10px; }
+.compact .check { padding: 5px 0; }
+
+.compact .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 6px 10px; }
+.compact .card > * { grid-column: 1 / -1; margin: 0; }
+.compact .card > .card-head { grid-column: 1; gap: 0 8px; }
+.compact .card > button, .compact .card > .holder { grid-column: 2; width: auto; padding: 6px 10px; font-size: 0.9rem; }
+.compact .card > .holder { padding: 0; }
+.compact .card > .tag { grid-column: 1; }
+.compact .card-name { font-size: 1rem; }
+.compact .feature > .card .card-name { font-size: 1.15rem; }
+
+.compact .opb { align-items: center; padding: 5px 10px; }
+.compact .opb-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+.compact .opb-name, .compact .opb-meta { grid-column: 1; line-height: 1.3; }
+.compact .opb-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compact .opb-body > .holder { grid-area: 1 / 2 / 3 / 3; }
+.compact .holder { margin: 0; }
+.compact .holder button.small { min-height: 34px; }
+.compact .holder .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }

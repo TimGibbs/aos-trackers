@@ -37,3 +37,8 @@
 .face-segs { margin-top: 8px; }
 .roll { display: inline-block; min-width: 1.6em; text-align: center; border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
 .panel.lurid { border-color: #6b6a2c; background: radial-gradient(circle at 15% 0%, rgba(226, 212, 100, 0.12), transparent 60%), var(--panel); }
+
+.compact .moonlight { padding: 10px 12px; margin: 8px 0; }
+.compact .moon-now .moon-svg { width: 56px; height: 56px; }
+.compact .faces { grid-template-columns: repeat(2, 1fr); }
+.compact .card > .face-row { grid-column: 1 / -1; }

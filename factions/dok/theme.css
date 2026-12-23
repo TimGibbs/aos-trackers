@@ -44,3 +44,7 @@ button.danger:hover:not(:disabled) { background: var(--strong); color: var(--tex
 }
 .ladder li.on .badge { background: var(--strong); border-color: var(--strong-bright); color: var(--text); }
 .add-row { margin-top: 10px; }
+
+.compact .rite small { display: none; }
+.compact .rites { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.compact .ladder { display: flex; }

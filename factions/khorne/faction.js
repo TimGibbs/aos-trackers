@@ -72,11 +72,11 @@
       return card(x, { src, cls: "selected", extra: `<span class="tag">${esc(when)}</span>` });
     }
     const why = blocker(c, x);
-    const needs = x.requires ? `<p class="footnote">Needs ${esc(x.requires.map((id) => TITHE[id].name).join(" or "))}.</p>` : "";
+    const needs = x.requires ? `<p class="footnote explain">Needs ${esc(x.requires.map((id) => TITHE[id].name).join(" or "))}.</p>` : "";
     return card(x, {
       src,
       cls: reachable(c, x) ? "" : "dim",
-      extra: `${needs}<button class="${why ? "" : "primary"}" data-action="unlock" data-id="${esc(x.id)}" ${why ? "disabled" : ""}>Unlock for ${plural(x.cost, "point")}</button>${why ? `<p class="hint">${esc(why)}</p>` : ""}`
+      extra: `${needs}<button class="${why ? "" : "primary"}" data-action="unlock" data-id="${esc(x.id)}" ${why ? "disabled" : ""}>Unlock for ${plural(x.cost, "point")}</button>${why ? `<p class="hint status">${esc(why)}</p>` : ""}`
     });
   }
 
@@ -188,7 +188,7 @@
         return card(x, {
           src: `${x.source} · Once per turn · ${x.timing}`,
           cls: used ? "dim" : "",
-          extra: `<button class="${why ? "" : "primary"}" data-action="spend" data-id="${esc(x.id)}" ${why ? "disabled" : ""}>Spend ${plural(x.cost, "point")}</button>${why ? `<p class="hint">${esc(why)}</p>` : ""}`
+          extra: `<button class="${why ? "" : "primary"}" data-action="spend" data-id="${esc(x.id)}" ${why ? "disabled" : ""}>Spend ${plural(x.cost, "point")}</button>${why ? `<p class="hint status">${esc(why)}</p>` : ""}`
         });
       });
       return `<section class="feature">

@@ -193,7 +193,7 @@
         renderBattlefield(m),
         T.loresPanel(DATA.lores),
         fold("all", "All available delusions", false, `<div class="options">${available(m).map((d) => delusion(d)).join("")}</div>`),
-        '<p class="footnote">Nagash ignores delusion abilities.</p>'
+        '<p class="footnote explain">Nagash ignores delusion abilities.</p>'
       ].join("");
     },
     actions: {
@@ -265,8 +265,8 @@
     const prev = last(s.history);
     let body = prev ? `<h3>1. Roll a D6</h3>${T.dice("roll", "random-roll", s.pending.roll)}` : "";
     if (prev && s.pending.roll != null) {
-      if (s.pending.rerolledFrom != null) body += `<p class="hint">Re-rolled from ${s.pending.rerolledFrom} with Almost Lucid.</p>`;
-      else if (hasLucid(s) && s.lucidUsed) body += '<p class="hint">Almost Lucid has been used this battle.</p>';
+      if (s.pending.rerolledFrom != null) body += `<p class="hint status">Re-rolled from ${s.pending.rerolledFrom} with Almost Lucid.</p>`;
+      else if (hasLucid(s) && s.lucidUsed) body += '<p class="hint status">Almost Lucid has been used this battle.</p>';
       else if (hasLucid(s) && !T.silenced(LUCID, s)) body += '<button class="secondary" data-action="lucid">Use Almost Lucid (re-roll, once per battle)</button>';
     }
     body += renderChoice(spearheadChoice(s), s.selected, prev ? 2 : 1, prev ? "Lock in for this round" : "Lock in for round 1");

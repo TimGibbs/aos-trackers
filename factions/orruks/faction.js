@@ -92,7 +92,7 @@
   function stampedePanel(c) {
     if (c.formation !== "stampede" || c.deploy) return "";
     return `<div class="always"><span class="tag">Grunta Stampede</span>
-        <p class="hint">Enemy units destroyed this battle: Gore-gruntas and MAW-GRUNTA units have +${Math.min(STAMPEDE_MAX, c.destroyed)}" Move.</p>
+        <p class="hint status">Enemy units destroyed this battle: Gore-gruntas and MAW-GRUNTA units have +${Math.min(STAMPEDE_MAX, c.destroyed)}" Move.</p>
         <div class="counter">
           <button data-action="destroyed" data-value="-1" ${c.destroyed > 0 ? "" : "disabled"} aria-label="One fewer enemy unit destroyed">−1</button>
           <span class="count-value" aria-live="polite">${c.destroyed}</span>
@@ -125,7 +125,7 @@
         return `<div class="caller${now === h ? " on" : ""}${h.dead ? " dead" : ""}"><strong>${esc(name)}</strong>${call}${other}</div>`;
       };
       const horn = now && active(c, "soa-horn")
-        ? `<p class="footnote">If ${esc(heroName(c, now))} holds the Horn of Shattatusk, also add 1 to the Attacks of Companion weapons within that range.</p>` : "";
+        ? `<p class="footnote explain">If ${esc(heroName(c, now))} holds the Horn of Shattatusk, also add 1 to the Attacks of Companion weapons within that range.</p>` : "";
       const voice = now && active(c, "voice") && !c.opb.used.voice
         ? '<p class="footnote">Gordrakk can react with Voice of Gork: mark it under Once per battle.</p>' : "";
       return `<section class="feature">

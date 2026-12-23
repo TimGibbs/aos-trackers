@@ -222,7 +222,7 @@
 
   const armyPanel = (army, c) => {
     const note = `<p class="hint">${esc(army.overgrowth)}</p>`;
-    if (army.widget !== "chords") return `<section class="panel">${note}</section>`;
+    if (army.widget !== "chords") return `<section class="panel explain">${note}</section>`;
     return `<section class="feature">
         <h2>Song of the Hunt: ${c.chords} chord${c.chords === 1 ? "" : "s"}</h2>
         ${note}
