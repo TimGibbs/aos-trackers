@@ -7,10 +7,6 @@
   // The effect every battle trait shares. More than one target can have it.
   const BASH = { id: "bash", name: "D3 mortal damage", repeat: true, effect: "Pick an enemy unit in combat with it and roll a D3. On a 2+, inflict that much mortal damage." };
 
-  // Changed by the Rules Updates. Page numbers are left out because they were
-  // checked against a listing of the December 2026 document, not the PDF.
-  const ERRATA = [{}];
-
   const GHYRAN = "Scourge of Ghyran, not current";
   const IMPULSE = "Pick a friendly BIG unit that hasn't used a DESTRUCTIVE IMPULSE ability this turn. ";
 
@@ -67,7 +63,7 @@
     // or LITTLE.
     traits: [
       {
-        id: "run", name: "Take a Run at It", short: "Movement", source: "Battle trait", timing: "Your movement phase", updates: ERRATA,
+        id: "run", name: "Take a Run at It", short: "Movement", source: "Battle trait", timing: "Your movement phase", updates: [{ page: 77 }],
         effects: [
           BASH,
           { id: "momentum", name: "Build momentum", sets: "momentum", effect: "It is building momentum for the rest of the turn." },
@@ -76,7 +72,7 @@
         ]
       },
       {
-        id: "argy", name: "Argy Bargy", short: "Charge", source: "Battle trait", timing: "Your charge phase", updates: ERRATA,
+        id: "argy", name: "Argy Bargy", short: "Charge", source: "Battle trait", timing: "Your charge phase", updates: [{ page: 77 }],
         effects: [
           BASH,
           { id: "ready", name: "Get ready", needs: "momentum", sets: "ready", effect: "It stops building momentum and is getting ready for the rest of the turn." },
@@ -84,7 +80,7 @@
         ]
       },
       {
-        id: "wrath", name: "Wrathful Rampaging", short: "Combat", source: "Battle trait", timing: "Any combat phase", anyUnit: true, updates: ERRATA,
+        id: "wrath", name: "Wrathful Rampaging", short: "Combat", source: "Battle trait", timing: "Any combat phase", anyUnit: true, updates: [{ page: 77 }],
         effects: [
           BASH,
           { id: "little-first", name: "STRIKE-FIRST (LITTLE)", size: "LITTLE", slot: "little", needs: "ready", sets: "first", effect: "It is no longer getting ready. It has STRIKE-FIRST for the rest of the turn." },
@@ -93,7 +89,7 @@
         ]
       },
       {
-        id: "big", name: "The Big One", short: "End of turn", source: "Battle trait", timing: "End of your turn", updates: ERRATA,
+        id: "big", name: "The Big One", short: "End of turn", source: "Battle trait", timing: "End of your turn", updates: [{ page: 77 }],
         effects: [
           BASH,
           { id: "slam", name: "The big one", needs: "prep", effect: "Pick an enemy unit in combat with it and roll any number of dice. If any of them is a 1, nothing happens and it is no longer prepping the big one. Otherwise, add them up and inflict that much mortal damage." }
@@ -147,14 +143,14 @@
         // Any number of units can have one, so each has its own `type`. The
         // same one still can't be taken twice.
         name: "Realm-shaking Rampages",
-        hint: "For non-UNIQUE BIG units. Any number of units can have one, but only one each, and each can be taken once.",
+        hint: "For non-UNIQUE BIG units. Any number of units can have one, but only one each, and each can be taken once. (Rules Updates, December 2026, p. 77)",
         items: [
-          { id: "r-hammer", kind: "turn", type: "Hammer Throw", name: "Hammer Throw", source: "Realm-shaking Rampage", timing: "Your shooting phase", updates: ERRATA, effect: "If this unit isn't in combat, pick a friendly Mancrusher Gargant in its combat range and roll 3D6. On a 4+, set the Mancrusher up again wholly within that many inches of this unit and visible to it. It can be in combat, but can't use CHARGE abilities this turn. If it is set up in combat, it suffers D3 mortal damage, each enemy unit in combat with it suffers 1, and it counts as having charged. This counts as a SHOOT ability." },
-          { id: "r-roar", kind: "turn", type: "Earthshaking Roar", name: "Earthshaking Roar", source: "Realm-shaking Rampage", timing: "Any combat phase", updates: ERRATA, effect: "Pick an enemy unit in combat with this unit and make a rampage roll of D6. On a 3+, it can't use commands for the rest of the turn." },
-          { id: "r-shrimp", kind: "turn", type: "Battered Shrimp", name: "Battered Shrimp", source: "Realm-shaking Rampage", timing: "Any combat phase", updates: ERRATA, effect: "Pick an enemy non-MONSTER HERO in combat with this unit. Roll off with your opponent, and keep going until you lose. Inflict 1 mortal damage on the target for each roll-off you won." },
-          { id: "r-windmill", kind: "turn", type: "Windmill Walloping", name: "Windmill Walloping", source: "Realm-shaking Rampage", timing: "Any combat phase", updates: ERRATA, counter: { max: 9, label: "Windmill Walloping bonus", hint: "Add 1 for each consecutive turn the same target is picked. Set it back to 0 for a new target." }, effect: "Pick an enemy MONSTER or WAR MACHINE in combat with this unit. Roll as many dice as its Health characteristic, adding 1 to each for each consecutive turn it was picked for this. Each 6+ inflicts 1 mortal damage, with no ward rolls." },
-          { id: "r-slam", kind: "turn", type: "Colossal Slam", name: "Colossal Slam", source: "Realm-shaking Rampage", timing: "Any combat phase", updates: ERRATA, effect: "Pick a single-model enemy MONSTER or WAR MACHINE in combat with this unit. Make a rampage roll of D6, subtracting 1 if its Health characteristic is higher than this unit's. On a 3+, or with no roll needed if 2 or more friendly BIG or LITTLE units are in combat with it, set it up again in combat with this unit and inflict D3 mortal damage on it." },
-          { id: "r-flatulence", kind: "battle", type: "Rancid Flatulence", name: "Rancid Flatulence", source: "Realm-shaking Rampage", timing: "End of any turn", updates: ERRATA, effect: "For the rest of the turn, enemy units have a maximum control score of 1 while they are in combat with this unit." }
+          { id: "r-hammer", kind: "turn", type: "Hammer Throw", name: "Hammer Throw", source: "Realm-shaking Rampage", timing: "Your shooting phase", effect: "If this unit isn't in combat, pick a friendly Mancrusher Gargant in its combat range and roll 3D6. On a 4+, set the Mancrusher up again wholly within that many inches of this unit and visible to it. It can be in combat, but can't use CHARGE abilities this turn. If it is set up in combat, it suffers D3 mortal damage, each enemy unit in combat with it suffers 1, and it counts as having charged. This counts as a SHOOT ability." },
+          { id: "r-roar", kind: "turn", type: "Earthshaking Roar", name: "Earthshaking Roar", source: "Realm-shaking Rampage", timing: "Any combat phase", effect: "Pick an enemy unit in combat with this unit and make a rampage roll of D6. On a 3+, it can't use commands for the rest of the turn." },
+          { id: "r-shrimp", kind: "turn", type: "Battered Shrimp", name: "Battered Shrimp", source: "Realm-shaking Rampage", timing: "Any combat phase", effect: "Pick an enemy non-MONSTER HERO in combat with this unit. Roll off with your opponent, and keep going until you lose. Inflict 1 mortal damage on the target for each roll-off you won." },
+          { id: "r-windmill", kind: "turn", type: "Windmill Walloping", name: "Windmill Walloping", source: "Realm-shaking Rampage", timing: "Any combat phase", counter: { max: 9, label: "Windmill Walloping bonus", hint: "Add 1 for each consecutive turn the same target is picked. Set it back to 0 for a new target." }, effect: "Pick an enemy MONSTER or WAR MACHINE in combat with this unit. Roll as many dice as its Health characteristic, adding 1 to each for each consecutive turn it was picked for this. Each 6+ inflicts 1 mortal damage, with no ward rolls." },
+          { id: "r-slam", kind: "turn", type: "Colossal Slam", name: "Colossal Slam", source: "Realm-shaking Rampage", timing: "Any combat phase", effect: "Pick a single-model enemy MONSTER or WAR MACHINE in combat with this unit. Make a rampage roll of D6, subtracting 1 if its Health characteristic is higher than this unit's. On a 3+, or with no roll needed if 2 or more friendly BIG or LITTLE units are in combat with it, set it up again in combat with this unit and inflict D3 mortal damage on it." },
+          { id: "r-flatulence", kind: "battle", type: "Rancid Flatulence", name: "Rancid Flatulence", source: "Realm-shaking Rampage", timing: "End of any turn", effect: "For the rest of the turn, enemy units have a maximum control score of 1 while they are in combat with this unit." }
         ]
       },
       {
@@ -163,7 +159,7 @@
         items: [
           { id: "c-barmy", kind: "turn", name: "That Boy's Not Right", source: "Cracked Heel (Scourge of Aqshy)", timing: "Your hero phase", effect: "Roll a dice. On a 5+, this unit can use a PRAYER ability from your prayer lore as if it had PRIEST (1). Its chanting roll is 5 and can't be modified." },
           { id: "c-upforit", name: "Up For It", source: "Cracked Heel (Scourge of Aqshy)", timing: "Passive", effect: "This unit's melee weapons have Charge (+1 Damage)." },
-          { id: "c-guard", name: "Always on Guard", source: "Cracked Heel (Scourge of Aqshy)", timing: "Passive", updates: ERRATA, effect: "This unit has WARD (5+) while it is wholly within 12\" of a friendly BIG unit and visible to it." }
+          { id: "c-guard", name: "Always on Guard", source: "Cracked Heel (Scourge of Aqshy)", timing: "Passive", updates: [{ page: 32 }], effect: "This unit has WARD (5+) while it is wholly within 12\" of a friendly BIG unit and visible to it." }
         ]
       },
       {
@@ -199,9 +195,9 @@
         name: "Brodd's Bellows",
         hint: "From Scourge of Aqshy.",
         items: [
-          { id: "l-rock", name: "Rock Bottom", source: "Prayer · chanting value 3, unlimited", timing: "Your hero phase", updates: ERRATA, effect: "Pick a visible friendly SONS OF BEHEMAT unit wholly within 12\" of the chanter, or 2 if the chanting roll was 6+. Until the start of your next turn, they ignore the effects of Battle Damaged and have WARD (5+)." },
+          { id: "l-rock", name: "Rock Bottom", source: "Prayer · chanting value 3, unlimited", timing: "Your hero phase", updates: [{ page: 33 }], effect: "Pick a visible friendly SONS OF BEHEMAT unit wholly within 12\" of the chanter, or 2 if the chanting roll was 6+. Until the start of your next turn, they ignore the effects of Battle Damaged and have WARD (5+)." },
           { id: "l-toes", name: "The Terrible Toes", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the chanter. Roll a dice for each of its models, adding 1 if the chanting roll was 8+. Each 6+ inflicts 1 mortal damage. If any models are slain, halve the unit's Move until the start of your next turn." },
-          { id: "l-tectonics", name: "Vocal Tectonics", source: "Prayer · chanting value 4", timing: "Your hero phase", updates: ERRATA, effect: "Pick a visible enemy unit within 12\" of the chanter, or 2 if the chanting roll was 10+. They have STRIKE-LAST until the start of your next turn." }
+          { id: "l-tectonics", name: "Vocal Tectonics", source: "Prayer · chanting value 4", timing: "Your hero phase", updates: [{ page: 33 }], effect: "Pick a visible enemy unit within 12\" of the chanter, or 2 if the chanting roll was 10+. They have STRIKE-LAST until the start of your next turn." }
         ]
       }
     ],
@@ -216,15 +212,15 @@
         short: "King Brodd's Stomp",
         requirement: "King Brodd as your general, any BIG units and any non-UNIQUE LITTLE units. No Regiments of Renown.",
         abilities: [
-          { id: "timber", name: "Timberrrrr!", kind: "passive", timing: "Passive", updates: ERRATA, effect: "Each time a friendly BIG or LITTLE model is slain, roll off before removing it. The winner picks a point within 3\" of it. Inflict D3 mortal damage on each unit, yours and theirs, within 3\" of that point with a lower Health characteristic than the slain model." },
+          { id: "timber", name: "Timberrrrr!", kind: "passive", timing: "Passive", updates: [{ page: 31 }], effect: "Each time a friendly BIG or LITTLE model is slain, roll off before removing it. The winner picks a point within 3\" of it. Inflict D3 mortal damage on each unit, yours and theirs, within 3\" of that point with a lower Health characteristic than the slain model." },
           { id: "prophet", name: "The World Titan's Prophet", kind: "passive", timing: "Passive", effect: "While any other friendly BRODD'S STOMP units are in King Brodd's combat range, he has WARD (5+). Each time he makes a successful ward roll, allocate 1 damage point to one of those units, with no ward roll, after his damage sequence." },
-          { id: "wrath", name: "Wrath of Brodd", kind: "battle", timing: "Your charge phase (DESTRUCTIVE IMPULSE)", updates: ERRATA, effect: `${IMPULSE}If it charged this turn, roll a dice. On a 3+, it can move 3D6", passing through terrain features and enemy models as if it had FLY, but must end in combat.` },
-          { id: "smash", name: "Smash It All to Bits", kind: "turn", timing: "Any shooting phase (DESTRUCTIVE IMPULSE)", updates: ERRATA, effect: `${IMPULSE}Pick a terrain feature in its combat range and a visible enemy unit within 18" of it. Roll a D3 for each unit, yours and theirs, on the terrain feature. On a 2+, inflict that much mortal damage on it. Then roll a dice. On a 3+, inflict that much mortal damage on the enemy unit you picked.` },
-          { id: "double-stomp", name: "Double Stomp", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: ERRATA, effect: `${IMPULSE}Roll a dice. On a 3+, add the roll to the Attacks of its Almighty Stomp for the rest of the turn.` },
-          { id: "creepers", name: "Crafty Creepers", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: ERRATA, effect: `${IMPULSE}Pick an enemy HERO with an artefact of power in combat with it and roll a dice. On a 3+, the HERO loses that artefact.` },
-          { id: "watch", name: "Watch This!", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: ERRATA, effect: `${IMPULSE}Pick an enemy unit in combat with it. Roll 6 dice if that is a HERO, BEAST, MONSTER or WAR MACHINE, or otherwise 1 for each of its models. Each roll that equals or beats its Save characteristic inflicts 1 mortal damage. Your unit has STRIKE-LAST for the rest of the turn.` },
+          { id: "wrath", name: "Wrath of Brodd", kind: "battle", timing: "Your charge phase (DESTRUCTIVE IMPULSE)", updates: [{ page: 77 }], effect: `${IMPULSE}If it charged this turn, roll a dice. On a 3+, it can move 3D6", passing through terrain features and enemy models as if it had FLY, but must end in combat.` },
+          { id: "smash", name: "Smash It All to Bits", kind: "turn", timing: "Any shooting phase (DESTRUCTIVE IMPULSE)", updates: [{ page: 31 }], effect: `${IMPULSE}Pick a terrain feature in its combat range and a visible enemy unit within 18" of it. Roll a D3 for each unit, yours and theirs, on the terrain feature. On a 2+, inflict that much mortal damage on it. Then roll a dice. On a 3+, inflict that much mortal damage on the enemy unit you picked.` },
+          { id: "double-stomp", name: "Double Stomp", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: [{ page: 31 }], effect: `${IMPULSE}Roll a dice. On a 3+, add the roll to the Attacks of its Almighty Stomp for the rest of the turn.` },
+          { id: "creepers", name: "Crafty Creepers", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: [{ page: 31 }], effect: `${IMPULSE}Pick an enemy HERO with an artefact of power in combat with it and roll a dice. On a 3+, the HERO loses that artefact.` },
+          { id: "watch", name: "Watch This!", kind: "turn", timing: "Any combat phase (DESTRUCTIVE IMPULSE)", updates: [{ page: 31 }], effect: `${IMPULSE}Pick an enemy unit in combat with it. Roll 6 dice if that is a HERO, BEAST, MONSTER or WAR MACHINE, or otherwise 1 for each of its models. Each roll that equals or beats its Save characteristic inflicts 1 mortal damage. Your unit has STRIKE-LAST for the rest of the turn.` },
           { id: "expectations", name: "High Expectations", kind: "other", source: "Prayer, chanting value 4", timing: "Your hero phase", effect: "Until the start of your next turn, add 1 to the Attacks of melee weapons used by friendly BRODD'S STOMP units while they are wholly within 12\" of the chanter, or 2 if the chanting roll was 9+." },
-          { id: "better", name: "I Can Do That Better", kind: "battle", optional: true, source: "Heroic trait", timing: "Reaction: you declared Wrath of Brodd for a friendly unit", updates: ERRATA, effect: "This unit can use Wrath of Brodd straight after the other unit, even if it has used another DESTRUCTIVE IMPULSE ability this turn." },
+          { id: "better", name: "I Can Do That Better", kind: "battle", optional: true, source: "Heroic trait", timing: "Reaction: you declared Wrath of Brodd for a friendly unit", updates: [{ page: 31 }], effect: "This unit can use Wrath of Brodd straight after the other unit, even if it has used another DESTRUCTIVE IMPULSE ability this turn." },
           { id: "hat", name: "Lucky Shiny Hat", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "The bearer has WARD (4+) against damage from SPELL and PRAYER abilities and from abilities used by MANIFESTATIONS." }
         ]
       },
@@ -309,7 +305,7 @@
       lobbas: {
         name: "Stone Lobbas",
         perTurn: [
-          { id: "one-eye", holder: true, general: true, name: "Close One Eye", source: "Battle trait", timing: "Your hero phase", effect: "Pick another friendly unit wholly within 12\" of your general. Add 1 to hit rolls for its shooting attacks this turn." },
+          { id: "one-eye", holder: true, general: true, name: "Close One Eye!", source: "Battle trait", timing: "Your hero phase", effect: "Pick another friendly unit wholly within 12\" of your general. Add 1 to hit rolls for its shooting attacks this turn." },
           { id: "bowled", name: "Bowled Over", source: "Battle trait", timing: "Your shooting phase", effect: "Pick an enemy unit that was allocated any damage points by your shooting attacks this turn and roll a dice. On a 3+, until the start of your next turn, your opponent must change the highest dice in its charge rolls to match the lowest." }
         ],
         regiment: [
