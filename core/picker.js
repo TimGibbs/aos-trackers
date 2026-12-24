@@ -4,6 +4,8 @@
   "use strict";
 
   const PINNED_KEY = "aos-trackers-pinned"; // list of faction folder names
+  // An outline that the CSS fills in once the tracker is pinned.
+  const ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 3h8M9 3v7l-3 4v1h12v-1l-3-4V3M12 15v6"/></svg>';
   const list = document.getElementById("factions");
 
   function read() {
@@ -22,7 +24,8 @@
     const row = document.createElement("div");
     row.className = "pick";
     const button = document.createElement("button");
-    button.className = "small seg";
+    button.className = "pin";
+    button.innerHTML = ICON;
     button.setAttribute("aria-label", `Pin ${link.querySelector(".card-name").textContent} to the top`);
     button.addEventListener("click", () => {
       pinned = read(); // another tab may have changed it
@@ -43,8 +46,6 @@
   function render() {
     const isPinned = (x) => pinned.includes(x.id);
     rows.forEach((x) => {
-      x.button.textContent = isPinned(x) ? "Pinned" : "Pin";
-      x.button.classList.toggle("active", isPinned(x));
       x.button.setAttribute("aria-pressed", isPinned(x));
     });
     list.append(...rows.filter(isPinned).concat(rows.filter((x) => !isPinned(x))).map((x) => x.row));
