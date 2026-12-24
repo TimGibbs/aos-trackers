@@ -3,7 +3,7 @@
 // and the latest errata/battle profiles for the exact wording.
 window.FACTION_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   sources: [
     { name: "Battletome: Sylvaneth (2026)", covers: "Battle traits, the creeping overgrowth, battle formations, heroic traits, artefacts, lores, and the Lords of the Clan, Soulpod Guardians and Evergreen Hunt Armies of Renown", where: "Printed book", for: ["battletome", "lords", "soulpod", "evergreen"] },
@@ -20,7 +20,7 @@ window.FACTION_DATA = {
   overgrowth: {
     name: "The Creeping Overgrowth",
     hint: "Measured from each terrain feature with a friendly overgrown token. A unit wholly within overlapping ranges of several overgrown terrain features counts as wholly within the overgrowth.",
-    updates: [{ page: 77, faq: true }],
+    updates: [{ page: 81, faq: true }],
     tiers: [
       { at: 0, range: "6\"" },
       { at: 3, range: "9\"" },
@@ -45,7 +45,7 @@ window.FACTION_DATA = {
 
   // Command abilities from the battle traits, shown for reference.
   commands: [
-    { id: "fury", name: "Fury of the Forest", source: "Battle trait · 1 command point", timing: "Enemy combat phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth that is in combat with only one enemy unit. It has STRIKE-FIRST this turn.", updates: [{ page: 77, faq: true }] },
+    { id: "fury", name: "Fury of the Forest", source: "Battle trait · 1 command point", timing: "Enemy combat phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth that is in combat with only one enemy unit. It has STRIKE-FIRST this turn.", updates: [{ page: 81, faq: true }] },
     { id: "land", name: "The Land Awakens", source: "Battle trait · 1 command point", timing: "End of your turn", effect: "Set up a replacement for a destroyed friendly non-HERO REVENANT INFANTRY or DRYADS unit with half its models (rounding up), wholly within the creeping overgrowth and more than 9\" from all enemy units." }
   ],
 
@@ -81,7 +81,7 @@ window.FACTION_DATA = {
       name: "Scourge of Aqshy",
       hint: "You can take one of these artefacts, the Relics of Nature, instead of a battletome one. Your army can also have one of the Aspects of the Deepwoods, on a non-HERO, non-MONSTER unit.",
       items: [
-        { id: "glamourweave", name: "Glamourweave", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each turn, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer." },
+        { id: "glamourweave", name: "Glamourweave", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each turn, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer.", updates: [{ page: 33 }] },
         { id: "soa-mystiflies", name: "Dancing Mystiflies", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "The bearer can Unbind as if it had WIZARD (1), or one extra time each phase if it is already a WIZARD. If it unbinds the spell and the caster is within the creeping overgrowth, inflict mortal damage on the caster equal to the difference between the two rolls, up to 6." },
         { id: "soa-resonance", name: "Amulet of Resonance", source: "Artefact (Scourge of Aqshy)", timing: "End of any turn", effect: "If the bearer used Eruption of Fury this turn, or you spent rage dice on Fight Through the Pain for it this turn, give 1 ritual point to each visible friendly SYLVANETH PRIEST wholly within 12\" of it." },
         { id: "soa-harvestboon", name: "Aspect of Harvestboon", source: "Aspect of the Deepwoods (Scourge of Aqshy)", timing: "Passive", effect: "Add 2\" to this unit's Move while it is wholly within the creeping overgrowth." },
@@ -112,7 +112,7 @@ window.FACTION_DATA = {
     {
       name: "Lore of the Spirit-Song",
       items: [
-        { id: "l-lost", name: "Song of the Lost", source: "Prayer · chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Until the start of your next turn, subtract 1 from wound rolls for attacks that target it. On a chanting roll of 8+, also pick one: Heal (3) it, or, if it is not a MONSTER, ignore all modifiers to its save rolls until the start of your next turn.", updates: [{ page: 76 }] },
+        { id: "l-lost", name: "Song of the Lost", source: "Prayer · chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Until the start of your next turn, subtract 1 from wound rolls for attacks that target it. On a chanting roll of 8+, also pick one: Heal (3) it, or, if it is not a MONSTER, ignore all modifiers to its save rolls until the start of your next turn.", updates: [{ page: 80 }] },
         { id: "l-war", name: "Song of War", source: "Prayer · chanting value 5", timing: "Your hero phase", effect: "Pick a friendly SYLVANETH unit wholly within the creeping overgrowth, or visible and wholly within 12\" of the chanter. Add 1 to the Rend of its melee weapons until the start of your next turn. On a chanting roll of 10+, pick a second unit." },
         { id: "l-dread", name: "Song of Dread", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick an enemy unit wholly within the creeping overgrowth, or visible and within 18\" of the chanter. Until the start of your next turn, each time it uses a MOVE ability and ends within the creeping overgrowth, it suffers D3 mortal damage. On a chanting roll of 8+, pick a second unit." }
       ]
@@ -154,9 +154,9 @@ window.FACTION_DATA = {
       requirement: "Grove Guardian, Branchwych and REVENANT units only. No Regiments of Renown.",
       overgrowth: "Jade Haven sets the creeping overgrowth: it extends 12\" from your Soulpod Grove.",
       abilities: [
-        { id: "groves", name: "The Sacred Groves", kind: "battle", timing: "Deployment phase", effect: "You must set up 3 Awakened Wyldwoods wholly within friendly territory, more than 1\" from other terrain and more than 3\" from objectives, touching to form a circle. Together they are one Soulpod Grove terrain feature, which counts as a single Awakened Wyldwood.", updates: [{ page: 77, faq: true }] },
+        { id: "groves", name: "The Sacred Groves", kind: "battle", timing: "Deployment phase", effect: "You must set up 3 Awakened Wyldwoods wholly within friendly territory, more than 1\" from other terrain and more than 3\" from objectives, touching to form a circle. Together they are one Soulpod Grove terrain feature, which counts as a single Awakened Wyldwood.", updates: [{ page: 81, faq: true }] },
         { id: "haven", name: "Jade Haven", kind: "passive", timing: "Passive", effect: "Your Soulpod Grove has a Health characteristic of 18, and the creeping overgrowth extends 12\" from it." },
-        { id: "vengeance", name: "Vengeance for the Lost", kind: "passive", timing: "Passive", effect: "If your Soulpod Grove has been demolished this battle, add 2 to the Attacks of friendly SOULPOD GUARDIANS units' melee weapons.", updates: [{ page: 76 }] },
+        { id: "vengeance", name: "Vengeance for the Lost", kind: "passive", timing: "Passive", effect: "If your Soulpod Grove has been demolished this battle, add 2 to the Attacks of friendly SOULPOD GUARDIANS units' melee weapons.", updates: [{ page: 80 }] },
         { id: "heart", name: "Heart of the Forest", kind: "passive", timing: "Passive", effect: "A friendly SOULPOD GUARDIANS unit wholly within 12\" of your Soulpod Grove can't be allocated more than 10 damage points each phase." },
         { id: "protector", name: "Devoted Protector", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "If this HERO is destroyed within 12\" of your Soulpod Grove, Heal (10) the grove before removing the HERO." },
         { id: "clarionbuds", name: "Clarionbuds", kind: "battle", optional: true, source: "Artefact", timing: "Your movement phase", effect: "If an enemy unit is wholly within 12\" of your Soulpod Grove, pick up to 3 friendly SOULPOD GUARDIANS units and set them up again within 12\" of the grove and more than 6\" from all enemy units." },

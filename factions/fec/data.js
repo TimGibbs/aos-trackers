@@ -4,7 +4,7 @@
 
 window.FEC_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   // Where the latest official rules are published. `for` lists the mode and
   // army ids each one covers.
@@ -21,7 +21,7 @@ window.FEC_DATA = {
   formations: [
     { id: "echelon", name: "Knightly Echelon", ability: { id: "f-echelon", name: "Sound the Charge", source: "Knightly Echelon", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly KNIGHTS units that charged this turn while they are wholly within 12\" of a friendly FEC HERO." } },
     { id: "hunt", name: "The Royal Hunt", perTurn: true, ability: { id: "f-hunt", name: "Like Snapping Hounds", source: "The Royal Hunt", timing: "End of any turn", effect: "Each friendly SERFS unit in combat makes a pile-in move. Then pick an enemy unit in combat with it and roll a D3: on a 2+, inflict that much mortal damage on the enemy unit." } },
-    { id: "manor", name: "Lords of the Manor", ability: { id: "f-manor", name: "Raise the Banners", source: "Lords of the Manor", timing: "Passive", effect: "When another ability returns slain models to a friendly unit that is not in combat, a SERFS unit gets 1 more model back. A KNIGHTS unit gets 1 more on a 4+.", updates: [{ page: 43 }] } },
+    { id: "manor", name: "Lords of the Manor", ability: { id: "f-manor", name: "Raise the Banners", source: "Lords of the Manor", timing: "Passive", effect: "When another ability returns slain models to a friendly unit that is not in combat, a SERFS unit gets 1 more model back. A KNIGHTS unit gets 1 more on a 4+.", updates: [{ page: 44 }] } },
     { id: "menagerie", name: "Royal Menagerie", ability: { id: "f-menagerie", name: "Indulge, My Pretties", source: "Royal Menagerie", timing: "Passive", effect: "Applies to friendly non-HERO FEC MONSTERS and BEASTS wholly within 12\" of a friendly FEC HERO. They can use a RAMPAGE ability on their warscroll even if another friendly MONSTER has already used it this turn. If they charge with an unmodified charge roll of 9+, they have STRIKE-FIRST for the rest of the turn." } },
     { id: "serfs", was: "sog-serfs", name: "Impassioned Serfs", ability: { id: "f-serfs", name: "Overwhelming Hordes", source: "Impassioned Serfs (Scourge of Ghyran, not current)", timing: "Any combat phase", effect: "Pick a friendly SERFS unit that is in combat and did not charge this turn, and an enemy unit in combat with it. That enemy unit can't make pile-in moves for the rest of the turn." } },
     { id: "questing", was: "sog-courtiers", name: "Questing Courtiers", ability: { id: "f-questing", name: "The Blessing of the Chalice", source: "Questing Courtiers (Scourge of Ghyran, not current)", timing: "Passive", effect: "Friendly FEC HEROES that have destroyed a unit this battle have Ward (5+)." } }
@@ -37,7 +37,7 @@ window.FEC_DATA = {
         { id: "stronger", name: "Stronger in Madness", source: "Heroic trait", timing: "Passive", effect: "Ignore the first damage point allocated to this HERO each phase. Weapon abilities, other than Companion, have no effect for combat attacks that target them." },
         { id: "beyond-reason", name: "Savage Beyond Reason", source: "Heroic trait", timing: "Passive", effect: "Add 1 to the Attacks of this HERO's melee weapons, Companion weapons included, if they didn't use a FIGHT ability in the previous turn. Add 2 instead until they first use a FIGHT ability this battle." },
         { id: "taskmaster", name: "Cruel Taskmaster", source: "Heroic trait", timing: "Your charge phase", effect: "Pick a friendly non-HERO FEC unit wholly within 12\" of this HERO. You can re-roll its charge rolls this turn." },
-        { id: "femur", name: "The Splintered Femur", source: "Artefact", timing: "End of your turn", effect: "Pick an enemy unit in combat with the bearer and roll a D3. On a 2+, pick one: inflict that much mortal damage on it; lower its power level by 1 (to a minimum of 0) until the start of your next turn; or, if it is a MANIFESTATION, banish it.", updates: [{ page: 43 }] },
+        { id: "femur", name: "The Splintered Femur", source: "Artefact", timing: "End of your turn", effect: "Pick an enemy unit in combat with the bearer and roll a D3. On a 2+, pick one: inflict that much mortal damage on it; lower its power level by 1 (to a minimum of 0) until the start of your next turn; or, if it is a MANIFESTATION, banish it.", updates: [{ page: 44 }] },
         { id: "vestments", name: "Charnel Vestments", source: "Artefact", timing: "Passive", effect: "The bearer has PRIEST (1), or adds 1 to its chanting rolls if it is already a PRIEST. A WIZARD with this can't use SPELL and PRAYER abilities in the same phase." },
         { id: "pennant", name: "The Grisly Pennant", source: "Artefact", timing: "Any combat phase", effect: "If the bearer charged this turn, pick an enemy unit in combat with it and roll a dice. On a 6, or if you beat its Control characteristic, for the rest of the turn subtract 1 from its hit rolls for combat attacks and add 1 to hit rolls for friendly combat attacks that target it." },
         { id: "magmamap", kind: "battle", name: "Magma-Tunnel Map", source: "Artefact (Sparks of Aqshy)", timing: "Your movement phase", effect: "If the bearer is out of combat and within 3\" of a Place of Power, pick a visible friendly non-HERO unit that is out of combat and within 3\" of the same Place of Power. An INFANTRY or CAVALRY bearer can go too. Set them up again with every model within 3\" of a Place of Power and more than 9\" from all enemy units.", page: "General's Handbook 2026-27" },
@@ -71,7 +71,7 @@ window.FEC_DATA = {
   matched: {
     // Errata to the A Kingdom Deluded battle trait, shown with the delusion roll.
     kingdomDeluded: {
-      updates: [{ page: 43 }]
+      updates: [{ page: 44 }]
     },
     // Sources of delusions. "trait" sources are always available.
     sources: [
@@ -206,7 +206,7 @@ window.FEC_DATA = {
           "Add 1 to charge rolls for friendly KNIGHTS and friendly FEC MONSTERS wholly within 12\" of a friendly FEC HERO.",
           "Add 2 instead if they are wholly within 12\" of a friendly Abhorrant Ghoul King on Royal Zombie Dragon."
         ],
-        updates: [{ page: 43 }]
+        updates: [{ page: 44 }]
       }
     ]
   },
@@ -252,7 +252,7 @@ window.FEC_DATA = {
       abilities: [
         { id: "colours", name: "The Summerking's Colours", kind: "battle", timing: "Deployment phase", effect: "Pick a unit with standard bearers. While they live, nearby NEW SUMMERCOURT units get better control scores; once they are slain, those control scores go down instead." },
         { id: "duel", name: "A Duel, Good Sir!", kind: "turn", timing: "Any combat phase", effect: "Challenge the enemy general (you must if Ushoran is fighting them). Your opponent accepts, and the two must target each other, or refuses, and their general strikes last." },
-        { id: "shadow", name: "In Their Sire's Shadow", kind: "battle", timing: "Any charge phase", effect: "If Ushoran is not in combat and has not run or retreated this turn, pick up to 2 NEW SUMMERCOURT KNIGHTS units in his combat range that are in the same position. Roll 2D6: Ushoran moves up to that far and must end within half an inch of a visible enemy unit. If he charged, those units can each charge using the same roll, ending within 3\" of him.", updates: [{ page: 43 }] },
+        { id: "shadow", name: "In Their Sire's Shadow", kind: "battle", timing: "Any charge phase", effect: "If Ushoran is not in combat and has not run or retreated this turn, pick up to 2 NEW SUMMERCOURT KNIGHTS units in his combat range that are in the same position. Roll 2D6: Ushoran moves up to that far and must end within half an inch of a visible enemy unit. If he charged, those units can each charge using the same roll, ending within 3\" of him.", updates: [{ page: 44 }] },
         { id: "vow", name: "The Knight's Vow", kind: "turn", timing: "Any combat phase", effect: "Roll for your units that did not charge, one after another, until you roll a 6. That unit can use a second FIGHT ability this phase, then strikes last." },
         { id: "nightmarish", name: "Nightmarish Charge", kind: "passive", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target NEW SUMMERCOURT units that charged this turn." },
         { id: "errantry", name: "Red Errantry Hosts", kind: "turn", timing: "Your movement phase", effect: "Set up a replacement for a destroyed KNIGHTS unit with half its models, wholly within friendly territory." },
@@ -287,7 +287,7 @@ window.FEC_DATA = {
   spearhead: {
     // FAQ on the Delusions and Madness ability, shown with the delusion roll.
     madness: {
-      updates: [{ page: 44, faq: true }]
+      updates: [{ page: 45, faq: true }]
     },
     // Charnel Watch Spearhead: Delusions and Madness.
     delusions: [

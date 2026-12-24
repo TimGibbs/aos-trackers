@@ -3,7 +3,7 @@
 // and the latest errata/battle profiles for the exact wording.
 window.FACTION_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   sources: [
     { name: "Battletome: Idoneth Deepkin (2025)", covers: "The Tides of the Sea and Tides of the Storm, battle formations, heroic traits, artefacts, spell and manifestation lores, and the First Phalanx of Ionrach and Wardens of the Chorrileum Armies of Renown", where: "Printed book", for: ["battletome", "ionrach", "chorrileum"] },
@@ -43,7 +43,7 @@ window.FACTION_DATA = {
 
   // Once per turn (army) battle traits.
   perTurn: [
-    { id: "twin", name: "Twin Tides", source: "Battle trait", page: "Rules Updates, December 2026 (latest wording)", updates: [{ page: 51 }], timing: "Reaction: you declared an ATTACK ability for a friendly AKHELIAN unit in any shooting or combat phase", effect: "Once that attack is resolved, pick a visible friendly NAMARTI unit wholly within 12\" of the AKHELIAN unit that hasn't used an ATTACK ability this phase. It can shoot if the AKHELIAN unit shot, or fight if it fought. If it does, add 1 to the Attacks of its weapons for the rest of the phase, but it can only target enemy units the AKHELIAN unit attacked this phase." }
+    { id: "twin", name: "Twin Tides", source: "Battle trait", page: "Rules Updates, December 2026 (latest wording)", updates: [{ page: 52 }], timing: "Reaction: you declared an ATTACK ability for a friendly AKHELIAN unit in any shooting or combat phase", effect: "Once that attack is resolved, pick a visible friendly NAMARTI unit wholly within 12\" of the AKHELIAN unit that hasn't used an ATTACK ability this phase. It can shoot if the AKHELIAN unit shot, or fight if it fought. If it does, add 1 to the Attacks of its weapons for the rest of the phase, but it can only target enemy units the AKHELIAN unit attacked this phase." }
   ],
 
   // Battle formations. `perTurn` ones join the once-per-turn list.
@@ -111,7 +111,7 @@ window.FACTION_DATA = {
     {
       name: "Lore of the Abyss",
       items: [
-        { id: "incarnate", name: "Summon Incarnate of the Deep", source: "Manifestation · casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 51 }, { page: 52, faq: true }] }
+        { id: "incarnate", name: "Summon Incarnate of the Deep", source: "Manifestation · casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 52 }, { page: 53, faq: true }] }
       ]
     }
   ],
@@ -130,7 +130,7 @@ window.FACTION_DATA = {
         { id: "teachings", name: "Teachings of the Asydrazor", kind: "turn", timing: "Your hero phase", effect: "Gain D3 asydrazor points." },
         { id: "shield", name: "The Shield of Ulchiss", kind: "other", spend: true, timing: "Your movement phase", effect: "Costs 1 asydrazor point. Pick a friendly FIRST PHALANX unit in combat. This turn it can use RETREAT abilities and still SHOOT and/or CHARGE, and it suffers no mortal damage from retreating." },
         { id: "spear", name: "The Spear of Asphoren", kind: "other", spend: true, timing: "Any charge phase", effect: "Costs 1 asydrazor point. Pick a friendly FIRST PHALANX unit that is not in combat. Add 1 to its charge rolls this turn." },
-        { id: "sword", name: "The Sword of Gwynnar", kind: "other", spend: true, timing: "Your combat phase", effect: "Costs 1 asydrazor point. Pick a friendly FIRST PHALANX unit in combat. It has STRIKE-FIRST this turn.", updates: [{ page: 51 }] },
+        { id: "sword", name: "The Sword of Gwynnar", kind: "other", spend: true, timing: "Your combat phase", effect: "Costs 1 asydrazor point. Pick a friendly FIRST PHALANX unit in combat. It has STRIKE-FIRST this turn.", updates: [{ page: 52 }] },
         { id: "prodigy", name: "Prodigy of the Asydrazor", kind: "battle", optional: true, source: "Heroic trait", timing: "Reaction: you declared an asydrazor ability for a friendly FIRST PHALANX unit within 12\" of this HERO", effect: "That ability costs no asydrazor points." },
         { id: "crest", name: "Crest of the Ionrach", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "The bearer has WARD (6+)." },
         { id: "void-chill", name: "Void Chill Darkness", kind: "passive", optional: true, source: "Bond-beast trait (CAVALRY)", timing: "Passive", effect: "If this unit charged this turn, subtract 1 from hit rolls for attacks that target it." },
@@ -145,13 +145,13 @@ window.FACTION_DATA = {
       requirement: "Exactly 1 Eidolon of Mathlann (Aspect of the Sea or Aspect of the Storm), plus any ISHARANN units, NAMARTI units and AKHELIAN INFANTRY. No Regiments of Renown.",
       widget: "spirits",
       abilities: [
-        { id: "conceals", name: "The Ocean Conceals", kind: "battle", timing: "Deployment phase", effect: "You must use this to deploy your CHORRILEUM Eidolon. It is set up in reserve, awaiting a summons.", updates: [{ page: 51 }] },
+        { id: "conceals", name: "The Ocean Conceals", kind: "battle", timing: "Deployment phase", effect: "You must use this to deploy your CHORRILEUM Eidolon. It is set up in reserve, awaiting a summons.", updates: [{ page: 52 }] },
         { id: "spirits", name: "Spirits of the Chorrileum", kind: "passive", timing: "Passive", effect: "Gain chorrileum spirit points, up to 1 per turn: see the spirit point counter." },
         { id: "tsunami", name: "Call Forth the Tsunami", kind: "battle", timing: "Your combat phase", effect: "If you have 3 or more spirit points, set up the unit awaiting a summons anywhere on the battlefield. Then inflict D3 mortal damage on each enemy unit in combat with it." },
         { id: "mathlann", name: "Wrath of Mathlann", kind: "turn", timing: "Any combat phase", effect: "RAMPAGE. Your CHORRILEUM Eidolon can use 2 FIGHT abilities this phase. After the first, it has STRIKE-LAST for the rest of the turn." },
         { id: "essence", name: "Essence of the Chorrileum", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly CHORRILEUM unit wholly within 12\" of the caster. Heal (D3) it, or return D6 slain models to it instead if it is NAMARTI." },
-        { id: "slipstream", name: "Slipstream", kind: "other", source: "Spell, casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly CHORRILEUM unit wholly within 12\" of the caster that is not in combat. It can move up to D6\", but can't pass through or end within enemy combat ranges.", updates: [{ page: 51 }] },
-        { id: "w-incarnate", name: "Summon Incarnate of the Deep", kind: "other", source: "Manifestation lore, casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 51 }, { page: 52, faq: true }] },
+        { id: "slipstream", name: "Slipstream", kind: "other", source: "Spell, casting value 6", timing: "Your hero phase", effect: "Pick a visible friendly CHORRILEUM unit wholly within 12\" of the caster that is not in combat. It can move up to D6\", but can't pass through or end within enemy combat ranges.", updates: [{ page: 52 }] },
+        { id: "w-incarnate", name: "Summon Incarnate of the Deep", kind: "other", source: "Manifestation lore, casting value 8", timing: "Your hero phase", effect: "If you have no Incarnate of the Deep on the battlefield, set one up wholly within 12\" of the caster and more than 9\" from all enemy units. It is banished on a 9+, and each Abyssal Tendril adds 1 to your opponent's banishment rolls.", updates: [{ page: 52 }, { page: 53, faq: true }] },
         { id: "enclave", name: "Serve the Enclave", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "While this HERO and a friendly CHORRILEUM NAMARTI unit are contesting the same objective, this HERO's control score is 10 and can't be modified." },
         { id: "carnyx", name: "Ammonite Carnyx", kind: "battle", optional: true, source: "Artefact", timing: "Your hero phase", effect: "Pick a destroyed friendly CHORRILEUM NAMARTI unit. Set up a replacement with half its models (rounding up) wholly within 12\" of the bearer." }
       ]
