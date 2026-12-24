@@ -1,0 +1,35 @@
+/* Maggotkin of Nurgle: swamp green, pus yellow and rust. */
+:root {
+  --bg: #10140b;
+  --panel: #1a2013;
+  --panel-2: #262e1b;
+  --border: #46532f;
+  --text: #eef0e2;
+  --muted: #aab391;
+  --accent: #c3cc52;
+  --on-accent: #14180a;
+  --strong: #7a4526;
+  --strong-bright: #cf8350;
+  --feature: #2a331a;
+  --selected: #3a431f;
+}
+
+/* Gnarlmaws, disease points and other counters */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.counter + .segs { margin-top: 10px; }
+.stack { display: grid; gap: 8px; margin: 10px 0; }
+.feature .segs .small { min-height: 40px; }
+
+/* Enemy units */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 110px; min-width: 0; font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
+.unit strong small { display: block; color: var(--strong-bright); font-weight: normal; }
+.unit.sick { border-left-color: var(--accent); }
+.unit.dead { border-left-color: var(--border); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.feature form.inline { margin-top: 12px; }
