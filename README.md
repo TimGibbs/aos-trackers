@@ -7,6 +7,7 @@ Static web pages that track faction mechanics for Warhammer Age of Sigmar 4th ed
 | Path | What it is |
 | --- | --- |
 | `index.html` | Faction picker |
+| `core/picker.js` | Pins trackers to the top of the faction picker. Pins are saved by folder name, so don't rename a released faction folder. |
 | `core/` | Shared logic and styles. A change here reaches every faction. |
 | `factions/<name>/data.js` | Rules data, paraphrased |
 | `factions/<name>/faction.js` | The faction's own mechanic |
