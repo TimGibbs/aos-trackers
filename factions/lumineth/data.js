@@ -73,7 +73,7 @@ window.FACTION_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "tactician", name: "Masterful Tactician", source: "Heroic trait", timing: "Reaction: you declared Redeploy for a visible friendly LUMINETH REALM-LORDS unit wholly within 12\" of this HERO", effect: "If you roll 1–3 for the distance, you can use 4 instead." },
         // Adds a target to Depict Rune: see faction.js.
@@ -89,7 +89,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Flawless Manoeuvres, on a unit that isn't a HERO or MONSTER.",
+      hint: { "Flawless Manoeuvre": "For a unit that isn't a HERO or MONSTER." },
       items: [
         // Takes one rune out of Depict Rune: see faction.js.
         { id: "soa-scholar", name: "Scholar of the Sigils", source: "Heroic trait (Scourge of Aqshy)", timing: "Deployment phase", effect: "Pick a rune. This HERO has its effect for the rest of the battle, but you can't depict that rune this battle." },
@@ -102,7 +102,6 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Ghyran",
-      hint: "Not current: these rules were for the General's Handbook 2025-26 season. You can take one of these heroic traits instead of a battletome one.",
       items: [
         { id: "sog-commander", name: "Flawless Commander (Ghyran)", source: "Heroic trait (Scourge of Ghyran)", timing: "Passive", effect: "Add 2\" to the Move of friendly LUMINETH REALM-LORDS INFANTRY units while they are wholly within 12\" of this HERO." },
         { id: "sog-requisitioner", kind: "battle", name: "Aetherquartz Requisitioner", source: "Heroic trait (Scourge of Ghyran)", timing: "Reaction: you declared a spell for a LUMINETH REALM-LORDS WIZARD within this HERO's combat range", effect: "Add 3 to the casting roll." },
@@ -111,6 +110,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Warscrolls that change your scripture",
+      whole: true,
       hint: "Tick these if you have the unit. They add controls to your battle scripture.",
       items: [
         { id: "realmscribe", kind: "battle", name: "Realmscribe", source: "Scinari Calligrave", timing: "Reaction: you declared Depict Rune", effect: "Replace 1 rune already on your battle scripture with Varinor, Ydriliqi, Alaithi or Oreali." },

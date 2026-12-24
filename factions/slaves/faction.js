@@ -345,11 +345,12 @@
   const defiledPanel = (c) => (c.formation === "godswrath"
     ? `<div class="always"><span class="tag">Objectives with a defiled token</span><div>${counter("defiled", c.defiled, MAX_DEFILED, "defiled token")}</div></div>` : "");
 
-  const armyPanel = (c) => fold("army", "Your army", !!c.deploy, T.formationPick(DATA.formations, c) + T.pickList(DATA.options, c));
+  const armyPanel = (c) => fold("army", "Your army", !!c.deploy, T.armyPicks(DATA, c));
 
   const battletome = {
     id: "battletome",
     slot: "bt",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,

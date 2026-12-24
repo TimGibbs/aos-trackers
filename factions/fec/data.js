@@ -32,7 +32,7 @@ window.FEC_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "stronger", name: "Stronger in Madness", source: "Heroic trait", timing: "Passive", effect: "Ignore the first damage point allocated to this HERO each phase. Weapon abilities, other than Companion, have no effect for combat attacks that target them." },
         { id: "beyond-reason", name: "Savage Beyond Reason", source: "Heroic trait", timing: "Passive", effect: "Add 1 to the Attacks of this HERO's melee weapons, Companion weapons included, if they didn't use a FIGHT ability in the previous turn. Add 2 instead until they first use a FIGHT ability this battle." },
@@ -47,7 +47,7 @@ window.FEC_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these artefacts instead of a battletome one. Your army can also have one of the Noble Pursuits, on a non-HERO INFANTRY or CAVALRY unit.",
+      hint: { "Noble Pursuit": "For a non-HERO INFANTRY or CAVALRY unit." },
       items: [
         { id: "soa-cap", name: "Fool's Cap", source: "Artefact (Scourge of Aqshy)", timing: "Any movement phase, 1 rage dice", effect: "Pick a visible enemy unit within 12\" of the bearer. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7). For the rest of the turn, add 1 to the target's charge rolls, but it must end charges within 1/2\" of the bearer if it can. While it is in combat with the bearer, subtract 1 from hit rolls for its combat attacks that don't target the bearer." },
         { id: "soa-flags", name: "Flayed Flags", source: "Artefact (Scourge of Aqshy)", timing: "Your hero phase", effect: "Pick an objective you don't control within 18\" of the bearer. Until the start of your next turn, your opponent can't spend rage dice on Fight Through the Pain for units contesting it." },
@@ -59,11 +59,11 @@ window.FEC_DATA = {
     },
     {
       name: "Scourge of Ghyran",
-      hint: "Not current: these rules were for the General's Handbook 2025-26 season. Monstrous Traits are for MONSTERS. The Scourge of Ghyran battle formations are in the list above.",
+      hint: "For MONSTERS.",
       items: [
-        { id: "sog-revered", name: "Revered Monstrosity", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks with Companion weapons made by other friendly non-UNIQUE FEC MONSTERS while they are wholly within 12\" of this unit." },
-        { id: "sog-savage", name: "Savage Abomination", source: "Monstrous Trait", timing: "Passive", effect: "Add 1 to the Attacks of this unit's Companion melee weapons." },
-        { id: "sog-resilient", name: "Horribly Resilient", source: "Monstrous Trait", timing: "End of any turn", effect: "Heal (D3) this unit, or Heal (2D3) if it is not a HERO." }
+        { id: "sog-revered", name: "Revered Monstrosity", source: "Monstrous Trait (Scourge of Ghyran)", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks with Companion weapons made by other friendly non-UNIQUE FEC MONSTERS while they are wholly within 12\" of this unit." },
+        { id: "sog-savage", name: "Savage Abomination", source: "Monstrous Trait (Scourge of Ghyran)", timing: "Passive", effect: "Add 1 to the Attacks of this unit's Companion melee weapons." },
+        { id: "sog-resilient", name: "Horribly Resilient", source: "Monstrous Trait (Scourge of Ghyran)", timing: "End of any turn", effect: "Heal (D3) this unit, or Heal (2D3) if it is not a HERO." }
       ]
     }
   ],

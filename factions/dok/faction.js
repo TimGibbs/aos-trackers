@@ -174,12 +174,11 @@
 
   const renderArmy = (bt) =>
     fold("army", "Your army", !!bt.deploy,
-      `${T.formationPick(DATA.formations, bt)}
-      <h3>Units</h3>
-      ${check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")}
-      <h3>Once-per-battle abilities in my army</h3>
-      <div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${T.pickList(DATA.options, bt)}`);
+      T.armyPicks(DATA, bt,
+        T.pickSection("Units", bt.options.bloodHags && "Blood Hags",
+          check("opt", "bloodHags", bt.options.bloodHags, "Blood Hags in my army", "Adds the Crimson Offerings option to pick two blessings in one turn.")) +
+        T.pickSection("Once-per-battle abilities", DATA.oncePerBattle.filter((a) => bt.opb.enabled[a.id]).map((a) => a.name).join(", "),
+          `<div class="checks">${DATA.oncePerBattle.map((a) => check("once-enable", a.id, bt.opb.enabled[a.id], a.name, a.source)).join("")}</div>`)));
 
   function renderHistory(bt) {
     if (!bt.history.length) return "";
@@ -205,6 +204,7 @@
   const battletome = {
     id: "battletome",
     slot: "bt",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,

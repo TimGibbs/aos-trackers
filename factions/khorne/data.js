@@ -59,7 +59,7 @@ window.FACTION_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "scorn-magic", name: "Magical Scorn", source: "Heroic trait", timing: "Passive", effect: "Subtract 1 from casting rolls for WIZARDS, and from chanting rolls for enemy PRIESTS, while they are within 12\" of this HERO." },
         { id: "taskmaster", name: "Frenzied Taskmaster", source: "Heroic trait", timing: "Your movement phase", effect: "Pick a friendly BLADES OF KHORNE INFANTRY or CAVALRY unit in this HERO's combat range that is not in combat. It can move D6\" but can't end in combat. If it ends in this HERO's combat range, it suffers mortal damage equal to the roll." },
@@ -74,7 +74,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "Your army can also have one of the Brazen Mutations, on a non-HERO INFANTRY or CAVALRY unit.",
+      hint: { "Brazen Mutation": "For a non-HERO INFANTRY or CAVALRY unit." },
       items: [
         { id: "soa-brass", name: "Brass Flesh", source: "Brazen Mutation (Scourge of Aqshy)", timing: "Passive", effect: "Unmodified save rolls of 5+ for this unit always succeed." },
         { id: "soa-limbs", name: "Blade-limbs", source: "Brazen Mutation (Scourge of Aqshy)", timing: "Passive", effect: "When this unit uses Eruption of Fury, each unmodified hit roll of 6 inflicts an extra 3 mortal damage on each enemy unit in combat with it, instead of D3." },

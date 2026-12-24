@@ -13,16 +13,17 @@
   const onceItems = (c) => DATA.oncePerBattle.filter((a) => a.always || c.opb.enabled[a.id]).concat(T.pickedRules(DATA.options, "battle", c));
   const perTurnItems = (c) => DATA.perTurn.concat(T.formationTurn(DATA.formations, c), T.pickedRules(DATA.options, "turn", c));
 
+  const ticked = (c) => DATA.oncePerBattle.filter((a) => !a.always && c.opb.enabled[a.id]);
+
   const renderArmy = (c) =>
     fold("army", "Your army", !!c.deploy,
-      `${T.formationPick(DATA.formations, c)}
-      <h3>Units</h3>
-      <div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>
-      ${T.pickList(DATA.options, c)}`);
+      T.armyPicks(DATA, c, T.pickSection("Units", ticked(c).map((a) => a.name).join(", "),
+        `<div class="checks">${DATA.oncePerBattle.filter((a) => !a.always).map((a) => check("once-enable", a.id, c.opb.enabled[a.id], a.name, a.source)).join("")}</div>`)));
 
   const battletome = {
     id: "battletome",
     slot: "bt", // where this mode is saved. Never change it after release.
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     // State for a new battle. `prev` is the last battle: keep army choices.
     fresh: (prev) => ({ deploy: true, turn: 1, points: 0, formation: (prev && prev.formation) || "", perTurn: {}, opb: T.freshOnce(prev) }),

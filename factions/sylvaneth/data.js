@@ -64,7 +64,7 @@ window.FACTION_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "spellsinger", name: "Spellsinger", source: "Heroic trait", timing: "Passive", effect: "If this HERO is a WIZARD, add 1 to their casting rolls. If not, they can Unbind as if they had WIZARD (1)." },
         { id: "seed", kind: "battle", name: "Seed of Rebirth", source: "Artefact", timing: "Reaction: the bearer would be destroyed for the first time", effect: "Roll a dice. On a 3+, the bearer isn't destroyed and any remaining damage points have no effect. Then Heal (D3) it." },
@@ -79,7 +79,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these artefacts, the Relics of Nature, instead of a battletome one. Your army can also have one of the Aspects of the Deepwoods, on a non-HERO, non-MONSTER unit.",
+      hint: { "Aspect of the Deepwoods": "For a non-HERO, non-MONSTER unit." },
       items: [
         { id: "glamourweave", name: "Glamourweave", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each turn, you can re-roll 1 hit roll, 1 wound roll and 1 save roll for the bearer.", updates: [{ page: 33 }] },
         { id: "soa-mystiflies", name: "Dancing Mystiflies", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "The bearer can Unbind as if it had WIZARD (1), or one extra time each phase if it is already a WIZARD. If it unbinds the spell and the caster is within the creeping overgrowth, inflict mortal damage on the caster equal to the difference between the two rolls, up to 6." },
@@ -91,7 +91,6 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Ghyran",
-      hint: "Not current: these rules were for the General's Handbook 2025-26 season. The Scourge of Ghyran battle formations are in the list above.",
       items: [
         { id: "acorn", name: "Acorn of the Ages", source: "Artefact (Scourge of Ghyran)", timing: "Passive", effect: "Friendly Awakened Wyldwoods wholly within 12\" of the bearer have WARD (5+)." },
         { id: "lamentiri", kind: "turn", name: "Ranu's Lamentiri", source: "Artefact (Scourge of Ghyran)", timing: "Reaction: opponent declared a SPELL ability for a unit within 30\" of the bearer", effect: "Make an unbinding roll of 2D6. If it beats the casting roll, the spell is unbound. Then inflict mortal damage on the caster equal to the difference, up to 6." }

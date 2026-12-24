@@ -62,7 +62,9 @@ window.FACTION_DATA = {
       hint: "HEROES only.",
       items: [
         { id: "brave", name: "Example Bravery", source: "Heroic trait", timing: "Passive", effect: "What it does." },
-        { id: "relic", kind: "battle", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." }
+        { id: "relic", kind: "battle", name: "Example Relic", source: "Artefact", timing: "Your hero phase", effect: "What it does." },
+        // In brackets: the season it is from. It shows once that season is picked.
+        { id: "ember", name: "Example Ember", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "What it does." }
       ]
     }
   ],

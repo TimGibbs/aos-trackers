@@ -82,7 +82,7 @@
       options: [
         {
           name: "Heroic traits and artefacts",
-          hint: "From the battletome and the General's Handbook. HEROES only.",
+          hint: "HEROES only.",
           items: [
             { id: "eye", name: "An Eye for da Fight", source: "Heroic trait", timing: "Reaction: you declared Redeploy for a friendly IRONJAWZ unit wholly within 12\" of this HERO", effect: "If you roll 1–3 for the distance, you can use 4 instead." },
             { id: "bossy", name: "Mega Bossy", source: "Heroic trait", timing: "Passive", effect: "If this HERO charged this turn, add 1 to charge rolls for friendly IRONJAWZ units for the rest of the turn while they are wholly within 18\" of this HERO." },
@@ -94,26 +94,26 @@
         },
         {
           name: "Scourge of Aqshy",
-          hint: "You can take one of these artefacts instead of a battletome one. Monstrous Traits are for IRONJAWZ MONSTERS.",
+          hint: { "Monstrous Trait": "For IRONJAWZ MONSTERS." },
           items: [
             { id: "soa-mantle", name: "Chimeric Mantle", source: "Artefact (Scourge of Aqshy)", timing: "Any combat phase", effect: "Pick an enemy unit in combat with the bearer. For the rest of the turn, subtract D3 from the Attacks of its Companion weapons while it is in combat with the bearer." },
             // Adds a note to the Waaagh! panel: see faction.js.
             { id: "soa-horn", name: "Horn of Shattatusk", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: you picked the bearer for Ironjawz Waaagh!", effect: "For the rest of the turn, add 1 to the Attacks of Companion weapons used by friendly IRONJAWZ units while they are wholly within 18\" of the bearer." },
             { id: "soa-skullz", name: "Weird Skullz", source: "Artefact (Scourge of Aqshy)", timing: "Your shooting phase", effect: "Pick a visible enemy unit within 18\" of the bearer and roll a dice, adding 1 if it is within 12\". On a 4+, inflict 1 mortal damage on it and subtract 1 from its power level until the start of your next turn." },
-            { id: "soa-big", name: "Big 'Un", source: "Monstrous Trait (Scourge of Aqshy)", timing: "Passive", effect: "Add 1 to the Rend of this unit's Companion weapons." },
-            { id: "soa-fast", kind: "battle", name: "Fast 'Un", source: "Monstrous Trait (Scourge of Aqshy)", timing: "Your hero phase", effect: "If this unit wasn't set up this turn, it can make a Normal Move as if it were your movement phase." },
+            { id: "soa-big", seasons: ["aqshy", "ghyran"], name: "Big 'Un", source: "Monstrous Trait (Scourge of Aqshy)", timing: "Passive", effect: "Add 1 to the Rend of this unit's Companion weapons." },
+            { id: "soa-fast", seasons: ["aqshy", "ghyran"], kind: "battle", name: "Fast 'Un", source: "Monstrous Trait (Scourge of Aqshy)", timing: "Your hero phase", effect: "If this unit wasn't set up this turn, it can make a Normal Move as if it were your movement phase." },
             { id: "soa-angry", name: "Angry 'Un", source: "Monstrous Trait (Scourge of Aqshy)", timing: "Any charge phase", effect: "If this unit charged this turn, pick a visible enemy unit within 1\" and roll dice equal to your fury level. Each 3+ inflicts 1 mortal damage on it." }
           ]
         },
         {
           name: "Scourge of Ghyran",
-          hint: "Not current: these rules were for the General's Handbook 2025-26 season. Big 'Un and Fast 'Un were in it too, with the same effects as above. The Scourge of Ghyran battle formations are in the list above.",
           items: [
             { id: "sog-mad", kind: "turn", name: "Mad 'Un", source: "Monstrous Trait (Scourge of Ghyran)", timing: "Any combat phase", effect: "RAMPAGE. If this unit charged this turn, pick an enemy unit in combat with it and roll a D3. On a 2+, inflict that much mortal damage on it. If that slays any models and this unit is still in combat, it can use this again straight away." }
           ]
         },
         {
           name: "Warscrolls that change your battle traits",
+          whole: true,
           hint: "Tick these if you have the unit.",
           items: [
             { id: "voice", kind: "battle", name: "Voice of Gork", source: "Gordrakk, the Fist of Gork", timing: "Reaction: you declared a WAAAGH! ability", effect: "Until the start of your next turn, add 1 to hit rolls for combat attacks by friendly IRONJAWZ units while they are wholly within 18\" of Gordrakk." },
@@ -174,7 +174,7 @@
       options: [
         {
           name: "Heroic traits and artefacts",
-          hint: "From the battletome and the General's Handbook. HEROES only.",
+          hint: "HEROES only.",
           items: [
             { id: "backstabba", name: "Backstabba", source: "Heroic trait", timing: "End of any turn", effect: "Pick an enemy HERO in combat with this HERO and another friendly KRULEBOYZ unit. Inflict D3 mortal damage on it, plus 1 for each friendly KRULEBOYZ unit in combat with it beyond the first two." },
             { id: "skumbag", name: "Slippery Skumbag", source: "Heroic trait", timing: "Any combat phase", effect: "If this HERO is in combat, roll a dice. On a 3+, they can RETREAT as if it were your movement phase, without suffering mortal damage." },
@@ -186,7 +186,7 @@
         },
         {
           name: "Scourge of Aqshy",
-          hint: "You can take one of these artefacts instead of a battletome one. Monstrous Traits are for KRULEBOYZ MONSTERS.",
+          hint: { "Monstrous Trait": "For KRULEBOYZ MONSTERS." },
           items: [
             { id: "soa-mask", name: "Tattermask", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Attacks that target the bearer fail on an unmodified hit roll of 1–3." },
             { id: "soa-rattle", kind: "battle", name: "Spell in a Rattle", source: "Artefact (Scourge of Aqshy)", timing: "Any hero phase", effect: "The bearer can cast a spell that isn't a SUMMON spell from a spell lore you picked, as if it had WIZARD (1). The casting roll counts as 9 and can't be modified, and the spell can't be unbound." },
@@ -198,7 +198,6 @@
         },
         {
           name: "Scourge of Ghyran",
-          hint: "Not current: these rules were for the General's Handbook 2025-26 season. The Scourge of Ghyran battle formations are in the list above.",
           items: [
             { id: "sog-mean", name: "Mean 'Un", source: "Monstrous Trait (Scourge of Ghyran)", timing: "Passive", effect: "Add 1 to hit rolls for attacks with this unit's Companion weapons." },
             { id: "sog-sneaky", kind: "battle", name: "Sneaky 'Un", source: "Monstrous Trait (Scourge of Ghyran)", timing: "Enemy hero phase", effect: "This unit can make a Normal Move or RETREAT as if it were your movement phase. RETREAT abilities inflict no mortal damage on it this phase." },
@@ -207,6 +206,7 @@
         },
         {
           name: "Rules that change your dirty tricks",
+          whole: true,
           hint: "Tick these if you have them. They add controls to your dirty trick rolls.",
           items: [
             { id: "totem", name: "Sinister Stare", source: "Skaregob Totem", timing: "Passive", effect: "Add 1 to dirty trick rolls for friendly KRULEBOYZ units wholly within 12\" of the Skaregob Totem, or for enemy units within 12\" of it. The range is 18\" instead while it has a Shouty Boss.", updates: [{ page: 65 }], holder: false },

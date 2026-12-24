@@ -44,11 +44,12 @@
   function battletomeMode(id, slot, name, R, extra) {
     const once = (c) => T.pickedRules(R.options, "battle", c);
     const perTurn = (c) => (R.perTurn || []).concat(T.formationTurn(R.formations, c), T.pickedRules(R.options, "turn", c));
-    const army = (c) => fold("army", "Your army", !!c.deploy, `${T.formationPick(R.formations, c)}${T.pickList(R.options, c)}`);
+    const army = (c) => fold("army", "Your army", !!c.deploy, T.armyPicks(R, c));
 
     const mode = {
       id,
       slot,
+      picks: R, // battle formations and options, for the season dropdown
       name,
       group: "Battletome",
       fresh: (prev) => Object.assign({

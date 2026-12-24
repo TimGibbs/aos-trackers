@@ -188,7 +188,18 @@
 
   // Once-per-battle state: which optional abilities are in the army, and
   // which have been used (id -> label of the turn it was used in).
-  const freshOnce = (prev) => ({ enabled: (prev && prev.opb && prev.opb.enabled) || {}, used: {} });
+  // The season picked under Your army is kept for the next battle too.
+  const freshOnce = (prev) => {
+    const old = (prev && prev.opb) || {};
+    return Object.assign({ enabled: old.enabled || {}, used: {} }, "season" in old ? { season: old.season } : {});
+  };
+
+  // Take a rule out of the army.
+  function untick(c, id) {
+    c.opb.enabled[id] = false;
+    delete c.opb.used[id];
+    revive(c, id);
+  }
 
   // Not used yet, and its holder, if it has one, is alive.
   const isLeft = (mode, c, x) => !usedOf(mode, c, x) && !silenced(x, c);
@@ -271,17 +282,15 @@
 
   const pickCheck = (x, c, limits, note) => {
     const full = limits.full(x);
-    return check("once-enable", x.id, c.opb.enabled[x.id], x.name, full ? `${note} · You already have ${limits.names(x)}` : note, "", full);
+    return check("once-enable", x.id, c.opb.enabled[x.id], x.name, [note, full && `You already have ${limits.names(x)}`].filter(Boolean).join(" · "), "", full);
   };
 
-  // Extra rules a player can switch on under "Your army", such as a
-  // campaign supplement's battle formations. Each group is { name, hint, items }.
-  // Pass all of an army's groups together, so that the limit of one
-  // enhancement of each type counts across them.
-  // Ticked items show as cards. Each belongs to one unit, so it gets the
-  // holder's button, unless it sets `holder: false`. The ticks live in the once-per-battle
-  // `enabled` list, so they carry over to a new battle: give items ids that
-  // don't clash with `oncePerBattle`.
+  // A short list of extra rules to tick, such as a Spearhead's enhancements.
+  // Each group is { name, hint, items }. Ticked items show as cards. Each
+  // belongs to one unit, so it gets the holder's button, unless it sets
+  // `holder: false`. The ticks live in the once-per-battle `enabled` list, so
+  // they carry over to a new battle: give items ids that don't clash with
+  // `oncePerBattle`. A battletome army uses armyPicks instead.
   function pickList(groups, c) {
     const list = [].concat(groups || []);
     const limits = pickLimits(list.flatMap((g) => g.items), c);
@@ -297,11 +306,11 @@
   // Give each ability an id starting "f-".
   const formationOf = (formations, c) => formations.find((x) => x.id === c.formation) || null;
 
-  function formationPick(formations, c) {
-    const f = formationOf(formations, c);
-    return `<h3>Battle formation</h3>
-      <div class="segs wrap">${formations.map((x) => seg("formation", x.id, esc(x.name), c.formation === x.id)).join("")}</div>
-      ${f ? `<div class="options picked">${card(f.ability, { src: abilitySrc(f.ability) })}</div>` : '<p class="hint">Pick your battle formation.</p>'}`;
+  function setFormation(c, id) {
+    c.formation = id;
+    Object.keys(c.perTurn || {}).forEach((k) => {
+      if (/^f-/.test(k)) delete c.perTurn[k];
+    });
   }
 
   // For saves from before a mode had `formation`: a formation that used to be
@@ -313,6 +322,104 @@
       if (c.opb.enabled[x.was] && !c.formation) c.formation = x.id;
       delete c.opb.enabled[x.was];
     });
+  }
+
+  // ---------- Your army: the season dropdown and one accordion per choice ----------
+
+  // Rules that come with a General's Handbook season. A rule's `source` names
+  // its season in brackets, such as "Artefact (Scourge of Aqshy)". A rule that
+  // was in more than one lists them in `seasons`.
+  const SEASONS = [
+    { id: "aqshy", name: "Scourge/Sparks of Aqshy" },
+    { id: "ghyran", name: "Scourge of Ghyran (old)" }
+  ];
+  function seasonsOf(x) {
+    if (x.seasons) return x.seasons;
+    const m = /\((?:Scourge|Sparks) of (Aqshy|Ghyran)\b/.exec(x.source || "");
+    return m ? [m[1].toLowerCase()] : [];
+  }
+  const inSeason = (x, season) => !seasonsOf(x).length || seasonsOf(x).includes(season);
+
+  // `picks` is a mode's { formations, options }.
+  const optionItems = (picks) => picks.options.flatMap((g) => g.items);
+
+  // For saves from before the dropdown: start on the season of what the player
+  // had picked. With picks from both, the rest stay on show until unticked.
+  function upgradeSeason(picks, c) {
+    if (typeof c.opb.season === "string") return;
+    const f = formationOf(picks.formations, c);
+    const picked = optionItems(picks).filter((x) => c.opb.enabled[x.id]).concat(f ? [f.ability] : []);
+    const found = SEASONS.find((s) => picked.some((x) => seasonsOf(x).includes(s.id)));
+    c.opb.season = found ? found.id : "";
+  }
+
+  // Changing season takes the other season's rules out of the army.
+  function setSeason(picks, c, season) {
+    c.opb.season = season;
+    optionItems(picks).forEach((x) => {
+      if (c.opb.enabled[x.id] && !inSeason(x, season)) untick(c, x.id);
+    });
+    const f = formationOf(picks.formations, c);
+    if (f && !inSeason(f.ability, season)) setFormation(c, "");
+  }
+
+  function seasonPick(picks, c) {
+    const all = optionItems(picks).concat(picks.formations.map((x) => x.ability));
+    const list = SEASONS.filter((s) => all.some((x) => seasonsOf(x).includes(s.id)));
+    if (!list.length) return "";
+    const option = (id, name) => `<option value="${id}"${c.opb.season === id ? " selected" : ""}>${esc(name)}</option>`;
+    return `<label class="army-pick season">Season rules
+        <select data-action="season">${option("", "None")}${list.map((s) => option(s.id, s.name)).join("")}</select>
+      </label>`;
+  }
+
+  // One accordion under Your army. `picked` (text) shows next to the title, so
+  // the choice can be read while it is closed.
+  function pickSection(title, picked, body) {
+    return `<details class="pick-section" data-key="${esc(`pick-${title}`)}"><summary>${esc(title)} <small class="count">${esc(picked || "None")}</small></summary>${body}</details>`;
+  }
+
+  // What an option is, and anything its `source` adds in brackets.
+  const kindOf = (x) => String(x.source || "Other").replace(/\s*\(.*$/, "");
+  const bracketOf = (x) => (/\((.*)\)/.exec(x.source || "") || ["", ""])[1];
+
+  // Sorts groups of options into accordions: one for each kind, whichever
+  // group it comes from. A group with `whole: true` keeps its own accordion.
+  function pickSections(groups, c, limits, note) {
+    const sections = new Map();
+    groups.forEach((g) => g.items.forEach((x) => {
+      const title = g.whole ? g.name : kindOf(x);
+      if (!sections.has(title)) sections.set(title, { hints: new Set(), items: [] });
+      const s = sections.get(title);
+      const hint = g.hint && typeof g.hint === "object" ? g.hint[title] : g.hint;
+      if (hint) s.hints.add(hint);
+      s.items.push([x, note(x, g)]);
+    }));
+    return [...sections].map(([title, s]) => {
+      const items = s.items.map(([x]) => x);
+      const picked = items.filter((x) => c.opb.enabled[x.id]).map((x) => x.name).join(", ");
+      return pickSection(title, picked,
+        `${[...s.hints].map((h) => `<p class="hint">${esc(h)}</p>`).join("")}
+        <div class="checks">${s.items.map(([x, n]) => pickCheck(x, c, limits, n)).join("")}</div>`) + heldCards(items, c);
+    }).join("");
+  }
+
+  // Everything a battletome army picks: the season, the battle formation and
+  // the enhancements. Pass the mode's `picks`, and in `extra` the faction's
+  // own accordions (from pickSection), which go after the formation.
+  // The cards of what is picked stay outside the accordions, in view.
+  function armyPicks(picks, c, extra) {
+    const f = formationOf(picks.formations, c);
+    const season = c.opb.season;
+    const formations = picks.formations.filter((x) => x === f || inSeason(x.ability, season));
+    const groups = picks.options.map((g) => Object.assign({}, g, { items: g.items.filter((x) => c.opb.enabled[x.id] || inSeason(x, season)) }));
+    const limits = pickLimits(optionItems(picks), c);
+    return `${seasonPick(picks, c)}${limits.warning}
+      ${pickSection("Battle formation", f && f.name,
+        `<div class="segs wrap">${formations.map((x) => seg("formation", x.id, esc(x.name), x === f)).join("")}</div>`)}
+      ${f ? `<div class="options picked">${card(f.ability, { src: abilitySrc(f.ability) })}</div>` : ""}
+      ${extra || ""}
+      ${pickSections(groups, c, limits, (x, g) => (g.whole ? x.source : bracketOf(x)))}`;
   }
 
   // The ticked rules of one kind ("battle" or "turn") from a list of
@@ -417,8 +524,7 @@
     const setup = optional.length
       ? fold("army", "Your army", n === 0,
           `<p class="hint">Tick the heroic traits and artefacts you took. Once-per-battle ones are added to the tracker. If the unit holding one dies, mark it here to silence the rule.</p>${limits.hint}${limits.warning}
-          <div class="checks">${optional.map((x) => pickCheck(x, c, limits, abilitySrc(x))).join("")}</div>
-          ${heldCards(optional, c)}`)
+          ${pickSections([{ items: optional }], c, limits, (x) => [bracketOf(x), x.timing].filter(Boolean).join(" · "))}`)
       : "";
 
     const kinds = { passive: "Passive", turn: "Once per turn", battle: "Once per battle" };
@@ -471,6 +577,7 @@
         if (!s[m.slot]) s[m.slot] = m.fresh();
         if (!s[m.slot].opb) s[m.slot].opb = freshOnce();
         if (m.upgrade) m.upgrade(s[m.slot]);
+        if (m.picks) upgradeSeason(m.picks, s[m.slot]);
       });
       s.aor = s.aor || {};
       armyList.forEach((a) => {
@@ -566,10 +673,8 @@
         else c.opb.used[id] = isArmy(state.mode) ? turnLabel(c.turn) : MODES[state.mode].turnLabel(c);
       },
       "once-enable": (c, el) => {
-        c.opb.enabled[el.dataset.id] = el.checked;
-        if (el.checked) return;
-        delete c.opb.used[el.dataset.id];
-        revive(c, el.dataset.id);
+        if (el.checked) c.opb.enabled[el.dataset.id] = true;
+        else untick(c, el.dataset.id);
       },
       "holder-dead": (c, el) => {
         const id = el.dataset.id;
@@ -581,11 +686,9 @@
       },
       formation: (c, el) => {
         const id = el.dataset.value;
-        c.formation = c.formation === id ? "" : id;
-        Object.keys(c.perTurn || {}).forEach((k) => {
-          if (/^f-/.test(k)) delete c.perTurn[k];
-        });
+        setFormation(c, c.formation === id ? "" : id);
       },
+      season: (c, el) => setSeason(MODES[state.mode].picks, c, el.value),
       "army-turn": (c, el) => {
         const step = Number(el.dataset.value);
         c.turn = Math.max(0, Math.min(TURNS, c.turn + step));
@@ -712,6 +815,6 @@
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
     freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList, pickedOf,
     held, heldCard, silenced, revive,
-    formationPick, formationTurn, formationOf, upgradeFormation, pickedRules, loresPanel
+    armyPicks, pickSection, formationTurn, formationOf, upgradeFormation, pickedRules, loresPanel
   };
 })();

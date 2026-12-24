@@ -66,7 +66,7 @@
     options: [
       {
         name: "Heroic traits and artefacts",
-        hint: "From the battletome and the General's Handbook. HEROES only.",
+        hint: "HEROES only.",
         items: [
           { id: "favoured", name: "Favoured of the Pantheon", source: "Heroic trait", timing: "Passive", effect: "If this HERO is picked for Eye of the Gods, it gains 3 Dark Apotheosis points.", updates: [{ page: 72 }] },
           { id: "deathmonger", kind: "battle", name: "Deathmonger", source: "Heroic trait", timing: "Any combat phase", effect: "This HERO can use 2 FIGHT abilities this phase. After the first, it has STRIKE-LAST for the rest of the turn." },
@@ -92,7 +92,7 @@
       },
       {
         name: "Scourge of Aqshy",
-        hint: "Brands of the Dark Gods are for a non-HERO INFANTRY unit.",
+        hint: { "Brand of the Dark Gods": "For a non-HERO INFANTRY unit." },
         items: [
           { id: "soa-scroll", kind: "battle", name: "Aelfskin Scroll", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a WIZARD within 18\" of the bearer", effect: "Pick a visible friendly SLAVES TO DARKNESS WIZARD within 18\" of the bearer. Once the enemy spell is resolved, that WIZARD can use a SPELL ability as if it were your hero phase, with the same casting roll as the enemy spell. It doesn't count towards the WIZARD's number of spells this phase." },
           { id: "soa-pendant", name: "Darkflame Pendant", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Subtract 1 from the Damage of weapons used for attacks that target the bearer.", updates: [{ page: 32 }] },
@@ -104,7 +104,6 @@
       },
       {
         name: "Fell Artefacts (Scourge of Ghyran)",
-        hint: "Not current: these were for the General's Handbook 2025-26 season.",
         items: [
           { id: "sog-amulet", kind: "turn", name: "Amulet of Chaos", source: "Artefact (Scourge of Ghyran, not current)", timing: "End of any turn", effect: "Pick a visible enemy unit within 12\" of the bearer, and a friendly DARKOATH INFANTRY unit in combat with it if you like. Roll a D3. On a 2+, inflict that much mortal damage on the enemy unit and return that many slain models to the friendly one." },
           { id: "sog-shackle", name: "The Varanite Shackle", source: "Artefact (Scourge of Ghyran, not current)", timing: "Passive", effect: "Friendly SLAVES TO DARKNESS units that aren't WARRIORS OF CHAOS have WARD (6+) while they are wholly within 12\" of the bearer." },

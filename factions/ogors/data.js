@@ -69,7 +69,7 @@
     options: [
       {
         name: "Heroic traits and artefacts",
-        hint: "From the battletome and the General's Handbook. HEROES only.",
+        hint: "HEROES only.",
         items: [
           { id: "morsel", name: "Leave Not a Morsel", source: "Heroic trait", timing: "Passive", effect: "Enemy units within 6\" of this HERO and visible to them can't be healed or have slain models returned." },
           { id: "dreaded", name: "Dreaded Far and Wide", source: "Heroic trait", timing: "Passive", effect: "Ignore negative modifiers to this HERO's control score, to hit and wound rolls for their non-Companion attacks, to their charge rolls and to the number of dice they roll to charge." },
@@ -84,7 +84,7 @@
       },
       {
         name: "Scourge of Aqshy",
-        hint: "You can take one of these artefacts instead of a battletome one. Monstrous Traits are for OGOR MAWTRIBES MONSTERS.",
+        hint: { "Monstrous Trait": "For OGOR MAWTRIBES MONSTERS." },
         items: [
           { id: "soa-cut", name: "A Choice Cut", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "The bearer can't run. In each phase, ignore the first damage point allocated to each friendly OGOR INFANTRY unit wholly within 12\" of the bearer and visible to them." },
           { id: "soa-grater", name: "Rusty Grater", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Each time the bearer uses Eruption of Fury, Heal (D3) them after it is resolved." },
@@ -96,7 +96,7 @@
       },
       {
         name: "Big Names (Scourge of Ghyran)",
-        hint: "Not current: these were for the General's Handbook 2025-26 season. OGOR MAWTRIBES HEROES only.",
+        hint: "OGOR MAWTRIBES HEROES only.",
         items: [
           { id: "sog-gutslugger", name: "Gutslugger", source: "Big Name (Scourge of Ghyran, not current)", timing: "Passive", effect: "Add 1 to hit rolls for this HERO's combat attacks if they didn't charge this turn." },
           { id: "sog-mage", name: "Mage-Swallower", source: "Big Name (Scourge of Ghyran, not current)", timing: "Passive", effect: "Subtract 1 from ward rolls for enemy units within 6\" of this HERO." },

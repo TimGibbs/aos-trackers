@@ -188,11 +188,12 @@
     T.formationTurn(DATA.formations, c),
     T.pickedRules(DATA.options, "turn", c));
 
-  const armyPanel = (c) => fold("army", "Your army", !!c.deploy, T.formationPick(DATA.formations, c) + T.pickList(DATA.options, c));
+  const armyPanel = (c) => fold("army", "Your army", !!c.deploy, T.armyPicks(DATA, c));
 
   const battletome = {
     id: "battletome",
     slot: "bt",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,
