@@ -255,7 +255,7 @@ window.DOK_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "shadow-blooded", name: "Shadow-blooded", source: "Heroic trait", timing: "Reaction: you declared Redeploy for a Daughters of Khaine unit wholly within 12\" of this Hero", effect: "If the move roll is 1–3, you can use 4 instead." },
         { id: "hand-khaine", name: "Hand of Khaine", source: "Heroic trait", timing: "Any combat phase", effect: "Pick an enemy Hero in combat with this Hero and roll 2D6. If you beat its Health characteristic, it is destroyed, and this Hero can use 2 Fight abilities this phase. After the first, this Hero has Strike-last for the rest of the turn." },
@@ -270,7 +270,7 @@ window.DOK_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Boons of Shadow, on a non-HERO unit.",
+      hint: { "Boon of Shadow": "For a non-HERO unit." },
       items: [
         { id: "soa-manifested", name: "Murder Manifested", source: "Heroic trait (Scourge of Aqshy)", timing: "Reaction: this HERO used Activate Place of Power", effect: "Use this instead of the Place of Power's own effect. Roll a dice. On a 1, this HERO suffers D3 mortal damage. On a 2+, if you have no Avatar of Khaine on the battlefield, set one up wholly within 12\" of this HERO, visible to them and more than 9\" from all enemy units." },
         { id: "soa-loyal", kind: "battle", name: "Loyal Unto Death", source: "Heroic trait (Scourge of Aqshy)", timing: "Deployment phase", effect: "Pick another friendly DAUGHTERS OF KHAINE HERO with at least as much Health as this one. For the rest of the battle, if that HERO would be destroyed while this one is within its combat range, it isn't: the remaining damage has no effect and you Heal (D3) it, then this HERO is destroyed instead." },

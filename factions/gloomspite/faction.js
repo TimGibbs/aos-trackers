@@ -215,11 +215,9 @@
 
   const renderOptions = (c) =>
     fold("army", "Army options", !!c.deploy,
-      `${T.formationPick(DATA.formations, c)}
-      <h3>Units in my army</h3>
-      <p class="hint">Only Bad Moon effects for these keywords are shown.</p>
-      <div class="checks cols">${DATA.keywords.map((k) => check("kw", k.id, c.keywords[k.id], k.name, k.note)).join("")}</div>
-      ${T.pickList(DATA.options, c)}`);
+      T.armyPicks(DATA, c, T.pickSection("Units", DATA.keywords.filter((k) => c.keywords[k.id]).map((k) => k.name).join(", "),
+        `<p class="hint">Only Bad Moon effects for these keywords are shown.</p>
+        <div class="checks cols">${DATA.keywords.map((k) => check("kw", k.id, c.keywords[k.id], k.name, k.note)).join("")}</div>`)));
 
   function renderLog(c) {
     if (!c.log.length) return "";
@@ -258,6 +256,7 @@
   const battletome = {
     id: "battletome",
     slot: "bt",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,

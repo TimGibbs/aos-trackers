@@ -92,6 +92,35 @@ for (const f of factions) {
         hasSource(id);
       }
     }
+    // The season dropdown: None hides the season rules and takes them out of
+    // the army, and a save from before it opens on the season it had picked.
+    const change = (win, sel, value) => {
+      sel.value = value;
+      sel.dispatchEvent(new win.Event("change", { bubbles: true }));
+    };
+    const seasonal = (win) => [...win.document.querySelectorAll('#app [data-action="once-enable"]')].filter((x) =>
+      /^(Scourge|Sparks) of (Aqshy|Ghyran)(, not current)?( · |$)/.test(x.parentElement.querySelector("small")?.textContent || ""));
+    let seasons = 0;
+    for (let i = 0; i < tabCount; i++) {
+      w.document.querySelectorAll('#app [data-action="mode"]')[i].click();
+      const get = (win = w) => win.document.querySelector('#app [data-action="season"]');
+      if (!get()) continue;
+      for (const id of [...get().options].map((o) => o.value).filter(Boolean)) {
+        change(w, get(), "");
+        if (seasonal(w).length) errors.push(`season rules on show with the season set to None`);
+        change(w, get(), id);
+        const box = seasonal(w).find((x) => !x.disabled);
+        if (!box) continue; // this season only has battle formations
+        seasons++;
+        box.click();
+        const old = Object.fromEntries(Object.keys(w.localStorage).map((k) => [k, w.localStorage.getItem(k).replace(/,"season":"\w*"/g, "")]));
+        if (get(open(old)).value !== id) errors.push(`an older save doesn't open on season ${id}`);
+        change(w, get(), "");
+        change(w, get(), id);
+        if (seasonal(w).some((x) => x.checked)) errors.push(`season ${id} picks survive a change to None`);
+      }
+    }
+    if (!seasons) errors.push("the season dropdown was not checked");
     if (!q("footer.site .sources li")) errors.push("no list of rules sources in the footer");
     if (!errors.length) console.log(`ok   ${f} (${TAPS} taps, ${seen.size} kinds of control)`);
   } catch (e) {

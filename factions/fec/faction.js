@@ -129,14 +129,13 @@
       .map((a) => check("once-enable", a.id, m.opb.enabled[a.id], a.source, `${a.name} (${a.timing.toLowerCase()})`))
       .join("");
     return fold("army", "Your army", !!m.deploy,
-      `${T.formationPick(DATA.formations, m)}
-      <h3>Heroes with delusions</h3>
-      <p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions. The Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden have no delusion, so don't tick those.</p>
-      <div class="checks">${heroes}</div>
-      <h3>Once-per-battle extras</h3>${extras}
-      <h3>Regiments of renown</h3>
-      ${check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion.")}
-      ${T.pickList(DATA.options, m)}`);
+      T.armyPicks(DATA, m,
+        T.pickSection("Heroes with delusions", HEROES.filter((s) => m.army[s.id]).map((s) => s.name).join(", "),
+          `<p class="hint">Tick the heroes in your list. Their warscroll delusions are added to the two battle-trait delusions. The Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden have no delusion, so don't tick those.</p>
+          <div class="checks">${heroes}</div>`) +
+        T.pickSection("Once-per-battle extras", DATA.matched.oncePerBattle.filter((a) => !a.always && m.opb.enabled[a.id]).map((a) => a.source).join(", "), extras) +
+        T.pickSection("Regiment of Renown", m.scarletJury && "The Scarlet Jury",
+          check("scarlet", "scarlet", m.scarletJury, "The Scarlet Jury", "Regiment of Renown: you always believe Accusations of Regicide, in addition to your current delusion."))));
   }
 
   function renderBattlefield(m) {
@@ -156,6 +155,7 @@
   const matched = {
     id: "matched",
     slot: "matched",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,

@@ -120,7 +120,7 @@
     options: [
       {
         name: "Heroic traits and artefacts",
-        hint: "From the battletome and the General's Handbook. Non-UNIQUE HEROES only.",
+        hint: "Non-UNIQUE HEROES only.",
         items: [
           { id: "brute", name: "Brute of Brutes", source: "Heroic trait", timing: "Passive", effect: "Ignore negative modifiers to hit and wound rolls for this unit's combat attacks." },
           { id: "chomper", name: "Spell-chomper", source: "Heroic trait", timing: "Passive", effect: "This unit can use UNBIND and BANISH abilities as if it had WIZARD (1). Each time an enemy MANIFESTATION in its combat range is banished, Heal (D3) it." },
@@ -155,7 +155,7 @@
       },
       {
         name: "Cracked Heels",
-        hint: "From Scourge of Aqshy. For a Mancrusher Gargant.",
+        hint: "For a Mancrusher Gargant.",
         items: [
           { id: "c-barmy", kind: "turn", name: "That Boy's Not Right", source: "Cracked Heel (Scourge of Aqshy)", timing: "Your hero phase", effect: "Roll a dice. On a 5+, this unit can use a PRAYER ability from your prayer lore as if it had PRIEST (1). Its chanting roll is 5 and can't be modified." },
           { id: "c-upforit", name: "Up For It", source: "Cracked Heel (Scourge of Aqshy)", timing: "Passive", effect: "This unit's melee weapons have Charge (+1 Damage)." },
@@ -164,7 +164,6 @@
       },
       {
         name: "Heroic traits (Scourge of Ghyran)",
-        hint: "Not current: these were for the General's Handbook 2025-26 season.",
         items: [
           { id: "sog-grabby", name: "Grabby", source: `Heroic trait (${GHYRAN})`, timing: "Passive", effect: "Add 1 to hit rolls for this unit's combat attacks that target an enemy unit contesting an objective you don't control." },
           { id: "sog-hulk", kind: "turn", name: "Terrifying Hulk", source: `Heroic trait (${GHYRAN})`, timing: "Reaction: opponent declared a CHARGE ability for a visible non-MONSTER unit within 12\" of this unit", effect: "If this unit isn't in combat, roll a dice. On a 3+, you can change one of the dice in that charge roll to a 1." },

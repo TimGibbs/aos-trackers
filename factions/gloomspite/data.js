@@ -123,7 +123,7 @@ window.GG_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "clammy-hand", name: "The Clammy Hand", source: "Heroic trait", timing: "Passive", effect: "When a friendly Gloomspite Gitz unit wholly within 12\" of this Hero uses Rally, make 3 extra rally rolls of D6." },
         { id: "loontouched", name: "Loontouched", source: "Heroic trait", timing: "Passive", effect: "This Hero has WIZARD (1), or adds 1 to casting rolls if they are already a Wizard." },
@@ -138,7 +138,7 @@ window.GG_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "Your army can also have one of the Special Knick-knacks, on a non-HERO unit.",
+      hint: { "Special Knick-knack": "For a non-HERO unit." },
       items: [
         { id: "soa-fizzcap", kind: "battle", name: "Fizzcap", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Any hero phase", effect: "This unit can use a Summon spell from your manifestation lore as if it had WIZARD (1). The casting roll counts as an unmodifiable 12 and can't be unbound. Then, if this unit isn't MOONCLAN, roll a dice: on a 1–4, 1 model in it is slain." },
         { id: "soa-spoofshrooms", name: "Spoofshrooms", source: "Special Knick-knack (Scourge of Aqshy)", timing: "End of any turn", effect: "Roll a dice, or D3+3 if this unit is GITMOB. The unit can move up to that many inches, through enemy combat ranges but not ending in combat." },
@@ -147,6 +147,7 @@ window.GG_DATA = {
     },
     {
       name: "Snarlpack Huntaz (Spearhead)",
+      whole: true,
       hint: "These belong to the Snarlpack Huntaz Spearhead, not to battletome armies.",
       items: [
         { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "Friendly units within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 47 }] },

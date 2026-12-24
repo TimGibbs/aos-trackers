@@ -120,8 +120,7 @@
 
   function renderArmy(c) {
     return fold("army", "Your army", !!c.deploy,
-      `${T.formationPick(DATA.formations, c)}
-      ${T.pickList(DATA.options, c)}`);
+      T.armyPicks(DATA, c));
   }
 
   const renderRules = () => T.loresPanel(DATA.lores);
@@ -129,6 +128,7 @@
   const battletome = {
     id: "battletome",
     slot: "bt",
+    picks: DATA, // battle formations and options, for the season dropdown
     name: "Battletome",
     fresh: (prev) => ({
       deploy: true,

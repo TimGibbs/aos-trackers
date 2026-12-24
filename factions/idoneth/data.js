@@ -62,7 +62,7 @@ window.FACTION_DATA = {
   options: [
     {
       name: "Heroic traits and artefacts",
-      hint: "From the battletome and the General's Handbook. HEROES only.",
+      hint: "HEROES only.",
       items: [
         { id: "fangmora", name: "Form of the Fangmora", source: "Heroic trait", timing: "Passive", effect: "Attacks that target this HERO fail on an unmodified hit roll of 1–3." },
         { id: "hunter", kind: "battle", name: "Hunter of Souls", source: "Heroic trait", timing: "Deployment phase", effect: "Pick Anti-CAVALRY, Anti-INFANTRY or Anti-MONSTER (+1 Rend). This HERO's melee weapons have it for the rest of the battle." },
@@ -77,7 +77,7 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Aqshy",
-      hint: "You can take one of these heroic traits instead of a battletome one. Your army can also have one of the Ethersea Companions, on a non-HERO unit.",
+      hint: { "Ethersea Companion": "For a non-HERO unit." },
       items: [
         { id: "soa-dweller", kind: "battle", name: "Abyssal Dweller", source: "Heroic trait (Scourge of Aqshy)", timing: "Any hero phase", effect: "Pick an objective within 18\" of this HERO. For the rest of the battle, enemy units can't use RUN, RETREAT or CHARGE abilities while they are contesting it.", updates: [{ page: 32 }] },
         { id: "soa-lineage", name: "Cursed Lineage", source: "Heroic trait (Scourge of Aqshy)", timing: "End of your turn", effect: "Pick a visible enemy unit within 12\" of this HERO and roll dice equal to your opponent's fury level. Each 3+ inflicts 1 mortal damage on it." },
@@ -89,7 +89,6 @@ window.FACTION_DATA = {
     },
     {
       name: "Scourge of Ghyran",
-      hint: "Not current: these rules were for the General's Handbook 2025-26 season. You can take one of these heroic traits instead of a battletome one. The Scourge of Ghyran battle formations are in the list above.",
       items: [
         { id: "sog-raider", name: "Merciless Raider", source: "Heroic trait (Scourge of Ghyran)", timing: "Any combat phase", effect: "If this HERO is within 6\" of a damaged enemy unit, it can move 6\". It can pass through enemy combat ranges but must end in combat with a damaged enemy unit." },
         { id: "sog-lord", name: "Lord of Storm and Sea", source: "Heroic trait (Scourge of Ghyran)", timing: "Passive", effect: "Each time an ability returns any slain models to a friendly unit wholly within 12\" of this HERO, you can return 1 more slain model to it." },

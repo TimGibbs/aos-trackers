@@ -229,6 +229,13 @@ h3 small { color: var(--muted); font-weight: normal; }
 .card.dim { opacity: 0.5; }
 .card .tag { margin: 6px 0 0; }
 
+/* Your army: the season dropdown and an accordion for each choice */
+.army-pick.season { margin: 8px 0; }
+.army-pick.season select { min-width: 0; max-width: 100%; }
+.pick-section { border-top: 1px solid var(--border); margin-top: 10px; }
+.pick-section > summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.pick-section[open] { padding-bottom: 6px; }
+
 /* Marking the unit that holds a rule as dead */
 .holder { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 10px; margin-top: 8px; }
 .holder .tag, .card .holder .tag { margin: 0 auto 0 0; }
@@ -384,6 +391,8 @@ form.inline select, form.inline input {
 .compact .opb-name, .compact .opb-meta { grid-column: 1; line-height: 1.3; }
 .compact .opb-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compact .opb-body > .holder { grid-area: 1 / 2 / 3 / 3; }
+.compact .pick-section { margin-top: 6px; }
+.compact .pick-section > summary { padding: 6px 0; }
 .compact .holder { margin: 0; }
 .compact .holder button.small { min-height: 34px; }
 .compact .holder .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
