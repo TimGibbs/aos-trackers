@@ -13,7 +13,7 @@
   ];
 
   const FOOT = "If you have no Foot of Gork on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units. Its 2 parts must be within 9\" of each other.";
-  const FOOT_FAQ = [{ page: 64, faq: true }];
+  const FOOT_FAQ = [{ page: 66, faq: true }];
   const ROARA = "If you have no Gork-Roara on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units.";
 
   const manifestations = {
@@ -30,7 +30,7 @@
 
   window.FACTION_DATA = {
     // Rules Updates document the `updates` notes below were checked against.
-    rulesUpdates: "November 2026",
+    rulesUpdates: "December 2026",
 
     sources: [
       { name: "Battletome: Orruk Warclans (2024)", covers: "Ironjawz and Kruleboyz battle traits, battle formations, heroic traits, artefacts and lores, and the Big Waaagh!, Zoggrok's Ironmongerz and Murkvast Menagerie Armies of Renown", where: "Printed book", for: ["ironjawz", "kruleboyz", "big-waaagh", "ironmongerz", "murkvast"] },
@@ -47,7 +47,7 @@
     // ---------- Ironjawz ----------
 
     ironjawz: {
-      waaagh: { id: "waaagh", name: "Ironjawz Waaagh!", source: "Battle trait", timing: "Once per turn, your charge phase", effect: "Pick a friendly IRONJAWZ HERO who hasn't called a Waaagh! this battle. For the rest of the turn, add 1 to charge rolls for friendly IRONJAWZ units and 1 to the Attacks of their melee weapons while they are wholly within 18\" of that HERO.", updates: [{ page: 62 }] },
+      waaagh: { id: "waaagh", name: "Ironjawz Waaagh!", source: "Battle trait", timing: "Once per turn, your charge phase", effect: "Pick a friendly IRONJAWZ HERO who hasn't called a Waaagh! this battle. For the rest of the turn, add 1 to charge rolls for friendly IRONJAWZ units and 1 to the Attacks of their melee weapons while they are wholly within 18\" of that HERO.", updates: [{ page: 64 }] },
 
       // Heroes who can call a Waaagh!. An army can have several of the same.
       heroes: [
@@ -127,7 +127,7 @@
         {
           name: "Lore of the Weird",
           items: [
-            { id: "bash", name: "Bash 'Em Ladz!", source: "Spell · casting value 6 · unlimited", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the caster. Its melee weapons have Crit (2 Hits) until the start of your next turn.", updates: [{ page: 62 }] },
+            { id: "bash", name: "Bash 'Em Ladz!", source: "Spell · casting value 6 · unlimited", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the caster. Its melee weapons have Crit (2 Hits) until the start of your next turn.", updates: [{ page: 64 }] },
             { id: "eadbutt", name: "Mighty 'Eadbutt", source: "Spell · casting value 6", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster. Inflict D3 mortal damage on it, or 3 if it is a WIZARD." },
             { id: "hand", name: "Da Great Big Green Hand of Gork", source: "Spell · casting value 7", timing: "Your hero phase", effect: "Pick a visible friendly unit wholly within 12\" of the caster and not in combat. Set it up again wholly within 24\" of the caster and more than 9\" from all enemy units." }
           ]
@@ -137,7 +137,7 @@
           items: [
             { id: "getem", name: "Get 'Em Beat", source: "Prayer · chanting value 4 · unlimited", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the chanter. Add 1 to its charge rolls this turn. On a chanting roll of 8+, it also rolls 1 extra dice when charging, to a maximum of 3." },
             { id: "fixin", name: "Fixin' Beat", source: "Prayer · chanting value 4", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the chanter. Heal (D6) it, or Heal (D3+3) on a chanting roll of 8+." },
-            { id: "killa", name: "Killa Beat", source: "Prayer · chanting value 5", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the chanter, or 2 on a chanting roll of 10+. Add 1 to the Damage of its melee weapons until the start of your next turn.", updates: [{ page: 62 }] }
+            { id: "killa", name: "Killa Beat", source: "Prayer · chanting value 5", timing: "Your hero phase", effect: "Pick a visible friendly IRONJAWZ unit wholly within 12\" of the chanter, or 2 on a chanting roll of 10+. Add 1 to the Damage of its melee weapons until the start of your next turn.", updates: [{ page: 64 }] }
           ]
         },
         manifestations
@@ -148,14 +148,14 @@
 
     kruleboyz: {
       tricksHint: "Each dirty trick needs a dirty trick roll. It gets harder with every trick your army has already used this battle round, whether or not it worked. Each trick can be used once per turn.",
-      tricksUpdates: [{ page: 62 }],
+      tricksUpdates: [{ page: 64 }],
       // What the 1st, 2nd, 3rd and later tricks of a battle round need.
       needs: [2, 3, 4, 5],
       // `formation` tricks need that battle formation.
       tricks: [
         { id: "surprise", name: "Lethal Surprise", timing: "Any charge phase", effect: "Pick an enemy unit that charged this turn and is in combat with any friendly KRULEBOYZ units. Inflict D3 mortal damage on it, and its weapons can't benefit from Charge (+1 Damage) for the rest of the turn." },
-        { id: "venom", name: "Venom-encrusted Weapons", timing: "Any hero phase", effect: "Pick a friendly KRULEBOYZ INFANTRY unit. Its attacks score critical hits on unmodified hit rolls of 5+ until the start of your next turn.", updates: [{ page: 62 }] },
-        { id: "sneakin", name: "Sneaky Sneakin'", timing: "Any hero phase", effect: "Pick a friendly KRULEBOYZ INFANTRY unit with 10 or fewer models that isn't in combat and hasn't been the target of a dirty trick this turn. Set it up again wholly within 3\" of a terrain feature and more than 9\" from all enemy units.", updates: [{ page: 62 }] },
+        { id: "venom", name: "Venom-encrusted Weapons", timing: "Any hero phase", effect: "Pick a friendly KRULEBOYZ INFANTRY unit. Its attacks score critical hits on unmodified hit rolls of 5+ until the start of your next turn.", updates: [{ page: 64 }] },
+        { id: "sneakin", name: "Sneaky Sneakin'", timing: "Any hero phase", effect: "Pick a friendly KRULEBOYZ INFANTRY unit with 10 or fewer models that isn't in combat and hasn't been the target of a dirty trick this turn. Set it up again wholly within 3\" of a terrain feature and more than 9\" from all enemy units.", updates: [{ page: 64 }] },
         { id: "racket", name: "Noisy Racket", timing: "Any combat phase", effect: "Pick an enemy unit in combat with any friendly KRULEBOYZ units. It has STRIKE-LAST for the rest of the turn." },
         { id: "mockery", formation: "baiterz", name: "Krule Mockery", timing: "Your shooting phase", effect: "Pick a friendly KRULEBOYZ unit and a visible enemy unit within 18\" of it. Until the start of your next turn, each time the enemy unit uses a MOVE ability and doesn't end closer to your unit than it started, inflict D6 mortal damage on it." }
       ],
@@ -209,7 +209,7 @@
           name: "Rules that change your dirty tricks",
           hint: "Tick these if you have them. They add controls to your dirty trick rolls.",
           items: [
-            { id: "totem", name: "Sinister Stare", source: "Skaregob Totem", timing: "Passive", effect: "Add 1 to dirty trick rolls for friendly KRULEBOYZ units wholly within 12\" of the Skaregob Totem, or for enemy units within 12\" of it. The range is 18\" instead while it has a Shouty Boss.", updates: [{ page: 63 }], holder: false },
+            { id: "totem", name: "Sinister Stare", source: "Skaregob Totem", timing: "Passive", effect: "Add 1 to dirty trick rolls for friendly KRULEBOYZ units wholly within 12\" of the Skaregob Totem, or for enemy units within 12\" of it. The range is 18\" instead while it has a Shouty Boss.", updates: [{ page: 65 }], holder: false },
             { id: "odds", name: "Rigged Odds", source: "Swampboss Skumdrekk (Scourge of Ghyran, not current)", timing: "Passive", effect: "The first time you fail a dirty trick roll each turn, Skumdrekk gains 1 betting chip. When a dirty trick targets a unit wholly within 12\" of him, you can spend chips after seeing the roll: each adds 1 to it." }
           ]
         }
@@ -236,11 +236,11 @@
         short: "Big Waaagh!",
         requirement: "Any IRONJAWZ and KRULEBOYZ units, with as many regiments led by an IRONJAWZ HERO as by a KRULEBOYZ HERO. Each regiment is all IRONJAWZ or all KRULEBOYZ. Kragnos counts as a HERO of whichever faction is in his regiment. No Regiments of Renown or faction terrain.",
         abilities: [
-          { id: "bosses", name: "Notorious Bosses", kind: "battle", extraPicks: { count: 2, types: ["Heroic trait"] }, timing: "Deployment phase", effect: "Pick up to 1 IRONJAWZ HERO and up to 1 KRULEBOYZ HERO that aren't UNIQUE and have no heroic trait. Give each a different one of the heroic traits below: tick them under Your army.", updates: [{ page: 64, faq: true }] },
+          { id: "bosses", name: "Notorious Bosses", kind: "battle", extraPicks: { count: 2, types: ["Heroic trait"] }, timing: "Deployment phase", effect: "Pick up to 1 IRONJAWZ HERO and up to 1 KRULEBOYZ HERO that aren't UNIQUE and have no heroic trait. Give each a different one of the heroic traits below: tick them under Your army.", updates: [{ page: 66, faq: true }] },
           { id: "power", name: "The Power of the Waaagh!", kind: "turn", timing: "Your hero phase", effect: "Pick up to 1 friendly IRONJAWZ unit and up to 1 friendly KRULEBOYZ unit. They have POWER OF THE WAAAGH! for the rest of the battle round." },
           { id: "possessed", name: "Possessed by the Power of the Waaagh!", kind: "passive", timing: "Passive", effect: "While a friendly unit has POWER OF THE WAAAGH!: IRONJAWZ units add 1 to run and charge rolls, and KRULEBOYZ units' attacks score critical hits on unmodified hit rolls of 5+." },
           { id: "rally", name: "Rally the Warclans", kind: "turn", timing: "Your movement phase", effect: "If your general is on the battlefield, pick a destroyed friendly unit that started with 3 or more models. Set up a replacement with half its models (rounding up) wholly within 12\" of your general and more than 9\" from all enemy units." },
-          { id: "headz", name: "Two Headz as One", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly INFANTRY unit wholly within 12\" of the caster. Until the start of your next turn, an IRONJAWZ unit adds 3 to its control score while wholly within 12\" of any friendly KRULEBOYZ units, and a KRULEBOYZ unit adds 2\" to its Move while wholly within 12\" of any friendly IRONJAWZ units.", updates: [{ page: 63 }] },
+          { id: "headz", name: "Two Headz as One", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly INFANTRY unit wholly within 12\" of the caster. Until the start of your next turn, an IRONJAWZ unit adds 3 to its control score while wholly within 12\" of any friendly KRULEBOYZ units, and a KRULEBOYZ unit adds 2\" to its Move while wholly within 12\" of any friendly IRONJAWZ units.", updates: [{ page: 65 }] },
           { id: "beats", name: "Unstoppable Waaagh!-beats", kind: "other", source: "Prayer, chanting value 4", timing: "Your hero phase", effect: "Pick a visible friendly non-HERO INFANTRY unit in combat and wholly within 12\" of the chanter, or 2 on a chanting roll of 10+. It can use 2 FIGHT abilities this turn, but has STRIKE-LAST after the first." },
           armyFoot,
           { id: "names", name: "Takin' Names", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "If this HERO destroys an enemy HERO, they have POWER OF THE WAAAGH! for the rest of the battle." },
@@ -261,7 +261,7 @@
           { id: "scrums", name: "Ironclad Scrums", kind: "passive", timing: "Passive", effect: "Friendly Ardboyz units with 3 or more models have WARD (5+) while they are wholly within 12\" of a different friendly Ardboyz unit with 3 or more models." },
           { id: "scrap", name: "Shield of Scrap and Muscle", kind: "passive", timing: "Passive", effect: "While Zoggrok is within the combat range of a friendly Ardboyz unit, he has WARD (4+). For each successful ward roll, allocate 1 damage point, with no ward rolls, to a friendly Ardboyz unit within his combat range." },
           { id: "hammer", name: "The Green God's Hammer", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly INFANTRY unit wholly within 12\" of the caster. Until the start of your next turn, it rolls 1 extra dice when charging, to a maximum of 3." },
-          { id: "getem-gork", name: "Get 'Em, Gork!", kind: "other", source: "Prayer, chanting value 5, unlimited", timing: "Your hero phase", effect: "Pick a visible terrain feature wholly within 12\" of the chanter, or 18\" on a chanting roll of 10+. It is trampled by Gork for the rest of the battle. Roll a D3 each time an enemy unit ends a move within 6\" of it: on a 2+, inflict that much mortal damage on that unit.", updates: [{ page: 63 }, { page: 64, faq: true }] },
+          { id: "getem-gork", name: "Get 'Em, Gork!", kind: "other", source: "Prayer, chanting value 5, unlimited", timing: "Your hero phase", effect: "Pick a visible terrain feature wholly within 12\" of the chanter, or 18\" on a chanting roll of 10+. It is trampled by Gork for the rest of the battle. Roll a D3 each time an enemy unit ends a move within 6\" of it: on a 2+, inflict that much mortal damage on that unit.", updates: [{ page: 65 }, { page: 66, faq: true }] },
           { id: "i-roara", name: "Summon Gork-Roara", kind: "other", source: "Manifestation lore, casting value 5", timing: "Your hero phase", effect: ROARA },
           { id: "oi", name: "Oi! Back to It!", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "When a friendly Ardboyz or Brutes unit wholly within 12\" of this HERO uses Rally, make 3 extra rally rolls." },
           { id: "wollopa", name: "Da Great Wollopa", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "An enemy unit damaged by the bearer's attacks is krump'd until the start of your next turn: subtract 1 from its save rolls and ignore positive modifiers to them." }
@@ -308,7 +308,7 @@
         name: "Ironjawz Bigmob",
         reserve: { from: 3, waiting: "Your Brutes start off the battlefield. They can arrive from battle round 3.", ready: "Your Brutes can arrive now.", arrived: "Your Brutes have arrived." },
         once: [
-          { id: "erewego", name: "'Ere We Go!", source: "Battle trait", timing: "Your movement phase, from battle round 3", effect: "Set up your Brutes anywhere on the battlefield more than 6\" from all enemy units. Everything else, Brute Ragerz included, is set up in the deployment phase.", updates: [{ page: 64, faq: true }] }
+          { id: "erewego", name: "'Ere We Go!", source: "Battle trait", timing: "Your movement phase, from battle round 3", effect: "Set up your Brutes anywhere on the battlefield more than 6\" from all enemy units. Everything else, Brute Ragerz included, is set up in the deployment phase.", updates: [{ page: 66, faq: true }] }
         ],
         perTurn: [
           { id: "bm-destroyers", name: "Mighty Destroyers", source: "Battle trait", timing: "Any hero phase", effect: "Pick a friendly unit that wasn't set up this turn. It can move up to 3\", and can move into combat. If it started the move in combat, it must end it in combat." }

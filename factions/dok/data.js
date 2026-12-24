@@ -5,7 +5,7 @@
 
 window.DOK_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   // Where the latest official rules are published. `for` lists the mode and
   // army ids each one covers.
@@ -49,8 +49,9 @@ window.DOK_DATA = {
       name: "High Gladiatrix",
       exalted: {
         name: "Paragon of Slaughter",
-        timing: "Once per turn (army), your hero phase",
-        effect: "Pick a friendly Daughters of Khaine Infantry unit within 12\". Add 1 to the Rend of its melee weapons this turn. If this unit is not in combat, you need a 3+ on a D6 for it to work."
+        timing: "Once per turn (army), your combat phase",
+        effect: "Pick a friendly Daughters of Khaine Infantry unit within 12\". Add 1 to the Rend of its melee weapons this turn. If this unit is not in combat, you need a 3+ on a D6 for it to work.",
+        updates: [{ page: 40 }]
       }
     },
     {
@@ -361,7 +362,7 @@ window.DOK_DATA = {
       name: "Heartflayer Troupe extras",
       hint: "Tick the regiment ability and the enhancement you took. Your general has one enhancement: the Flask of Shademist unless you tick another.",
       items: [
-        { id: "blessing", holder: false, name: "Blessing of Khaine", source: "Regiment ability", timing: "Once per turn, any combat phase", effect: "Pick a friendly unit, other than your general, wholly within 12\" of your general. Add 1 to its ward rolls this phase." },
+        { id: "blessing", holder: false, name: "Blessing of Khaine", source: "Regiment ability", timing: "Once per turn, any combat phase", effect: "Pick a friendly unit, other than your general, wholly within 12\" of your general. Add 1 to its ward rolls this phase.", updates: [{ page: 16 }] },
         { id: "bathed", name: "Bathed in Blood", source: "Enhancement", timing: "Passive", effect: "Each time your general slays a model, Heal (1) your general." },
         { id: "revenge", name: "Fuelled by Revenge", source: "Enhancement", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly Blood Stalkers while they are wholly within 12\" of your general." },
         { id: "orator", name: "Zealous Orator", source: "Enhancement", timing: "Your hero phase", effect: "Pick a friendly unit wholly within 9\" of your general that is not in combat and roll a dice for each of its slain models. For each 5+, return 1 slain model to it." }

@@ -3,7 +3,7 @@
 // and the latest errata/battle profiles for the exact wording.
 window.FACTION_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   sources: [
     { name: "Battletome: Blades of Khorne (2025)", covers: "Battle traits, the Blood Tithe, battle formations, heroic traits, artefacts, lores, and the Gorechosen Champions and Baleful Lords Armies of Renown", where: "Printed book", for: ["battletome", "gorechosen", "baleful"] },

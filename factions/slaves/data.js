@@ -8,7 +8,7 @@
 
   window.FACTION_DATA = {
     // Rules Updates document the `updates` notes below were checked against.
-    rulesUpdates: "November 2026",
+    rulesUpdates: "December 2026",
 
     sources: [
       { name: "Battletome: Slaves to Darkness (2024)", covers: "Battle traits, battle formations, heroic traits, artefacts, Ensorcelled Banners, lores, the Nexus Chaotica and the Legion of the First Prince Army of Renown", where: "Printed book", for: ["battletome", "first-prince"] },
@@ -24,10 +24,10 @@
 
     traits: {
       eye: { name: "Eye of the Gods", source: "Battle trait", timing: "Once per battle, deployment phase", effect: "Pick a friendly non-UNIQUE WARRIORS OF CHAOS or DARKOATH HERO as your champion. It gains D3 Dark Apotheosis points each time it uses a FIGHT ability, and D3 at the end of each of your turns if it is contesting an objective wholly outside your territory." },
-      apotheosis: { name: "Dark Apotheosis", source: "Battle trait", timing: "Once per battle, any hero phase", effect: "Pick a friendly unit with 8 or more Dark Apotheosis points, then pick Aura of Chaos or Daemonhood.", updates: [{ page: 69 }, { page: 71, faq: true }] },
+      apotheosis: { name: "Dark Apotheosis", source: "Battle trait", timing: "Once per battle, any hero phase", effect: "Pick a friendly unit with 8 or more Dark Apotheosis points, then pick Aura of Chaos or Daemonhood.", updates: [{ page: 72 }, { page: 74, faq: true }] },
       aura: { id: "aura", name: "Aura of Chaos", source: "Dark Apotheosis", timing: "Any hero phase", effect: "Heal all the damage on the champion. It has WARD (5+) for the rest of the battle." },
       prince: { id: "prince", name: "Daemonhood", source: "Dark Apotheosis", timing: "Any hero phase", effect: "Set up a Daemon Prince within 1\" of the champion, then remove the champion. The Daemon Prince keeps its enhancements, its Pledge to Chaos keyword and its place as your general, or picks a keyword if it had none. It costs no points and doesn't need to be on your roster. Manifestations the champion summoned are removed from play." },
-      pledge: { name: "Pledge to Chaos", source: "Battle trait", timing: "Once per turn, your hero phase", effect: "Pick a friendly non-UNIQUE SLAVES TO DARKNESS unit on the battlefield with no Pledge to Chaos keyword. It gains one of the 4 keywords for the rest of the battle.", updates: [{ page: 71, faq: true }] }
+      pledge: { name: "Pledge to Chaos", source: "Battle trait", timing: "Once per turn, your hero phase", effect: "Pick a friendly non-UNIQUE SLAVES TO DARKNESS unit on the battlefield with no Pledge to Chaos keyword. It gains one of the 4 keywords for the rest of the battle.", updates: [{ page: 74, faq: true }] }
     },
 
     // The Pledge to Chaos keywords. `perTurn` ones join the once-per-turn list.
@@ -35,7 +35,7 @@
       { id: "khorne", name: "Khorne", rule: { id: "g-khorne", name: "Pledged to Khorne", source: "Battle trait", timing: "Passive", effect: "Add 1 to the Attacks of melee weapons used by friendly PLEDGED TO KHORNE units." } },
       { id: "tzeentch", name: "Tzeentch", perTurn: true, rule: { id: "g-tzeentch", name: "Pledged to Tzeentch", source: "Battle trait", timing: "Your movement phase", effect: "Pick a friendly PLEDGED TO TZEENTCH unit and roll 2D6. Pick a point within that many inches of it, then set the unit up again wholly within 6\" of that point and more than 9\" from all enemy units." } },
       { id: "nurgle", name: "Nurgle", rule: { id: "g-nurgle", name: "Pledged to Nurgle", source: "Battle trait", timing: "Passive", effect: "Friendly PLEDGED TO NURGLE units have WARD (6+), or WARD (5+) if they already had WARD (6+)." } },
-      { id: "slaanesh", name: "Slaanesh", rule: { id: "g-slaanesh", name: "Pledged to Slaanesh", source: "Battle trait", timing: "Your charge phase", effect: "This turn, you can roll 1 extra dice for charge rolls for friendly PLEDGED TO SLAANESH units (up to 3 dice), then discard one of your choice.", updates: [{ page: 69 }] } }
+      { id: "slaanesh", name: "Slaanesh", rule: { id: "g-slaanesh", name: "Pledged to Slaanesh", source: "Battle trait", timing: "Your charge phase", effect: "This turn, you can roll 1 extra dice for charge rolls for friendly PLEDGED TO SLAANESH units (up to 3 dice), then discard one of your choice.", updates: [{ page: 72 }] } }
     ],
 
     // HEROES that can be picked for Eye of the Gods.
@@ -51,9 +51,9 @@
 
     formations: [
       { id: "legion", name: "Legion of Chaos", ability: { id: "f-united", name: "United in Darkness", source: "Legion of Chaos", timing: "Passive", effect: "While you have a WARRIORS OF CHAOS HERO and another DAEMON HERO or DARKOATH HERO on the battlefield, add 2 to the control scores of friendly SLAVES TO DARKNESS units contesting an objective wholly outside your territory." } },
-      { id: "despoilers", name: "Despoilers", perTurn: true, ability: { id: "f-serve", name: "You Will Serve!", source: "Despoilers", timing: "End of your turn", effect: "Pick a friendly Daemon Prince and a visible friendly non-DAEMON, non-UNIQUE SLAVES TO DARKNESS unit wholly within 12\" of it that has no Ensorcelled Banner. That unit loses its Pledge to Chaos keywords and gains the Daemon Prince's.", updates: [{ page: 69 }] } },
-      { id: "godswrath", name: "Godswrath Warband", perTurn: true, ability: { id: "f-onslaught", name: "Ironclad Onslaught", source: "Godswrath Warband", timing: "End of your turn", effect: "Pick an objective contested by any friendly units and put a defiled token next to it. Then roll a D3 for each enemy unit contesting an objective with one of your defiled tokens. On a 2+, it suffers that much mortal damage.", updates: [{ page: 69 }] } },
-      { id: "horde", name: "Darkoath Horde", perTurn: true, ability: { id: "f-rally", name: "Rally the Tribes", source: "Darkoath Horde", timing: "Your movement phase, 1 command point", effect: "If you have a DARKOATH HERO on the battlefield, pick a destroyed friendly non-HERO, non-UNIQUE DARKOATH unit. Set up a replacement with half its models (rounding up) wholly within 6\" of a battlefield edge and more than 3\" from all enemy units.", updates: [{ page: 69 }] } },
+      { id: "despoilers", name: "Despoilers", perTurn: true, ability: { id: "f-serve", name: "You Will Serve!", source: "Despoilers", timing: "End of your turn", effect: "Pick a friendly Daemon Prince and a visible friendly non-DAEMON, non-UNIQUE SLAVES TO DARKNESS unit wholly within 12\" of it that has no Ensorcelled Banner. That unit loses its Pledge to Chaos keywords and gains the Daemon Prince's.", updates: [{ page: 72 }] } },
+      { id: "godswrath", name: "Godswrath Warband", perTurn: true, ability: { id: "f-onslaught", name: "Ironclad Onslaught", source: "Godswrath Warband", timing: "End of your turn", effect: "Pick an objective contested by any friendly units and put a defiled token next to it. Then roll a D3 for each enemy unit contesting an objective with one of your defiled tokens. On a 2+, it suffers that much mortal damage.", updates: [{ page: 72 }] } },
+      { id: "horde", name: "Darkoath Horde", perTurn: true, ability: { id: "f-rally", name: "Rally the Tribes", source: "Darkoath Horde", timing: "Your movement phase, 1 command point", effect: "If you have a DARKOATH HERO on the battlefield, pick a destroyed friendly non-HERO, non-UNIQUE DARKOATH unit. Set up a replacement with half its models (rounding up) wholly within 6\" of a battlefield edge and more than 3\" from all enemy units.", updates: [{ page: 72 }] } },
       { id: "chaos-horde", name: "Chaos Horde", perTurn: true, ability: { id: "f-devotees", name: "Devotees of Ruin", source: "Chaos Horde (Scourge of Ghyran, not current)", timing: "Your hero phase", effect: "Pick a friendly WARRIORS OF CHAOS unit, then up to 2 visible friendly DARKOATH units with no Pledge to Chaos keyword wholly within 12\" of it. They have the same keyword as it until the start of your next turn." } },
       { id: "champions", name: "Champions of Chaos", ability: { id: "f-paragons", name: "Paragons of Darkness", source: "Champions of Chaos (Scourge of Ghyran, not current)", timing: "Passive", effect: "Add 2 to the Attacks of melee weapons used by friendly non-MONSTER SLAVES TO DARKNESS HEROES." } }
     ],
@@ -68,7 +68,7 @@
         name: "Heroic traits and artefacts",
         hint: "From the battletome and the General's Handbook. HEROES only.",
         items: [
-          { id: "favoured", name: "Favoured of the Pantheon", source: "Heroic trait", timing: "Passive", effect: "If this HERO is picked for Eye of the Gods, it gains 3 Dark Apotheosis points.", updates: [{ page: 69 }] },
+          { id: "favoured", name: "Favoured of the Pantheon", source: "Heroic trait", timing: "Passive", effect: "If this HERO is picked for Eye of the Gods, it gains 3 Dark Apotheosis points.", updates: [{ page: 72 }] },
           { id: "deathmonger", kind: "battle", name: "Deathmonger", source: "Heroic trait", timing: "Any combat phase", effect: "This HERO can use 2 FIGHT abilities this phase. After the first, it has STRIKE-LAST for the rest of the turn." },
           { id: "radiance", kind: "turn", name: "Radiance of Dark Glory", source: "Heroic trait", timing: "Any hero phase", effect: "Roll a dice for each damaged friendly unit wholly within 12\" of this HERO. On a 3+, Heal (1) it, or Heal (3) if it is a MONSTER." },
           { id: "puppet", kind: "battle", name: "Infernal Puppet", source: "Artefact", timing: "Start of any turn", effect: "Pick a visible enemy WIZARD within 24\" of the bearer. For the rest of the turn, each time it is picked to use a SPELL ability, it suffers D3 mortal damage first. If that destroys it, the spell has no effect." },
@@ -87,7 +87,7 @@
           { id: "b-rage", god: "khorne", name: "The Banner of Rage", source: "Ensorcelled Banner", timing: "Passive", effect: "This unit is PLEDGED TO KHORNE. Add 1 to wound rolls for its combat attacks." },
           { id: "b-blasted", god: "tzeentch", name: "The Blasted Standard", source: "Ensorcelled Banner", timing: "Passive", effect: "This unit is PLEDGED TO TZEENTCH. It has WARD (4+) against damage from shooting attacks." },
           { id: "b-eroding", god: "nurgle", name: "The Eroding Icon", source: "Ensorcelled Banner", timing: "Passive", effect: "This unit is PLEDGED TO NURGLE. Attacks that target it can't score critical hits; treat them as normal hits." },
-          { id: "b-flesh", god: "slaanesh", name: "The Banner of Screaming Flesh", source: "Ensorcelled Banner", timing: "Passive", effect: "This unit is PLEDGED TO SLAANESH. If it charged this turn, add 1 to the Attacks of its melee weapons for the rest of the turn.", updates: [{ page: 69 }] }
+          { id: "b-flesh", god: "slaanesh", name: "The Banner of Screaming Flesh", source: "Ensorcelled Banner", timing: "Passive", effect: "This unit is PLEDGED TO SLAANESH. If it charged this turn, add 1 to the Attacks of its melee weapons for the rest of the turn.", updates: [{ page: 72 }] }
         ]
       },
       {
@@ -95,7 +95,7 @@
         hint: "Brands of the Dark Gods are for a non-HERO INFANTRY unit.",
         items: [
           { id: "soa-scroll", kind: "battle", name: "Aelfskin Scroll", source: "Artefact (Scourge of Aqshy)", timing: "Reaction: opponent declared a SPELL ability for a WIZARD within 18\" of the bearer", effect: "Pick a visible friendly SLAVES TO DARKNESS WIZARD within 18\" of the bearer. Once the enemy spell is resolved, that WIZARD can use a SPELL ability as if it were your hero phase, with the same casting roll as the enemy spell. It doesn't count towards the WIZARD's number of spells this phase." },
-          { id: "soa-pendant", name: "Darkflame Pendant", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Subtract 1 from the Damage of weapons used for attacks that target the bearer.", page: "Scourge of Aqshy: Slaves to Darkness, changed in the December 2026 update" },
+          { id: "soa-pendant", name: "Darkflame Pendant", source: "Artefact (Scourge of Aqshy)", timing: "Passive", effect: "Subtract 1 from the Damage of weapons used for attacks that target the bearer.", updates: [{ page: 32 }] },
           { id: "soa-murder", kind: "battle", name: "Rune of Murder", source: "Artefact (Scourge of Aqshy)", timing: "Any combat phase", effect: "Pick one of the bearer's melee weapons. Either inflict 3 mortal damage on the bearer and double the weapon's Attacks for the rest of the turn, or add D6 to its Attacks for the rest of the turn." },
           { id: "soa-bonds", kind: "battle", name: "Brand of Unbreakable Bonds", source: "Brand of the Dark Gods (Scourge of Aqshy)", timing: "Your movement phase", effect: "Remove this unit and set it up again wholly within 3\" of an objective you control and not in combat. It can't charge this turn." },
           { id: "soa-apoplexy", name: "Brand of Apoplexy", source: "Brand of the Dark Gods (Scourge of Aqshy)", timing: "Passive", effect: "While your fury level is 7, add 1 to the Damage of this unit's weapons." },
@@ -160,7 +160,7 @@
         short: "First Prince",
         requirement: "Be'lakor, Daemon Princes, Eternus, Varanguard, Chaos Sorcerer Lords, Chaos Legionnaires, Chaos Furies, Centaurion Marshals and LEGION OF THE FIRST PRINCE DAEMON units. Regiments of Renown are allowed.",
         abilities: [
-          { id: "first-damned", name: "First-damned Prince", kind: "passive", timing: "Passive", effect: "Be'lakor has WARD (4+) while any friendly non-HERO LEGION OF THE FIRST PRINCE DAEMON units are in his combat range. Each time he makes a successful ward roll, allocate 1 damage point to one of those units, with no ward roll, after his damage sequence.", updates: [{ page: 70 }] },
+          { id: "first-damned", name: "First-damned Prince", kind: "passive", timing: "Passive", effect: "Be'lakor has WARD (4+) while any friendly non-HERO LEGION OF THE FIRST PRINCE DAEMON units are in his combat range. Each time he makes a successful ward roll, allocate 1 damage point to one of those units, with no ward roll, after his damage sequence.", updates: [{ page: 73 }] },
           { id: "storm", name: "Storm of Blackened Blades", kind: "battle", timing: "Your combat phase", effect: "Pick a friendly Eternus in combat and up to 2 friendly non-HERO, non-DAEMON LEGION OF THE FIRST PRINCE units wholly within 12\" of it. Add 1 to the Attacks of the targets' melee weapons this turn." },
           { id: "reinforcements", name: "Daemonic Reinforcements", kind: "turn", timing: "Any movement phase, 1 command point", effect: "Pick a destroyed friendly non-HERO LEGION OF THE FIRST PRINCE DAEMON INFANTRY or CAVALRY unit. Set up a replacement with half its models (rounding up) wholly within 12\" of a friendly Be'lakor and more than 9\" from all enemy units." },
           { id: "favour", name: "Bestow Favour", kind: "turn", timing: "Your hero phase", effect: "If Be'lakor is on the battlefield, pick a non-HERO LEGION OF THE FIRST PRINCE unit. Until the start of your next turn, add 5 to its control score. A DAEMON unit also adds 1 to its save rolls; any other unit has WARD (6+)." },
@@ -272,7 +272,7 @@
         perTurn: [],
         oathHint: "Once per turn, in your hero phase, you can reveal a battle tactic card from your hand as your oath for the turn. If you score its battle tactic, set the card aside: you can still use its command later, and it doesn't count towards your 3 cards. If you use its command first, it is discarded as normal.",
         regiment: [
-          { id: "sh-arkhar", kind: "turn", name: "Rage of Arkhar", source: "Regiment ability", timing: "Any combat phase", effect: "Pick a friendly unit in combat. Add 1 to the Attacks and Rend of its melee weapons this turn, but not its Companion weapons.", updates: [{ page: 70 }] },
+          { id: "sh-arkhar", kind: "turn", name: "Rage of Arkhar", source: "Regiment ability", timing: "Any combat phase", effect: "Pick a friendly unit in combat. Add 1 to the Attacks and Rend of its melee weapons this turn, but not its Companion weapons.", updates: [{ page: 73 }] },
           { id: "sh-invaders", kind: "turn", name: "Fearless Invaders", source: "Regiment ability", timing: "Your movement phase", effect: "Pick a friendly unit in combat. If it retreats this turn, it suffers no mortal damage and can still charge later in the turn." }
         ],
         enhancements: [

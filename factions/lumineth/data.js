@@ -3,7 +3,7 @@
 // and the latest errata/battle profiles for the exact wording.
 window.FACTION_DATA = {
   // Rules Updates document the `updates` notes below were checked against.
-  rulesUpdates: "November 2026",
+  rulesUpdates: "December 2026",
 
   sources: [
     { name: "Battletome: Lumineth Realm-lords (2026)", covers: "Depict Rune, battle formations, heroic traits, artefacts, the Lore of Hysh, Lore of the Awakened Realms and Manifestations of Hysh, and the Aelementiri Conclave and Vanari Paragons Armies of Renown", where: "Printed book", for: ["battletome", "conclave", "paragons"] },
@@ -20,7 +20,7 @@ window.FACTION_DATA = {
   runesHint: "Once per battle round, at the start of the battle round, depict 1 rune. Its effect lasts for the battle round, and the rune stays on your scripture to strengthen later ones.",
   runes: [
     {
-      id: "varinor", name: "Varinor", of: "Strength", targets: true, updates: [{ page: 56, faq: true }],
+      id: "varinor", name: "Varinor", of: "Strength", targets: true, updates: [{ page: 57, faq: true }],
       effect: "Add 1 to run and charge rolls for each target, however many times the rune is depicted.",
       enhanced: [
         { with: "ydriliqi", effect: "Add 1 to wound rolls for the targets' combat attacks." },
@@ -62,7 +62,7 @@ window.FACTION_DATA = {
 
   // Battle formations. `perTurn` ones join the once-per-turn list.
   formations: [
-    { id: "duality", name: "Warhost of Duality", ability: { id: "f-duality", name: "Strike as One", source: "Warhost of Duality", timing: "Passive", effect: "When players are alternating FIGHT abilities and it is your turn to pick, you can pick 2 friendly LUMINETH REALM-LORDS units instead of 1. The second fights immediately after the first. If any other unit has STRIKE-FIRST, the second unit you pick needs it too.", updates: [{ page: 56, faq: true }] } },
+    { id: "duality", name: "Warhost of Duality", ability: { id: "f-duality", name: "Strike as One", source: "Warhost of Duality", timing: "Passive", effect: "When players are alternating FIGHT abilities and it is your turn to pick, you can pick 2 friendly LUMINETH REALM-LORDS units instead of 1. The second fights immediately after the first. If any other unit has STRIKE-FIRST, the second unit you pick needs it too.", updates: [{ page: 57, faq: true }] } },
     { id: "haixiah", name: "Pilgrims of Haixiah", ability: { id: "f-haixiah", name: "Trick of the Light", source: "Pilgrims of Haixiah", timing: "Passive", effect: "Friendly LUMINETH REALM-LORDS units can use the Power Through command even if they haven't charged this turn." } },
     { id: "guardians", name: "Aelementor Guardians", perTurn: true, ability: { id: "f-guardians", name: "Ancient Spirits", source: "Aelementor Guardians", timing: "Any hero phase", effect: "Pick a friendly LUMINETH REALM-LORDS MONSTER. For the rest of the turn, ignore the first damage point allocated in each phase to each visible friendly LUMINETH REALM-LORDS unit wholly within 12\" of it." } },
     { id: "scinari", name: "Scinari Council", ability: { id: "f-scinari", name: "Arcane Focus", source: "Scinari Council", timing: "Passive", effect: "Spells from the Lore of Hysh and the Lore of the Awakened Realms are UNLIMITED for friendly LUMINETH REALM-LORDS WIZARDS, but the same unit can't be the target of the same spell twice in a turn." } }
@@ -158,7 +158,7 @@ window.FACTION_DATA = {
     {
       name: "Manifestations of Hysh",
       items: [
-        { id: "twinstones", name: "Summon Hyshian Twinstones", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Hyshian Twinstones on the battlefield, set them up wholly within 18\" of the caster, visible to them and more than 9\" from all enemy units.", updates: [{ page: 56 }] },
+        { id: "twinstones", name: "Summon Hyshian Twinstones", source: "Manifestation · casting value 6", timing: "Your hero phase", effect: "If you have no Hyshian Twinstones on the battlefield, set them up wholly within 18\" of the caster, visible to them and more than 9\" from all enemy units.", updates: [{ page: 57 }] },
         { id: "petrification", name: "Summon Rune of Petrification", source: "Manifestation · casting value 7", timing: "Your hero phase", effect: "If you have no Rune of Petrification on the battlefield, set one up wholly within 12\" of the caster and visible to them." },
         { id: "sanctum", name: "Summon Sanctum of Amyntok", source: "Manifestation · casting value 7", timing: "Your hero phase", effect: "If you have no Sanctum of Amyntok on the battlefield, set one up wholly within 12\" of the caster and more than 3\" from all enemy units. Its 3 parts must touch to form a ring." }
       ]
@@ -179,7 +179,7 @@ window.FACTION_DATA = {
         { id: "entreat", name: "Entreat Spirit", kind: "other", timing: "Once per turn, your movement phase", effect: "Needs 3 or more runes in your library. Remove any 3 of them, then set up a replacement for a destroyed friendly MONSTER that isn't UNIQUE, wholly within 6\" of a terrain feature and more than 9\" from all enemy units. Allocate 6 damage points to it, with no ward rolls." },
         { id: "realms", name: "The Realms Fight Back", kind: "turn", timing: "Any combat phase", effect: "Pick a terrain feature and an enemy unit within 6\" of it, then roll a D3 for the rest of the turn. 1: inflict 3 mortal damage on it. 2: subtract 5 from its control score. 3: it has STRIKE-LAST." },
         { id: "vexing", name: "Vexing Spirits", kind: "other", source: "Spell, casting value 7", timing: "Your hero phase", effect: "Pick a visible enemy unit within 12\" of the caster. It can't use commands for the rest of the turn." },
-        { id: "cycle", name: "Cycle Manifestation", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "Pick a Sanctum of Amyntok, Hyshian Twinstones or Rune of Petrification that isn't on the battlefield. Any friendly one of the three already there is banished. Set the new one up within 1\" of the caster and visible to them. A Sanctum of Amyntok goes wholly within 12\" of the caster and more than 3\" from all enemy units instead, with its 3 parts touching in a ring.", updates: [{ page: 56 }] },
+        { id: "cycle", name: "Cycle Manifestation", kind: "other", source: "Manifestation lore, casting value 6", timing: "Your hero phase", effect: "Pick a Sanctum of Amyntok, Hyshian Twinstones or Rune of Petrification that isn't on the battlefield. Any friendly one of the three already there is banished. Set the new one up within 1\" of the caster and visible to them. A Sanctum of Amyntok goes wholly within 12\" of the caster and more than 3\" from all enemy units instead, with its 3 parts touching in a ring.", updates: [{ page: 57 }] },
         { id: "world-mage", name: "World-mage", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Add 1 to this HERO's casting rolls for each unique rune on your battle scripture." },
         { id: "focus", name: "Aelementor Focus", kind: "other", optional: true, source: "Artefact", timing: "Any hero phase", effect: "Pick a terrain feature. Measure range and visibility for the bearer's next spell from it instead of from the bearer." }
       ]
