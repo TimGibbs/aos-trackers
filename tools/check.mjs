@@ -98,6 +98,9 @@ for (const f of factions) {
     errors.push(e.stack);
   }
   errors.slice(0, 3).forEach((e) => fail(f, e));
+  // Let the event loop turn. Until it does, Node can't free this faction's
+  // pages, and the check runs out of memory as factions are added.
+  await new Promise((done) => setTimeout(done));
 }
 // The picker: pinning moves a tracker to the top, and is still there after a
 // reload. Unpinning puts it back.
