@@ -1,0 +1,43 @@
+/* Hedonites of Slaanesh: deep violet, rose pink and pale gold. */
+:root {
+  --bg: #150b17;
+  --panel: #201224;
+  --panel-2: #2e1b33;
+  --border: #5a3a62;
+  --text: #f7ecf7;
+  --muted: #c0a5c2;
+  --accent: #f29ac8;
+  --on-accent: #260a1a;
+  --strong: #8a2466;
+  --strong-bright: #d455a0;
+  --feature: #331534;
+  --selected: #4a1f45;
+  --gold: #e6c98a;
+}
+
+/* Depravity points and other counters */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.meter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 10px 0; }
+.meter i { height: 12px; border: 1px solid var(--border); border-radius: 3px; background: var(--panel-2); }
+.meter .on { background: var(--accent); border-color: var(--accent); }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+
+button.reject, button.tempt-clear { margin-top: 8px; }
+
+/* Units, and which of them are Paragons */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.twin strong { flex-basis: 70px; }
+.unit.paragon { border-left-color: var(--gold); }
+.unit.paragon strong small { color: var(--gold); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Temptations */
+.stack form.inline { margin-top: 8px; }
+.stack .card.done { border-color: var(--accent); }

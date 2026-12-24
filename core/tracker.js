@@ -268,6 +268,7 @@
     const over = (skip) => Object.keys(ticked).reduce((n, type) => n + (type === skip ? 0 : Math.max(0, count(type) - limit(type))), 0);
     const max = (type) => limit(type) + Math.max(0, spare - over(type));
     return {
+      over: (x) => count(typeOf(x)) > max(typeOf(x)),
       full: (x) => !c.opb.enabled[x.id] && count(typeOf(x)) >= max(typeOf(x)),
       names: (x) => ticked[typeOf(x)].join(", "),
       // Saves from before this limit can have too many ticked. They are left
@@ -310,6 +311,25 @@
     c.formation = id;
     Object.keys(c.perTurn || {}).forEach((k) => {
       if (/^f-/.test(k)) delete c.perTurn[k];
+    });
+  }
+
+  // The rules of the picked formation that change what the army can take, for
+  // pickLimits.
+  const formationRules = (picks, c) => {
+    const f = formationOf(picks.formations, c);
+    return f ? [f.ability] : [];
+  };
+
+  // Changes formation. If the old one had `extraPicks`, the enhancements it no
+  // longer allows are taken out of the army.
+  function changeFormation(picks, c, id) {
+    const extra = formationRules(picks, c).some((x) => x.extraPicks);
+    setFormation(c, id);
+    if (!extra) return;
+    const items = optionItems(picks);
+    items.slice().reverse().forEach((x) => {
+      if (c.opb.enabled[x.id] && pickLimits(items, c, formationRules(picks, c)).over(x)) untick(c, x.id);
     });
   }
 
@@ -360,7 +380,7 @@
       if (c.opb.enabled[x.id] && !inSeason(x, season)) untick(c, x.id);
     });
     const f = formationOf(picks.formations, c);
-    if (f && !inSeason(f.ability, season)) setFormation(c, "");
+    if (f && !inSeason(f.ability, season)) changeFormation(picks, c, "");
   }
 
   function seasonPick(picks, c) {
@@ -413,8 +433,8 @@
     const season = c.opb.season;
     const formations = picks.formations.filter((x) => x === f || inSeason(x.ability, season));
     const groups = picks.options.map((g) => Object.assign({}, g, { items: g.items.filter((x) => c.opb.enabled[x.id] || inSeason(x, season)) }));
-    const limits = pickLimits(optionItems(picks), c);
-    return `${seasonPick(picks, c)}${limits.warning}
+    const limits = pickLimits(optionItems(picks), c, formationRules(picks, c));
+    return `${seasonPick(picks, c)}${limits.hint}${limits.warning}
       ${pickSection("Battle formation", f && f.name,
         `<div class="segs wrap">${formations.map((x) => seg("formation", x.id, esc(x.name), x === f)).join("")}</div>`)}
       ${f ? `<div class="options picked">${card(f.ability, { src: abilitySrc(f.ability) })}</div>` : ""}
@@ -686,7 +706,7 @@
       },
       formation: (c, el) => {
         const id = el.dataset.value;
-        setFormation(c, c.formation === id ? "" : id);
+        changeFormation(MODES[state.mode].picks, c, c.formation === id ? "" : id);
       },
       season: (c, el) => setSeason(MODES[state.mode].picks, c, el.value),
       "army-turn": (c, el) => {
