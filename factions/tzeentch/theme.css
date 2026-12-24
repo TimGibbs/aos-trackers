@@ -1,0 +1,43 @@
+/* Disciples of Tzeentch: deep blue, pink wyrdflame and silver. */
+:root {
+  --bg: #0b0f1c;
+  --panel: #131a2c;
+  --panel-2: #1c263e;
+  --border: #35456a;
+  --text: #eaeefa;
+  --muted: #a2adca;
+  --accent: #5cc8f0;
+  --on-accent: #06141c;
+  --strong: #8a2f78;
+  --strong-bright: #cc5db4;
+  --feature: #251a3c;
+  --selected: #1c3350;
+}
+
+/* Fate points and other counters */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.meter { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 10px 0; }
+.meter i { height: 12px; border: 1px solid var(--border); border-radius: 3px; background: var(--panel-2); }
+.meter .on { background: var(--accent); border-color: var(--accent); }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+.feature .segs .small { min-height: 40px; }
+
+/* Destiny dice you can spend */
+.pool { margin: 10px 0; }
+.pool .die { border-color: var(--strong-bright); background: var(--strong); }
+
+/* Units on the battlefield or masked by illusion */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 0; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--strong-bright); font-weight: normal; }
+.unit.masked { border-left-color: var(--strong-bright); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+form.swap { flex-wrap: wrap; align-items: flex-end; }
+form.swap label { flex: 1 1 140px; min-width: 0; font-size: 0.85rem; color: var(--muted); }
+form.swap select { display: block; width: 100%; margin-top: 2px; }
+form.swap + form.inline { margin-top: 12px; }
