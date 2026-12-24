@@ -330,8 +330,8 @@
   // its season in brackets, such as "Artefact (Scourge of Aqshy)". A rule that
   // was in more than one lists them in `seasons`.
   const SEASONS = [
-    { id: "aqshy", name: "Scourge of Aqshy / Sparks of Aqshy (2026-27)" },
-    { id: "ghyran", name: "Scourge of Ghyran (2025-26, not current)" }
+    { id: "aqshy", name: "Scourge/Sparks of Aqshy" },
+    { id: "ghyran", name: "Scourge of Ghyran (old)" }
   ];
   function seasonsOf(x) {
     if (x.seasons) return x.seasons;
