@@ -1,0 +1,44 @@
+/* Skaven: rust-brown burrows and glowing warpstone green. */
+:root {
+  --bg: #14100d;
+  --panel: #201914;
+  --panel-2: #2e241c;
+  --border: #5c4836;
+  --text: #f4ede2;
+  --muted: #bfae99;
+  --accent: #8fe04a;
+  --on-accent: #10200a;
+  --strong: #8a3a1e;
+  --strong-bright: #cc6a3c;
+  --feature: #2b2417;
+  --selected: #2c3f1c;
+}
+
+/* Gnawholes */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.holes { display: flex; gap: 8px; margin: 10px 0; }
+.holes i { width: 34px; height: 34px; border: 2px dashed var(--border); border-radius: 50%; }
+.holes .on { border: 6px double var(--accent); background: var(--selected); }
+button.rift { display: block; margin-top: 10px; }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+
+/* Units: in the tunnels, mutated or dead */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.below, .unit.mutated { border-left-color: var(--accent); }
+.unit.below strong small, .unit.mutated strong small { color: var(--accent); }
+.unit.dead { border-left-color: var(--border); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit.dead strong small { color: var(--muted); }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Dice for the battle formation */
+.rolls { list-style: none; margin: 10px 0; padding: 0; }
+.rolls li { padding: 5px 0; border-top: 1px solid var(--border); }
+.rolls b { display: inline-block; min-width: 1.6em; margin-right: 4px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); text-align: center; }
+.end { margin: 6px 0 0; padding-left: 20px; }
