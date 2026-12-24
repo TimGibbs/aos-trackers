@@ -99,4 +99,36 @@ for (const f of factions) {
   }
   errors.slice(0, 3).forEach((e) => fail(f, e));
 }
+// The picker: pinning moves a tracker to the top, and is still there after a
+// reload. Unpinning puts it back.
+try {
+  const errors = [];
+  const open = (pins) => {
+    const vc = new VirtualConsole();
+    vc.on("jsdomError", (e) => errors.push((e.cause || e.detail || e).stack || String(e)));
+    const w = new JSDOM(picker, { url: "https://example.test/index.html", runScripts: "outside-only", virtualConsole: vc }).window;
+    if (pins) w.localStorage.setItem("aos-trackers-pinned", pins);
+    w.eval(readFileSync("core/picker.js", "utf8"));
+    return w;
+  };
+  const order = (w) => [...w.document.querySelectorAll("#factions a.card")].map((a) => a.getAttribute("href"));
+  const same = (a, b, what) => {
+    if (a.join() !== b.join()) errors.push(`${what}: ${a.join(", ")}`);
+  };
+  const w = open();
+  const before = order(w);
+  const last = before[before.length - 1];
+  const tap = (href) => w.document.querySelector(`#factions a[href="${href}"]`).parentElement.querySelector("button").click();
+  tap(last);
+  const after = [last, ...before.slice(0, -1)];
+  same(order(w), after, "wrong order after pinning");
+  same(order(open(w.localStorage.getItem("aos-trackers-pinned"))), after, "pin lost after a reload");
+  tap(last);
+  same(order(w), before, "wrong order after unpinning");
+  same(order(open("broken")), before, "wrong order with a broken save");
+  errors.forEach((e) => fail("picker", e));
+  if (!errors.length) console.log(`ok   picker (${before.length} trackers)`);
+} catch (e) {
+  fail("picker", e.stack);
+}
 process.exit(failed ? 1 : 0);

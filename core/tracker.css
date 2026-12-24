@@ -305,6 +305,11 @@ a { color: var(--accent); }
 .card .effect:last-child { margin-bottom: 0; }
 a.card { display: block; text-decoration: none; color: var(--text); }
 
+/* Faction picker: the pin button sits on top of the faction's card */
+.pick { position: relative; }
+.pick > a.card { padding-right: 96px; }
+.pick > button { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); min-height: 40px; }
+
 /* A one-line form: a field and its button (form data-action) */
 form.inline { display: flex; gap: 8px; }
 form.inline select, form.inline input {

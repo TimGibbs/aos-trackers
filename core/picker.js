@@ -1,0 +1,54 @@
+// The faction picker (the root index.html): lets the player pin trackers to
+// the top of the list. The links are plain HTML and work without this file.
+(function () {
+  "use strict";
+
+  const PINNED_KEY = "aos-trackers-pinned"; // list of faction folder names
+  const list = document.getElementById("factions");
+
+  function read() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PINNED_KEY));
+      return Array.isArray(saved) ? saved : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  let pinned = read();
+
+  const rows = Array.from(list.querySelectorAll("a.card")).map((link) => {
+    const id = link.getAttribute("href").split("/")[1];
+    const row = document.createElement("div");
+    row.className = "pick";
+    const button = document.createElement("button");
+    button.className = "small seg";
+    button.setAttribute("aria-label", `Pin ${link.querySelector(".card-name").textContent} to the top`);
+    button.addEventListener("click", () => {
+      pinned = read(); // another tab may have changed it
+      pinned = pinned.includes(id) ? pinned.filter((x) => x !== id) : pinned.concat(id);
+      try {
+        localStorage.setItem(PINNED_KEY, JSON.stringify(pinned));
+      } catch (e) {
+        /* storage full or blocked: it lasts until the page is closed */
+      }
+      render();
+      button.focus({ preventScroll: true }); // moving the row drops the focus
+    });
+    row.append(link, button);
+    return { id, row, button };
+  });
+
+  // Pinned trackers come first. Both parts keep the order of the HTML.
+  function render() {
+    const isPinned = (x) => pinned.includes(x.id);
+    rows.forEach((x) => {
+      x.button.textContent = isPinned(x) ? "Pinned" : "Pin";
+      x.button.classList.toggle("active", isPinned(x));
+      x.button.setAttribute("aria-pressed", isPinned(x));
+    });
+    list.append(...rows.filter(isPinned).concat(rows.filter((x) => !isPinned(x))).map((x) => x.row));
+  }
+
+  render();
+})();
