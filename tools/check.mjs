@@ -142,8 +142,9 @@ for (const f of factions) {
   // pages, and the check runs out of memory as factions are added.
   await new Promise((done) => setTimeout(done));
 }
-// The picker: pinning moves a tracker to the top, and is still there after a
-// reload. Unpinning puts it back.
+// The picker: the grand alliances, and the trackers in each, are in
+// alphabetical order. Pinning shows a tracker again at the top, and it is still
+// there after a reload. Unpinning takes it away.
 try {
   const errors = [];
   const open = (pins) => {
@@ -158,16 +159,28 @@ try {
   const same = (a, b, what) => {
     if (a.join() !== b.join()) errors.push(`${what}: ${a.join(", ")}`);
   };
+  const shown = (w) => [...w.document.querySelectorAll("#factions section:not([hidden]) h2")].map((x) => x.textContent);
   const w = open();
   const before = order(w);
+  const alliances = ["Chaos", "Death", "Destruction", "Order"];
+  same(shown(w), alliances, "wrong headings");
+  for (const x of w.document.querySelectorAll("#factions section")) {
+    const names = [...x.querySelectorAll(".card-name")].map((n) => n.textContent);
+    same(names, [...names].sort((a, b) => a.localeCompare(b)), `${x.querySelector("h2").textContent} is not in alphabetical order`);
+  }
   const last = before[before.length - 1];
-  const tap = (href) => w.document.querySelector(`#factions a[href="${href}"]`).parentElement.querySelector("button").click();
-  tap(last);
-  const after = [last, ...before.slice(0, -1)];
+  const pin = (w, href) => w.document.querySelector(`#factions a[href="${href}"]`).parentElement.querySelector("button").click();
+  // Pinned last to first, so that they only match if they get sorted.
+  pin(w, last);
+  pin(w, before[0]);
+  const after = [before[0], last, ...before];
   same(order(w), after, "wrong order after pinning");
+  same(shown(w), ["Pinned", ...alliances], "wrong headings after pinning");
   same(order(open(w.localStorage.getItem("aos-trackers-pinned"))), after, "pin lost after a reload");
-  tap(last);
+  pin(w, last);
+  pin(w, before[0]);
   same(order(w), before, "wrong order after unpinning");
+  same(shown(w), alliances, "wrong headings after unpinning");
   same(order(open("broken")), before, "wrong order with a broken save");
   errors.forEach((e) => fail("picker", e));
   if (!errors.length) console.log(`ok   picker (${before.length} trackers)`);
