@@ -23,6 +23,7 @@
     const id = link.getAttribute("href").split("/")[1];
     const row = document.createElement("div");
     row.className = "pick";
+    row.style.cssText = link.style.cssText; // the pin takes the faction's colours too
     const button = document.createElement("button");
     button.className = "pin";
     button.innerHTML = ICON;

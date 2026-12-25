@@ -24,7 +24,7 @@ Each page loads only `core/` and its own folder, so adding factions doesn't slow
 3. `theme.css`: set the colours.
 4. `data.js`: replace all the example data. Armies of Renown need only data. Fill in `sources` with the publications you checked; don't guess. Leave out Warhammer Legends content: the latest Battle Profiles list it at the end.
 5. `faction.js`: replace the example points counter with the faction's mechanic. Set `faction`, a unique `key` and `undoKey`, and `armyNote`.
-6. Add a link to the root `index.html`.
+6. Add a link to the root `index.html`. Its `style` repeats `--accent`, `--strong`, `--strong-bright` and `--feature` from `theme.css`, so change both together. The check compares them.
 7. Run the check.
 
 ## What the core does

@@ -6,6 +6,7 @@ import { JSDOM, VirtualConsole } from "jsdom";
 const TAPS = 1500;
 const factions = readdirSync("factions");
 const picker = readFileSync("index.html", "utf8");
+const pickerLinks = new JSDOM(picker).window.document;
 const keys = new Map();
 let failed = false;
 const fail = (f, msg) => {
@@ -20,6 +21,16 @@ const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
 for (const f of factions) {
   const dir = `factions/${f}/`;
   if (f !== "_template" && !picker.includes(`${dir}index.html`)) fail(f, "not linked from index.html");
+  // The picker's link repeats four of the theme's colours. They must match.
+  const link = pickerLinks.querySelector(`#factions a[href="${dir}index.html"]`);
+  if (link) {
+    const theme = readFileSync(`${dir}theme.css`, "utf8");
+    for (const name of ["--accent", "--strong", "--strong-bright", "--feature"]) {
+      const want = theme.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
+      const got = link.style.getPropertyValue(name).trim();
+      if (got !== want) fail(f, `${name} is ${got || "missing"} on its index.html link, but ${want} in theme.css`);
+    }
+  }
   const html = readFileSync(`${dir}index.html`, "utf8");
   const errors = [];
   const open = (store) => {
