@@ -314,22 +314,23 @@
     });
   }
 
-  // The rules of the picked formation that change what the army can take, for
-  // pickLimits.
-  const formationRules = (picks, c) => {
+  // The rules that change what the army can take, for pickLimits: the faction's
+  // own (`rules` in the mode's `picks`) and the picked formation's.
+  const armyRules = (picks, c) => {
     const f = formationOf(picks.formations, c);
-    return f ? [f.ability] : [];
+    return (picks.rules || []).concat(f ? [f.ability] : []);
   };
 
   // Changes formation. If the old one had `extraPicks`, the enhancements it no
   // longer allows are taken out of the army.
   function changeFormation(picks, c, id) {
-    const extra = formationRules(picks, c).some((x) => x.extraPicks);
+    const old = formationOf(picks.formations, c);
+    const extra = old && old.ability.extraPicks;
     setFormation(c, id);
     if (!extra) return;
     const items = optionItems(picks);
     items.slice().reverse().forEach((x) => {
-      if (c.opb.enabled[x.id] && pickLimits(items, c, formationRules(picks, c)).over(x)) untick(c, x.id);
+      if (c.opb.enabled[x.id] && pickLimits(items, c, armyRules(picks, c)).over(x)) untick(c, x.id);
     });
   }
 
@@ -433,7 +434,7 @@
     const season = c.opb.season;
     const formations = picks.formations.filter((x) => x === f || inSeason(x.ability, season));
     const groups = picks.options.map((g) => Object.assign({}, g, { items: g.items.filter((x) => c.opb.enabled[x.id] || inSeason(x, season)) }));
-    const limits = pickLimits(optionItems(picks), c, formationRules(picks, c));
+    const limits = pickLimits(optionItems(picks), c, armyRules(picks, c));
     return `${seasonPick(picks, c)}${limits.hint}${limits.warning}
       ${pickSection("Battle formation", f && f.name,
         `<div class="segs wrap">${formations.map((x) => seg("formation", x.id, esc(x.name), x === f)).join("")}</div>`)}

@@ -1,0 +1,34 @@
+/* Nighthaunt: pale spectral light over the amethyst gloom of Shyish. */
+:root {
+  --bg: #0f0e17;
+  --panel: #191724;
+  --panel-2: #242135;
+  --border: #4a4468;
+  --text: #eceaf5;
+  --muted: #b0abc8;
+  --accent: #a6ecd2;
+  --on-accent: #0b1f19;
+  --strong: #56408f;
+  --strong-bright: #8c74cc;
+  --feature: #1c1a30;
+  --selected: #23403c;
+}
+
+/* Nexuses of Grief */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.crypts { display: flex; gap: 8px; margin: 10px 0; }
+.crypts i { width: 32px; height: 38px; border: 2px dashed var(--border); border-radius: 16px 16px 0 0; }
+.crypts .on { border: 2px solid var(--accent); background: var(--selected); }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+
+/* Units in reserve */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.waiting { border-left-color: var(--accent); }
+.unit.waiting strong small { color: var(--accent); }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
