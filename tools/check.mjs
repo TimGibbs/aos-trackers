@@ -6,6 +6,7 @@ import { JSDOM, VirtualConsole } from "jsdom";
 const TAPS = 1500;
 const factions = readdirSync("factions");
 const picker = readFileSync("index.html", "utf8");
+const pickerLinks = new JSDOM(picker).window.document;
 const keys = new Map();
 let failed = false;
 const fail = (f, msg) => {
@@ -20,6 +21,16 @@ const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
 for (const f of factions) {
   const dir = `factions/${f}/`;
   if (f !== "_template" && !picker.includes(`${dir}index.html`)) fail(f, "not linked from index.html");
+  // The picker's link repeats four of the theme's colours. They must match.
+  const link = pickerLinks.querySelector(`#factions a[href="${dir}index.html"]`);
+  if (link) {
+    const theme = readFileSync(`${dir}theme.css`, "utf8");
+    for (const name of ["--accent", "--strong", "--strong-bright", "--feature"]) {
+      const want = theme.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
+      const got = link.style.getPropertyValue(name).trim();
+      if (got !== want) fail(f, `${name} is ${got || "missing"} on its index.html link, but ${want} in theme.css`);
+    }
+  }
   const html = readFileSync(`${dir}index.html`, "utf8");
   const errors = [];
   const open = (store) => {
@@ -131,8 +142,9 @@ for (const f of factions) {
   // pages, and the check runs out of memory as factions are added.
   await new Promise((done) => setTimeout(done));
 }
-// The picker: pinning moves a tracker to the top, and is still there after a
-// reload. Unpinning puts it back.
+// The picker: the grand alliances, and the trackers in each, are in
+// alphabetical order. Pinning shows a tracker again at the top, and it is still
+// there after a reload. Unpinning takes it away.
 try {
   const errors = [];
   const open = (pins) => {
@@ -147,16 +159,28 @@ try {
   const same = (a, b, what) => {
     if (a.join() !== b.join()) errors.push(`${what}: ${a.join(", ")}`);
   };
+  const shown = (w) => [...w.document.querySelectorAll("#factions section:not([hidden]) h2")].map((x) => x.textContent);
   const w = open();
   const before = order(w);
+  const alliances = ["Chaos", "Death", "Destruction", "Order"];
+  same(shown(w), alliances, "wrong headings");
+  for (const x of w.document.querySelectorAll("#factions section")) {
+    const names = [...x.querySelectorAll(".card-name")].map((n) => n.textContent);
+    same(names, [...names].sort((a, b) => a.localeCompare(b)), `${x.querySelector("h2").textContent} is not in alphabetical order`);
+  }
   const last = before[before.length - 1];
-  const tap = (href) => w.document.querySelector(`#factions a[href="${href}"]`).parentElement.querySelector("button").click();
-  tap(last);
-  const after = [last, ...before.slice(0, -1)];
+  const pin = (w, href) => w.document.querySelector(`#factions a[href="${href}"]`).parentElement.querySelector("button").click();
+  // Pinned last to first, so that they only match if they get sorted.
+  pin(w, last);
+  pin(w, before[0]);
+  const after = [before[0], last, ...before];
   same(order(w), after, "wrong order after pinning");
+  same(shown(w), ["Pinned", ...alliances], "wrong headings after pinning");
   same(order(open(w.localStorage.getItem("aos-trackers-pinned"))), after, "pin lost after a reload");
-  tap(last);
+  pin(w, last);
+  pin(w, before[0]);
   same(order(w), before, "wrong order after unpinning");
+  same(shown(w), alliances, "wrong headings after unpinning");
   same(order(open("broken")), before, "wrong order with a broken save");
   errors.forEach((e) => fail("picker", e));
   if (!errors.length) console.log(`ok   picker (${before.length} trackers)`);

@@ -7,7 +7,7 @@ Static web pages that track faction mechanics for Warhammer Age of Sigmar 4th ed
 | Path | What it is |
 | --- | --- |
 | `index.html` | Faction picker |
-| `core/picker.js` | Pins trackers to the top of the faction picker. Pins are saved by folder name, so don't rename a released faction folder. |
+| `core/picker.js` | Shows pinned trackers again at the top of the faction picker, above the grand alliances. Pins are saved by folder name, so don't rename a released faction folder. |
 | `core/` | Shared logic and styles. A change here reaches every faction. |
 | `factions/<name>/data.js` | Rules data, paraphrased |
 | `factions/<name>/faction.js` | The faction's own mechanic |
@@ -24,7 +24,7 @@ Each page loads only `core/` and its own folder, so adding factions doesn't slow
 3. `theme.css`: set the colours.
 4. `data.js`: replace all the example data. Armies of Renown need only data. Fill in `sources` with the publications you checked; don't guess. Leave out Warhammer Legends content: the latest Battle Profiles list it at the end.
 5. `faction.js`: replace the example points counter with the faction's mechanic. Set `faction`, a unique `key` and `undoKey`, and `armyNote`.
-6. Add a link to the root `index.html`.
+6. Add a link to the root `index.html`, under its grand alliance and in alphabetical order. Its `style` repeats `--accent`, `--strong`, `--strong-bright` and `--feature` from `theme.css`, so change both together. The check compares them.
 7. Run the check.
 
 ## What the core does

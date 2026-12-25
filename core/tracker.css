@@ -312,7 +312,15 @@ a { color: var(--accent); }
 .card .effect:last-child { margin-bottom: 0; }
 a.card { display: block; text-decoration: none; color: var(--text); }
 
-/* Faction picker: the pin icon sits on top of the faction's card */
+/* Faction picker: a section for each grand alliance, and one for pins */
+#factions { overflow-anchor: none; } /* picker.js keeps the tapped row still */
+#factions section[hidden] { display: none; }
+#factions h2 { margin: 16px 0 0; }
+/* Each link has its faction's colours in its style attribute */
+#factions a.card { background: var(--feature); border-color: var(--strong); border-left: 6px solid var(--strong-bright); }
+#factions a.card:hover { border-color: var(--accent); }
+#factions a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The pin icon sits on top of the faction's card */
 .pick { position: relative; }
 .pick > a.card { padding-right: 60px; }
 .pin {
