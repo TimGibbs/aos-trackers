@@ -1,0 +1,42 @@
+/* Ossiarch Bonereapers: polished bone, slate and nadirite teal. */
+:root {
+  --bg: #0f1214;
+  --panel: #181d20;
+  --panel-2: #232a2e;
+  --border: #46525a;
+  --text: #f1ede2;
+  --muted: #aeb4b2;
+  --accent: #e3d5ab;
+  --on-accent: #1c1a12;
+  --strong: #1d5c60;
+  --strong-bright: #3f9a9c;
+  --feature: #1a2a2e;
+  --selected: #1f3a3d;
+}
+
+/* Points left this battle round */
+.points { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.points button { min-width: 44px; }
+.points b { min-width: 2ch; text-align: center; font-size: 2rem; line-height: 1; color: var(--accent); }
+.points small { color: var(--muted); }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+.spend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.spend small { color: var(--muted); }
+.spend form { margin: 0; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+/* HEROES */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.source { border-left-color: var(--accent); }
+.unit.source strong small { color: var(--accent); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active, .spend .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Dice for Repair Construct */
+.rolled { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; }
+.rolled i { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 5px; font-style: normal; color: var(--muted); }
+.rolled .hit { border-color: var(--accent); color: var(--accent); font-weight: 700; }
