@@ -1,0 +1,35 @@
+/* Stormcast Eternals: Azyrite midnight blue and burnished sigmarite gold. */
+:root {
+  --bg: #0c1220;
+  --panel: #141d31;
+  --panel-2: #1e2a44;
+  --border: #3f5277;
+  --text: #f1f4fa;
+  --muted: #a9b6cd;
+  --accent: #f0c659;
+  --on-accent: #1a1405;
+  --strong: #2456a6;
+  --strong-bright: #6ea8f7;
+  --feature: #17243f;
+  --selected: #3a3420;
+}
+
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+
+/* Units: waiting in reserve, under an effect (lit), or dead */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.realm { border-left-color: var(--strong-bright); }
+.unit.realm strong small { color: var(--strong-bright); }
+.unit.lit { border-left-color: var(--accent); }
+.unit.lit strong small { color: var(--accent); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Hunter's prowess */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
