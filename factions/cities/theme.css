@@ -1,0 +1,43 @@
+/* Cities of Sigmar: gunmetal blue, Azyrite gold and furnace red. */
+:root {
+  --bg: #0e131a;
+  --panel: #18202b;
+  --panel-2: #222d3b;
+  --border: #44566c;
+  --text: #f1f2ee;
+  --muted: #a9b6c4;
+  --accent: #e9bd55;
+  --on-accent: #221803;
+  --strong: #8c3324;
+  --strong-bright: #ee7f5c;
+  --feature: #1f2c40;
+  --selected: #3a3320;
+}
+
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+button.form-up { display: block; margin-bottom: 12px; }
+
+/* Units: under orders, chosen for Form Up! or dead */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.ordered { border-left-color: var(--accent); }
+.unit.ordered strong small { color: var(--accent); }
+.unit.chosen { border-left-style: dashed; border-left-color: var(--accent); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Cogforts */
+.fort { padding: 4px 0 12px; }
+.fort + .fort { border-top: 1px solid var(--border); }
+.fort h4 { margin: 10px 0 6px; font-size: 0.95rem; }
+.fort h4 small { color: var(--muted); font-weight: normal; }
+.fort-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.heat { display: flex; align-items: center; gap: 8px; }
+.heat button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--strong-bright); }
+.heat-roll { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.heat-roll b { min-width: 1.7em; border: 1px solid var(--border); border-radius: 4px; text-align: center; }
+.heat-roll .hot { border-color: var(--strong-bright); color: var(--strong-bright); }
