@@ -1,0 +1,41 @@
+/* Helsmiths of Hashut: soot-black iron, brass and molten daemonfire. */
+:root {
+  --bg: #120f0e;
+  --panel: #1d1817;
+  --panel-2: #2b2321;
+  --border: #5a453c;
+  --text: #f5ebe4;
+  --muted: #bfaaa0;
+  --accent: #ff9b45;
+  --on-accent: #241003;
+  --strong: #85311a;
+  --strong-bright: #dd6b3a;
+  --feature: #33201a;
+  --selected: #472712;
+}
+
+/* Desolation tokens and charges */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.acts .primary { margin-top: 0; }
+.pool { margin: 12px 0 0; padding: 8px 10px; border: 1px solid var(--accent); border-radius: 8px; background: var(--selected); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Units and their daemonic power points */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 6px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 150px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; margin-top: 2px; color: var(--muted); font-weight: normal; }
+.unit.fight strong { flex-basis: 100%; }
+.unit.fight > button:last-child { margin-left: auto; }
+.unit.lit { border-left-color: var(--accent); }
+.unit.lit strong small { color: var(--accent); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.power { display: inline-flex; align-items: center; gap: 5px; }
+.power button { min-width: 40px; }
+.power i { width: 13px; height: 13px; border: 2px solid var(--border); transform: rotate(45deg); margin: 0 2px; }
+.power .on { border-color: var(--accent); background: var(--accent); }
