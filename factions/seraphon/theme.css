@@ -1,0 +1,44 @@
+/* Seraphon: deep jungle teal, temple gold and starlight. */
+:root {
+  --bg: #0b1416;
+  --panel: #122024;
+  --panel-2: #1b2f34;
+  --border: #37565c;
+  --text: #eef6f4;
+  --muted: #a5bfbf;
+  --accent: #f0c553;
+  --on-accent: #241a04;
+  --strong: #1b7a83;
+  --strong-bright: #4fc0c9;
+  --feature: #142b30;
+  --selected: #1d434a;
+}
+
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
+
+/* Rows: stages of the Great Plan, asterisms and units */
+.rows { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 6px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.row strong { flex: 1 1 150px; min-width: 0; font-size: 0.95rem; line-height: 1.25; }
+.row strong small { display: block; color: var(--muted); font-weight: normal; }
+.row button { min-height: 40px; }
+.row.on { border-left-color: var(--accent); }
+.row.on strong small.now { color: var(--accent); }
+.row.dead strong { color: var(--muted); text-decoration: line-through; }
+.row .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.row .counter { flex-basis: 100%; }
+
+/* Star maps for the Starborne Warhost */
+.maps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.maps button { padding: 6px; margin: 0; }
+.maps .active { background: var(--selected); border-color: var(--accent); }
+.starmap { display: block; width: 100%; height: auto; }
+.starmap rect { fill: var(--panel-2); stroke: var(--border); }
+.starmap line { stroke: var(--strong-bright); stroke-width: 1; }
+.starmap circle { fill: var(--accent); }
+.starmap text { fill: var(--on-accent); font: bold 6px system-ui, sans-serif; text-anchor: middle; }
+.starmap .gone { opacity: 0.25; }
+.starmap.big { max-width: 340px; margin: 10px 0; }
