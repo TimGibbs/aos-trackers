@@ -22,7 +22,7 @@ Each page loads only `core/` and its own folder, so adding factions doesn't slow
 1. Copy `factions/_template` to `factions/<name>`.
 2. `index.html`: change the title, description, heading and theme colour.
 3. `theme.css`: set the colours.
-4. `data.js`: replace all the example data. Armies of Renown need only data. Fill in `sources` with the publications you checked; don't guess.
+4. `data.js`: replace all the example data. Armies of Renown need only data. Fill in `sources` with the publications you checked; don't guess. Leave out Warhammer Legends content: the latest Battle Profiles list it at the end.
 5. `faction.js`: replace the example points counter with the faction's mechanic. Set `faction`, a unique `key` and `undoKey`, and `armyNote`.
 6. Add a link to the root `index.html`.
 7. Run the check.

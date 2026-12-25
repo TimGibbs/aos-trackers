@@ -48,7 +48,7 @@
     // units can't be reinforced.
     units: [
       { name: "Acolyte Globadiers", size: 5 }, { name: "Clanrats", size: 20 }, { name: "Gutter Runners", size: 10 },
-      { name: "Night Runners", size: 10 }, { name: "Plague Monks", size: 20 }, { name: "Plaguepack", size: 5, single: true },
+      { name: "Night Runners", size: 10 }, { name: "Plague Monks", size: 20 },
       { name: "Rat Ogors", size: 3 }, { name: "Ratling Guns", size: 3 }, { name: "Stormfiends", size: 3 },
       { name: "Stormvermin", size: 10 }, { name: "Warpfire Throwers", size: 3 }, { name: "Warplock Jezzails", size: 3 },
       { name: "Warpvolt Scourgers", size: 3 },

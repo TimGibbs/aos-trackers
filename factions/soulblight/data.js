@@ -63,8 +63,7 @@
       { name: "Prince Vhordrai", size: 1, single: true, keep: true },
       { name: "Sekhar, Fang of Nulahmia", size: 1, single: true, scion: true, wizard: true },
       { name: "Vampire Lord", size: 1, single: true, scion: true, wizard: true },
-      { name: "Coven Throne", size: 1, single: true, scion: true, wizard: true },
-      { name: "Bloodseeker Palanquin", size: 1, single: true, scion: true, wizard: true }
+      { name: "Coven Throne", size: 1, single: true, scion: true, wizard: true }
     ],
 
     // ---------- Battle formations ----------
@@ -204,7 +203,7 @@
         id: "nulahmia",
         name: "Scions of Nulahmia",
         short: "Nulahmia",
-        requirement: "Sekhar, Fang of Nulahmia as your general, with Vampire Lords (on foot or Nightmare Steeds), Coven Thrones, Bloodseeker Palanquins, Dire Wolves and Fell Bats. No Regiments of Renown.",
+        requirement: "Sekhar, Fang of Nulahmia as your general, with Vampire Lords (on foot or Nightmare Steeds), Coven Thrones, Dire Wolves and Fell Bats. No Regiments of Renown.",
         widget: "plots",
         abilities: [
           { id: "realignment", plot: { target: "wizard", won: "At the end of this turn, if they successfully cast any spells this turn", bonus: "+1 power level" }, name: "Thaumic Realignment", kind: "other", timing: "Your hero phase", effect: "Pick a friendly WIZARD. Add 1 to their casting rolls for the rest of the turn. At the end of the turn, if they successfully cast any spells this turn, add 1 to their power level for the rest of the battle." },

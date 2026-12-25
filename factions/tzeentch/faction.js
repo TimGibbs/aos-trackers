@@ -1,7 +1,7 @@
 // Disciples of Tzeentch: fate points, units masked by illusion and Argent
 // Shards (battletome), destiny dice (Oracles of Fate and Fluxblade Coven),
-// fate points (Change-cult Uprising), WYRDPYRES (Pyrofane Cult) and discarded
-// battle tactic cards (Tzaangor Warflock).
+// fate points (Change-cult Uprising) and discarded battle tactic cards (Tzaangor
+// Warflock).
 (function () {
   "use strict";
 
@@ -448,28 +448,9 @@
     return dicePanel(c, "Roll 9 in the deployment phase. For casting, unbinding, banishment, run, hit, wound and save rolls, and charge rolls in your turn. Use one for each D6 you would roll.", button + blessed);
   }
 
-  // Pyrofane Cult: c.pyres is the number of WYRDPYRES, and c.lit the last
-  // battle round Immolation of the Realms was resolved in.
-  function pyresPanel(army, c) {
-    const round = T.roundOf(c.turn);
-    if (!round) return "";
-    const band = army.immolation.filter((x) => c.pyres >= x.from).pop();
-    const done = c.lit === round;
-    return `<section class="feature">
-        <h2>Wyrdpyres on the battlefield</h2>
-        ${counter("pyres", c.pyres, MAX_COUNT, "Wyrdpyre")}
-        <div class="always"><span class="tag">Immolation of the Realms</span>
-          ${band
-            ? `${card({ name: `${band.name} Wyrdpyres`, effect: band.effect }, { src: "Start of battle round" })}
-              <button class="${done ? "" : "primary"}" data-action="lit" aria-pressed="${done}">${done ? `Done for battle round ${round}` : "Resolve it at the start of the battle round"}</button>`
-            : '<p class="hint status">Nothing happens until there is a Wyrdpyre.</p>'}</div>
-      </section>`;
-  }
-
   const WIDGETS = {
     schemes: { fresh: () => ({ fate: 0 }), panel: schemesPanel },
-    oracles: { fresh: () => Object.assign({ ninefold: 0, blessed: false }, freshDice()), panel: oraclesPanel },
-    pyres: { fresh: () => ({ pyres: 0, lit: 0 }), panel: pyresPanel }
+    oracles: { fresh: () => Object.assign({ ninefold: 0, blessed: false }, freshDice()), panel: oraclesPanel }
   };
 
   T.start({
@@ -499,13 +480,6 @@
       },
       "blessed-end"(c) {
         c.blessed = false;
-      },
-      pyres(c, el) {
-        c.pyres = clamp(c.pyres + Number(el.dataset.value), 0, MAX_COUNT);
-      },
-      lit(c) {
-        const round = T.roundOf(c.turn);
-        c.lit = c.lit === round ? 0 : round;
       }
     }, diceActions),
     modes: [battletome, spearheadMode("warflock", "tw"), spearheadMode("fluxblade", "fb")]

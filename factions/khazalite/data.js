@@ -27,7 +27,6 @@
       { name: GHB, covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
       { name: "Battletome: Kharadron Overlords", covers: "Warscrolls for the Kharadron half of the Throngankor Alliance", where: "Printed book", for: ["throngankor"] },
       { name: "Army of Renown: Lofnir Drothkeepers", covers: "The Lofnir Drothkeepers", where: "Free download from Warhammer Community", download: true, for: ["lofnir"] },
-      { name: "White Dwarf 506", covers: "The Duardin Ascendant", where: "Magazine, November 2024", for: ["ascendant"] },
       { name: "Spearhead: Khazalite Holds", covers: "Drakkblud's Clanguard and Magmic Fyrd Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["clanguard", "magmic"] },
       { name: "Spearhead: Saga Axeband", covers: "The older Fyreslayers Spearhead", for: ["axeband"] }
     ],
@@ -314,24 +313,6 @@
           { id: "infernoth", name: "Summon Molten Infernoth", kind: "other", source: "Prayer, chanting value 6, summon", timing: HERO_PHASE, effect: INFERNOTH },
           { id: "raised", name: "Raised Around Beasts", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Friendly non-MONSTER units' melee weapons have Anti-MONSTER (+1 Rend) while they are wholly within 9\" of this HERO." },
           { id: "mastery", name: "Mastery over Monsters", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "While the bearer is contesting an objective, enemy MONSTERS contesting it each have a maximum control score of 2." }
-        ]
-      },
-      {
-        id: "ascendant",
-        name: "The Duardin Ascendant",
-        short: "Duardin Ascendant",
-        requirement: "Grombrindal as your general, and any ORDER DUARDIN units. No Regiments of Renown, manifestations or faction terrain.",
-        widget: "none",
-        abilities: [
-          { id: "duardrazhal", name: "Duardrazhal", kind: "passive", timing: "Passive", effect: "Friendly DUARDIN ASCENDANT units are unified while wholly within 12\" of at least 1 KHAZALITE HOLDS, 1 KHARADRON OVERLORDS and 1 CITIES OF SIGMAR DUARDIN unit.", updates: [{ page: 33 }] },
-          { id: "intended", name: "As the Ancestors Intended!", kind: "turn", timing: HERO_PHASE, effect: "Pick a friendly unified PRIEST. Add 1 to their chanting rolls for the rest of the turn." },
-          { id: "shot", name: "Pah! Now This Is a Shot...", kind: "turn", timing: "Your shooting phase", effect: "Pick a friendly unified INFANTRY unit. Its ranged weapons have +1 Attacks for the rest of the turn." },
-          { id: "kinfolk", name: "As One, Kinfolk!", kind: "turn", timing: "Your charge phase", effect: "Pick up to 3 friendly unified INFANTRY units. For the rest of the turn, roll 1 more dice for their charge rolls (to a maximum of 3)." },
-          { id: "khazuk", name: "Settle Every Grudge! Khazuk!", kind: "turn", timing: "Any combat phase", effect: "Pick a friendly unified INFANTRY unit. Its melee weapons have +1 Attacks for the rest of the turn." },
-          { id: "whitedwarf", name: "Spirit of the White Dwarf", kind: "other", source: "Prayer, chanting value 4, unlimited", timing: HERO_PHASE, effect: "Pick a visible friendly DUARDIN ASCENDANT unit within 18\" of the chanter, or 2 on an 8+. They are unified until the start of your next turn." },
-          { id: "oath", name: "Oath of Restoration", kind: "other", source: "Prayer, chanting value 4", timing: HERO_PHASE, effect: "Pick a visible objective within 18\" of the chanter that 2 or more friendly unified units are contesting. Until the start of your next turn, friendly DUARDIN ASCENDANT units with any models contesting it have WARD (6+), or WARD (5+) if the chanting roll was 7+." },
-          { id: "tireless", name: "Tireless Purpose", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Friendly DUARDIN ASCENDANT INFANTRY units wholly within 12\" of this HERO can move 2\" further each time they use Normal Move." },
-          { id: "hearthbanner", name: "Valayan Hearth-banner", kind: "battle", optional: true, source: "Artefact", timing: HERO_PHASE, effect: "Heal D3 on each friendly unified DUARDIN ASCENDANT unit on the battlefield." }
         ]
       }
     ],

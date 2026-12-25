@@ -183,7 +183,7 @@
     ],
 
     // Units that can be picked for Growing Hysteria, besides Blessed Tetaxi.
-    envoys: ["Hunters of Huanchi", "Raptadon Chargers", "Raptadon Hunters", "Ripperdactyl Chief", "Ripperdactyl Riders", "Skink Oracle on Troglodon", "Skink Starpriest", "Skink Starseer", "Skinks", "Spawn of Chotec", "Stegadon Chief", "Terradon Chief", "Terradon Riders", "The Starblood Stalkers", "Another SKINK unit"],
+    envoys: ["Hunters of Huanchi", "Raptadon Chargers", "Raptadon Hunters", "Ripperdactyl Chief", "Ripperdactyl Riders", "Skink Oracle on Troglodon", "Skink Starpriest", "Skink Starseer", "Skinks", "Spawn of Chotec", "Stegadon Chief", "Terradon Chief", "Terradon Riders", "Another SKINK unit"],
 
     // The star maps for Stellar Conjunction. Each node is [x, y] in quarters
     // of the long and short edges, from the top left, and `lines` joins them.

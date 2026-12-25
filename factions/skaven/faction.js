@@ -261,6 +261,10 @@
       formation: (prev && prev.formation) || "",
       opb: T.freshOnce(prev)
     }),
+    // An old save can list units that are no longer in DATA.
+    upgrade(c) {
+      c.units = c.units.filter((u) => UNITS[u.name]);
+    },
     turnLabel: (c) => T.turnLabel(c.deploy ? 0 : c.turn),
     render(c) {
       const once = onceItems(c);

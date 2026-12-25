@@ -774,7 +774,7 @@
       </div>${army
         ? `<label class="army-pick">Army of Renown
             <select data-action="army-pick">${armyList
-              .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}${a.legends ? " (Legends)" : ""}</option>`)
+              .map((a) => `<option value="${esc(a.id)}"${a.id === state.mode ? " selected" : ""}>${esc(a.name)}</option>`)
               .join("")}</select>
           </label>`
         : picker}${army ? renderArmy(ARMIES[state.mode], current(), config) : MODES[state.mode].render(current())}${sourceLine(sourcesFor(state.mode))}`;
