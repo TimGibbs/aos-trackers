@@ -1,0 +1,35 @@
+/* Khazalite Holds: cold stone and iron, lit by forge gold. */
+:root {
+  --bg: #0f1217;
+  --panel: #191e26;
+  --panel-2: #242b36;
+  --border: #475263;
+  --text: #f1f0ea;
+  --muted: #b2b9c4;
+  --accent: #f0b84a;
+  --on-accent: #1d1405;
+  --strong: #8a3b1c;
+  --strong-bright: #e07b45;
+  --feature: #222834;
+  --selected: #3d331c;
+}
+
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+.stack-head { margin: 14px 0 4px; }
+
+/* Units and their grudge marks */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0 6px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit p { flex: 1 0 100%; margin: 0; font-size: 0.85rem; color: var(--accent); }
+.unit.marked { border-left-color: var(--accent); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit button { min-height: 40px; }
+.unit .active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.marks { display: inline-flex; align-items: center; gap: 4px; }
+.marks button { min-width: 40px; margin-top: 0; }
+.marks b { min-width: 2ch; text-align: center; font-size: 1.25rem; color: var(--muted); }
+.marked .marks b { color: var(--accent); }
+.end { margin: 6px 0 0; padding-left: 20px; }
+.unit p.note { color: var(--muted); }
