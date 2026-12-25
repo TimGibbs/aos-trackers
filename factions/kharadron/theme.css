@@ -1,0 +1,36 @@
+/* Kharadron Overlords: brass fittings against a deep sky blue. */
+:root {
+  --bg: #0d1418;
+  --panel: #152026;
+  --panel-2: #1f2e36;
+  --border: #41565f;
+  --text: #eef3f3;
+  --muted: #a3b5ba;
+  --accent: #e9b658;
+  --on-accent: #1d1505;
+  --strong: #1f6a7c;
+  --strong-bright: #4fa6bb;
+  --feature: #18303a;
+  --selected: #3a3320;
+}
+
+.stack { display: grid; gap: 8px; margin-top: 10px; }
+
+/* Units and Auto-Endrins: in the clouds, transported or gone */
+.units { margin: 10px 0; border-bottom: 1px solid var(--border); }
+.unit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 5px 0 5px 8px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.unit strong { flex: 1 1 130px; min-width: 0; font-size: 0.95rem; line-height: 1.2; }
+.unit strong small { display: block; color: var(--muted); font-weight: normal; }
+.unit.ship { border-left-color: var(--strong-bright); }
+.unit.on { border-left-color: var(--accent); }
+.unit.on strong small { color: var(--accent); }
+.unit.dead { border-left-color: var(--border); }
+.unit.dead strong { color: var(--muted); text-decoration: line-through; }
+.unit.dead strong small { color: var(--muted); }
+.unit button { min-height: 40px; }
+.unit .active, .toggle.active { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+
+/* Damage points and the indebted unit */
+.counter { display: inline-flex; align-items: center; gap: 8px; }
+.counter button { min-width: 44px; margin-top: 0; }
+.count-value { min-width: 2ch; text-align: center; font-size: 1.6rem; font-weight: bold; color: var(--accent); }
