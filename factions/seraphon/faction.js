@@ -510,6 +510,10 @@
     rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown uses its own faction rules instead of the Seraphon ones, so the Great Plan, and the battletome's asterisms, formations, enhancements and lores don't apply.",
     freshArmy: (army, prev) => WIDGETS[army.widget].fresh(prev),
+    // An old save can list units that are no longer in DATA.
+    upgradeArmy: (army, c) => {
+      if (c.units) c.units = c.units.filter((u) => u.name === TETAXI || DATA.envoys.includes(u.name));
+    },
     armyPanel: (army, c) => WIDGETS[army.widget].panel(army, c),
     armyActions: {
       "unit-add"(c, el) {

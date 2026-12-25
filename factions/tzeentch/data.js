@@ -18,7 +18,6 @@
       { name: SOA, covers: "The Tome of Scorched Insight, Five Verses of Volarian and Searing Eye artefacts, and the Visions of Fate", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
       { name: "Scourge of Ghyran: Disciples of Tzeentch", covers: "Masters of Fate and Spellweaver Coven battle formations, and the Esoteric Treasures artefacts", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
       { name: GHB, covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
-      { name: "White Dwarf 514", covers: "The Pyrofane Cult", where: "Magazine, July 2025", for: ["pyrofane"] },
       { name: "Spearhead: Tzaangor Warflock", covers: "Tzaangor Warflock Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["warflock"] },
       { name: "Spearhead: Fluxblade Coven", covers: "Fluxblade Coven Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["fluxblade"] }
     ],
@@ -212,35 +211,6 @@
           { id: "shifting", name: "Shifting Manifestations", kind: "other", source: "Spell, casting value 6, summon", timing: "Your hero phase", effect: SHIFTING, updates: [{ page: 42 }] },
           { id: "nexus", name: "Nexus of Fate", kind: "turn", optional: true, source: "Heroic trait", timing: "Your hero phase", effect: "Roll a dice and add it to your destiny dice. If you already have 9, it must replace one of them." },
           { id: "leystone", name: "Corrupted Leystone", kind: "turn", optional: true, source: "Artefact", timing: "Your movement phase", effect: "If the bearer is contesting an objective, set them up again contesting an objective and more than 7\" from all enemy units." }
-        ]
-      },
-      {
-        id: "pyrofane",
-        name: "Pyrofane Cult",
-        short: "Pyrofane",
-        requirement: "ARCANITE units only, but no WARFLOCK units, plus up to 1 Gaunt Summoner (on foot or Disc). No Regiments of Renown.",
-        widget: "pyres",
-        // Immolation of the Realms, by the number of WYRDPYRES on the
-        // battlefield. `from` is the lowest number.
-        immolation: [
-          { from: 1, name: "1-2", effect: "Inflict 1 mortal damage on each unit within 3\" of a WYRDPYRE. Friendly units that took any have +2\" Move this battle round." },
-          { from: 3, name: "3-4", effect: "Inflict D3 mortal damage on each unit within 3\" of a WYRDPYRE. Friendly units that took any add 1 to wound rolls for combat attacks this battle round." },
-          { from: 5, name: "5-6", effect: "Inflict D3 mortal damage on each unit within 6\" of a WYRDPYRE. Friendly units that took any have +1 Attacks on melee weapons this battle round." },
-          { from: 7, name: "7-8", effect: "Inflict D3 mortal damage on each unit within 6\" of a WYRDPYRE. Friendly units that took any have +2\" Move, +1 to wound rolls for combat attacks and +1 Attacks on melee weapons this battle round." },
-          { from: 9, name: "9+", effect: "Inflict D3+3 mortal damage on each unit within 6\" of a WYRDPYRE. Then pick a WYRDPYRE that is not faction terrain. Starting with the active player, each player sets up their models on it again within 3\" of it but not on it, in combat if they like. Models that can't be set up are slain. Then remove the terrain feature." }
-        ],
-        abilities: [
-          { id: "barrage", name: "Wyrdflame Barrage", kind: "passive", timing: "Passive", effect: "Friendly weapons with the Wyrdflame ability can also shoot visible terrain features in range. If they aren't faction terrain, treat them as having Save 5+ and infinite Health. After the shooting, if any damage was allocated to the terrain feature, roll a dice. If the roll is no higher than the damage allocated to it this phase, it is a WYRDPYRE for the rest of the battle." },
-          { id: "instigator", name: "Hidden Instigator", kind: "other", timing: "Deployment phase", effect: "Set up a friendly WIZARD in reserve, hidden among cultists. They aren't destroyed at the start of battle round 4." },
-          { id: "revealed", name: "Deception Revealed", kind: "other", timing: "Any hero phase", effect: "Pick a PYROFANE WIZARD hidden among cultists, and a friendly PYROFANE INFANTRY unit with 3 or more models. Set up the WIZARD within the unit's combat range, in combat if you like. Magical Intervention costs them no command points this phase." },
-          { id: "rally", name: "Rally the Warclans", kind: "turn", timing: "End of any turn", effect: "Pick an objective contested by a friendly Kairic Acolytes unit. It is a WYRDPYRE for the rest of the battle." },
-          { id: "immolation", name: "Immolation of the Realms", kind: "other", timing: "Once per battle round, start of battle round", effect: "You must use this if there are any WYRDPYRES on the battlefield. They damage the units near them, and friendly units that took any of the damage get a bonus. The more WYRDPYRES there are, the stronger it is." },
-          { id: "flaming", name: "Flaming Weapon", kind: "other", source: "Spell, casting value 4, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly PYROFANE HERO wholly within 12\" of the caster. Add 1 to the Damage of their melee weapons until the start of your next turn." },
-          { id: "leader", name: "Summon Cult Leader", kind: "other", source: "Spell, casting value 8", timing: "Your hero phase", effect: "Pick a friendly WIZARD that has been destroyed. Set up an identical replacement in reserve, hidden among cultists." },
-          { id: "anguish", name: "Burning Anguish", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of the caster that was damaged by Immolation of the Realms this battle round. It can't use commands for the rest of the battle round." },
-          { id: "sigil", name: "Summon Burning Sigil of Tzeentch", kind: "other", source: "Spell, casting value 7, summon", timing: "Your hero phase", effect: "Set it up wholly within 12\" of the caster and visible to them." },
-          { id: "aegis", name: "Wyrdflame Aegis", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "This HERO can ignore the damage from Immolation of the Realms and still get its bonus." },
-          { id: "conduit", name: "Pyroflux Conduit", kind: "turn", optional: true, source: "Artefact", timing: "Your movement phase", effect: "If the bearer is within 3\" of a WYRDPYRE terrain feature, set them up again wholly within 9\" of a WYRDPYRE terrain feature and more than 9\" from all enemy units. You can also pick a friendly PYROFANE unit wholly within 12\" of them first, and set it up wholly within 9\" of them and more than 9\" from all enemy units." }
         ]
       }
     ],

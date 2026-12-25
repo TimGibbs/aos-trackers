@@ -6,7 +6,6 @@
 
   const SOA = "Scourge of Aqshy: Ossiarch Bonereapers";
   const GHB = "General's Handbook 2026-27";
-  const WD = "White Dwarf 506";
   const setUp = (name) => `If you don't have a ${name} on the battlefield, set one up wholly within 12" of the caster, visible to them and more than 9" from all enemy units.`;
 
   // HEROES and the number after their RELENTLESS DISCIPLINE keyword. `hurt` is
@@ -31,7 +30,6 @@
       { name: SOA, covers: "The Banner of Old Ossia, Scarabaean Cloak and Soulweb Gem artefacts, and the Mortisan Refinements", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
       { name: "Scourge of Ghyran: Ossiarch Bonereapers", covers: "Tithe Guards and Hekatos Drillmasters battle formations, and the Lore of Necrotheurgy", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
       { name: GHB, covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
-      { name: WD, covers: "The Petrifex Elite", where: "Magazine, November 2024. Now Warhammer Legends", for: ["petrifex"] },
       { name: "Spearhead: Ossiarch Bonereapers – Kavalos Vanguard", covers: "Kavalos Vanguard Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["vanguard"] },
       { name: "Spearhead: Ossiarch Bonereapers – Mortisan Elite", covers: "Mortisan Elite Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["mortisan"] },
       { name: "Spearhead: Fire and Jade", covers: "Tithe-Reaper Echelon Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["echelon"] }
@@ -70,10 +68,6 @@
       { name: "Vokmortian", value: 2 },
       { name: "Scourge of Aqshy Vokmortian", value: 2, rules: [
         { id: "h-tithe", name: "Master of the Bone-tithe", gain: 4, once: true, timing: "Your hero phase", effect: "Your opponent picks whether to pay the tithe. If they deny it, one of the effects you can pick is to gain 4 relentless discipline points." }
-      ] },
-      { name: "Kainan's Reapers", value: 2 },
-      { name: "Thanatek's Tithe", value: 2, rules: [
-        { id: "h-truebone", name: "Truebone Mastery", gain: 1, timing: "Your hero phase", effect: "Spend any number of this unit's portions of truebone. For each, one of the effects you can pick is to gain 1 relentless discipline point." }
       ] }
     ],
 
@@ -207,24 +201,6 @@
           { id: "horror", name: "Summon Horror of the Necropolis", kind: "other", source: "Spell, casting value 6, summon, unlimited", timing: "Your hero phase", effect: "Pick a Soulstealer Carrion, Bone-tithe Shrieker or Nightmare Predator you don't have on the battlefield. Set it up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
           { id: "enervation", name: "Aura of Enervation", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Subtract 1 from wound rolls for shooting attacks that target friendly NULL MYRIAD units while they are wholly within 12\" of this HERO." },
           { id: "cartouche", name: "Gothizzar Cartouche", kind: "turn", optional: true, source: "Artefact", timing: "Your combat phase", effect: "Pick a visible enemy unit within 12\" of the bearer and roll a dice. On a 3+, add 1 to hit rolls for friendly NULL MYRIAD units' combat attacks that target it for the rest of the turn." }
-        ]
-      },
-      {
-        id: "petrifex",
-        name: "Petrifex Elite (Warhammer Legends)",
-        short: "Petrifex Elite",
-        requirement: "Up to 1 Grand Necromystic, who must be your general, and Mortisan Ossifectors, Mortisan Soulmasons, Gothizzar Harvesters, Immortis Guard, Necropolis Stalkers, Morghast Harbingers and Mortek Crawlers. No Regiments of Renown or faction terrain.",
-        abilities: [
-          { id: "petrified", name: "Constructs of Petrified Bone", kind: "passive", timing: "Passive", effect: "Ignore the first damage point allocated to each friendly PETRIFEX ELITE unit in each phase." },
-          { id: "onslaught", name: "Relentless Onslaught", kind: "battle", timing: "End of any turn", effect: "Pick a friendly non-HERO INFANTRY unit that has been destroyed and roll a dice. If the roll is lower than the number of models it had, set up a replacement with half of them (rounding up) in friendly territory, wholly within 6\" of a battlefield edge and more than 9\" from all enemy units." },
-          { id: "shattering", name: "Shattering Strike", kind: "other", timing: "Any combat phase, 1 command point", effect: "Pick a friendly PETRIFEX ELITE unit that charged this turn. It can use 2 FIGHT abilities this phase, but has STRIKE-LAST for the rest of the turn after the first." },
-          { id: "ceaseless", name: "Ceaseless Advance", kind: "turn", timing: "Your movement phase", effect: "Pick a friendly PETRIFEX ELITE unit in combat. For the rest of the turn, it suffers no mortal damage from RETREAT abilities, but must end a retreat closer to enemy territory or in it." },
-          { id: "diamond", name: "Hard as Diamond", kind: "other", source: "Spell, casting value 7, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly unit wholly within 12\" of the caster. Subtract 1 from wound rolls for attacks that target it until the start of your next turn." },
-          { id: "grasp", name: "Skeletal Grasp", kind: "other", source: "Spell, casting value 8", timing: "Your hero phase", effect: "Pick a visible enemy unit within 12\" of the caster. Until the start of your next turn, halve its Move and roll 1 fewer dice for its charge rolls (to a minimum of 1)." },
-          { id: "tremors", name: "Tremors from the Entombed", kind: "other", source: "Spell, casting value 7", timing: "Your hero phase", effect: "Pick a terrain feature within 12\" of the caster. Roll a D3 for each unit within 3\" of it, yours and theirs. On a 2+, inflict that much mortal damage on the unit. If it is faction terrain, inflict 2D6 mortal damage on it instead, and only roll for the units if that destroys it." },
-          { id: "predator", name: "Summon Nightmare Predator", kind: "other", source: "Spell, casting value 6, summon", timing: "Your hero phase", effect: "Set up a Nightmare Predator wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units." },
-          { id: "plunderer", name: "Plunderer of Parts", kind: "turn", optional: true, source: "Heroic trait", timing: "End of any turn", effect: "If this HERO's combat attacks slew any enemy models this turn, roll a D3. On a 2+, heal that much on them." },
-          { id: "fang", name: "Titan's Fang", kind: "battle", optional: true, source: "Artefact", timing: "Any combat phase", effect: "Inflict D3 mortal damage on each enemy unit in combat with the bearer." }
         ]
       }
     ],

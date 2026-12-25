@@ -21,7 +21,6 @@
       { name: "Scourge of Ghyran: Kharadron Overlords", covers: "The Spell in a Bottle, Combat Rig and Emberstone Flare artefacts, and three Great Endrinworks", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
       { name: GHB, covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
       { name: "Rules of Renown: Armies of Renown", covers: "Grundstok Expeditionary Force", where: "Free download from Warhammer Community", download: true, for: ["expeditionary"] },
-      { name: "White Dwarf 506", covers: "The Duardin Ascendant", where: "Magazine, November 2024. Grombrindal, who must lead this army, is now in Warhammer Legends", for: ["ascendant"] },
       { name: "Spearhead: Kharadron Overlords – Skyhammer Task Force", covers: "Skyhammer Task Force Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["skyhammer"] },
       { name: "Spearhead: Kharadron Overlords – Grundstok Trailblazers", covers: "Grundstok Trailblazers Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["trailblazers"] }
     ],
@@ -204,24 +203,6 @@
           { id: "flanking", name: "Flanking Fire", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Add 1 to hit rolls for shooting attacks by friendly MAGNATE'S CREW SKYVESSELS that target an enemy unit in combat with this HERO." },
           { id: "aerodynamism", name: "Aerodynamism", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "If the bearer moved this turn, subtract 1 from hit rolls for attacks that target them for the rest of the turn." },
           { id: "occasions", name: "Guns for All Occasions", kind: "turn", optional: true, source: "Artefact", timing: "End of your turn", effect: "Pick an enemy unit in combat with the bearer. Inflict D3 mortal damage on it." }
-        ]
-      },
-      {
-        id: "ascendant",
-        name: "The Duardin Ascendant",
-        short: "Duardin Ascendant",
-        legends: true,
-        requirement: "Grombrindal, who must be your general, and any ORDER DUARDIN units. No Regiments of Renown, MANIFESTATIONS or faction terrain.",
-        abilities: [
-          { id: "duardrazhal", name: "Duardrazhal", kind: "passive", timing: "Passive", effect: "Friendly DUARDIN ASCENDANT units are unified while wholly within 12\" of at least 1 KHAZALITE HOLDS unit, 1 KHARADRON OVERLORDS unit and 1 CITIES OF SIGMAR DUARDIN unit." },
-          { id: "ancestors", name: "As the Ancestors Intended!", kind: "turn", timing: "Your hero phase", effect: "Pick a friendly unified PRIEST. Add 1 to their chanting rolls for the rest of the turn." },
-          { id: "shot", name: "Pah! Now This Is a Shot...", kind: "turn", timing: "Your shooting phase", effect: "Pick a friendly unified INFANTRY unit. Its ranged weapons have +1 Attacks for the rest of the turn." },
-          { id: "kinfolk", name: "As One, Kinfolk!", kind: "turn", timing: "Your charge phase", effect: "Pick up to 3 friendly unified INFANTRY units. For the rest of the turn, roll 1 more dice for their charge rolls, to a maximum of 3." },
-          { id: "khazuk", name: "Settle Every Grudge! Khazuk!", kind: "turn", timing: "Any combat phase", effect: "Pick a friendly unified INFANTRY unit. Its melee weapons have +1 Attacks for the rest of the turn." },
-          { id: "spirit", name: "Spirit of the White Dwarf", kind: "other", source: "Prayer, chanting value 4, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly DUARDIN ASCENDANT unit within 18\" of the chanter. It is unified until the start of your next turn. On an 8+, you can pick 2 units instead." },
-          { id: "oath", name: "Oath of Restoration", kind: "other", source: "Prayer, chanting value 4", timing: "Your hero phase", effect: "Pick a visible objective within 18\" of the chanter that 2 or more friendly unified units are contesting. Until the start of your next turn, friendly DUARDIN ASCENDANT units have WARD (6+) while contesting it, or WARD (5+) if the chanting roll was 7+." },
-          { id: "tireless", name: "Tireless Purpose", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "Each time a friendly DUARDIN ASCENDANT INFANTRY unit wholly within 12\" of this HERO uses Normal Move, it can move an extra 2\"." },
-          { id: "hearthbanner", name: "Valayan Hearth-banner", kind: "battle", optional: true, source: "Artefact", timing: "Your hero phase", effect: "Heal (D3) each friendly unified DUARDIN ASCENDANT unit on the battlefield." }
         ]
       }
     ],

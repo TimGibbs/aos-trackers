@@ -279,6 +279,10 @@
       formation: (prev && prev.formation) || "",
       opb: T.freshOnce(prev)
     }, freshDiscipline(prev)),
+    // An old save can list HEROES that are no longer in DATA.
+    upgrade(c) {
+      c.heroes = c.heroes.filter((h) => HEROES[h.name]);
+    },
     turnLabel: (c) => T.turnLabel(c.deploy ? 0 : c.turn),
     render(c) {
       const once = onceItems(c);

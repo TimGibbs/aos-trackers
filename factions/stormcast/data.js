@@ -16,7 +16,6 @@
 
     sources: [
       { name: "Battletome: Stormcast Eternals (2024)", covers: "Battle traits, battle formations, heroic traits, artefacts, lores, the Stormreach Portal, and the Heroes of the First-Forged and Ruination Brotherhood Armies of Renown", where: "Printed book", for: ["battletome", "first-forged", "ruination"] },
-      { name: "Battletome Supplement: Stormcast Eternals", covers: "The Sacrosanct Convocation battle formation (Legends)", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
       { name: "Scourge of Aqshy: Stormcast Eternals", covers: "The Pennant of Azyrite Majesty, Blade of the Six Smiths and Fractured Astral Jewel artefacts, and the Scars of War", where: "Free download from Warhammer Community", download: true, for: ["battletome"] },
       { name: "Scourge of Ghyran: Stormcast Eternals", covers: "The Stormforged Qualities heroic traits and Relics of Sigmaron artefacts", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
       { name: GHB, covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
@@ -65,8 +64,7 @@
       { id: "sentinels", name: "Sentinels of the Bleak Citadels", perTurn: true, ability: { id: "f-aura", name: "Ancient Aura", source: "Sentinels of the Bleak Citadels", timing: "Any hero phase", effect: AURA } },
       { id: "vanguard", name: "Vanguard Wing", perTurn: true, ability: { id: "f-manoeuvres", name: "Peerless Manoeuvres", source: "Vanguard Wing", timing: "Your movement phase", effect: "Pick a friendly VANGUARD CHAMBER unit that isn't in combat and hasn't used a MOVE ability this turn. Roll a dice. On a 3+, set it up again more than 9\" from all enemy units." } },
       { id: "thunderhead", name: "Thunderhead Host", ability: { id: "f-strikes", name: "Synchronised Strikes", source: "Thunderhead Host", timing: "Passive", effect: "Add 1 to hit rolls for combat attacks by friendly WARRIOR CHAMBER units while they are wholly within 12\" of a friendly non-HERO, non-BEAST STORMCAST ETERNALS unit that isn't WARRIOR CHAMBER." } },
-      { id: "echelon", name: "Lightning Echelon", perTurn: true, ability: { id: "f-oncoming", name: "Oncoming Storm", source: "Lightning Echelon", timing: "Any combat phase", effect: "Pick a friendly EXTREMIS CHAMBER unit that charged this turn and roll a dice. On a 3+, it has STRIKE-FIRST for the rest of the turn." } },
-      { id: "sacrosanct", name: "Sacrosanct Convocation", perTurn: true, ability: { id: "f-cycle", name: "Cycle of the Storm", source: "Sacrosanct Convocation (Legends)", timing: "End of your turn", effect: "Pick a friendly SACROSANCT CHAMBER unit that had models slain this turn. Return 1 slain model to it." } }
+      { id: "echelon", name: "Lightning Echelon", perTurn: true, ability: { id: "f-oncoming", name: "Oncoming Storm", source: "Lightning Echelon", timing: "Any combat phase", effect: "Pick a friendly EXTREMIS CHAMBER unit that charged this turn and roll a dice. On a 3+, it has STRIKE-FIRST for the rest of the turn." } }
     ],
 
     // ---------- Enhancements ----------
@@ -213,7 +211,7 @@
         id: "astral",
         name: "Astral Templars",
         short: "Astral Templars",
-        requirement: "Yndrasta, Hamilcar Bear-Eater (a Legends unit) and VANGUARD CHAMBER units, plus up to 1 other non-UNIQUE STORMCAST ETERNALS unit for each VANGUARD CHAMBER unit. No Regiments of Renown or faction terrain.",
+        requirement: "Yndrasta and VANGUARD CHAMBER units, plus up to 1 other non-UNIQUE STORMCAST ETERNALS unit for each VANGUARD CHAMBER unit. No Regiments of Renown or faction terrain.",
         widget: "prowess",
         abilities: [
           { id: "at-prowess", name: "Hunter's Prowess", kind: "passive", timing: "Passive", effect: "You gain 1 hunter's prowess point each time you declare an ATTACK ability for a friendly unit. Each time a friendly unit's combat attack scores a critical hit, you can spend 1 point to inflict 1 mortal damage on the target after the ATTACK ability is resolved." },

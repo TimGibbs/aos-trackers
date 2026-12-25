@@ -659,8 +659,7 @@
     grudges: {
       fresh: (prev) => ({ units: keepUnits(prev) }),
       panel: (army, c) => armyUnits(c, DATA.units.filter((u) => u.lofnir), { top: '<p class="hint">When a MONSTER is slain, tap + on each unit within 6" of it.</p>' })
-    },
-    none: { fresh: () => ({}), panel: () => "" }
+    }
   };
 
   T.start({

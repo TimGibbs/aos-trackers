@@ -613,6 +613,10 @@
     rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown uses its own faction rules instead of the Soulblight Gravelords ones, so Deathly Invocation, The Unquiet Dead, The Hunger, and the battletome's formations, enhancements and lores don't apply.",
     freshArmy: (army, prev) => WIDGETS[army.widget].fresh(army, prev),
+    // An old save can list units that are no longer in DATA.
+    upgradeArmy: (army, c) => {
+      c.units = c.units.filter((u) => UNITS[u.name]);
+    },
     armyPanel: (army, c) => WIDGETS[army.widget].panel(army, c),
     armyActions,
     modes: [battletome, spearheadMode("bloodcrave", "bh"), spearheadMode("tombhost", "th")]
