@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#1b1b1f"/>
-  <g transform="translate(25.8 36.7) rotate(40) scale(1.15)">
-    <path fill="#8f6d34" d="M-2.8 -4h5.6v23h-5.6z"/>
-    <path fill="#d0b060" d="M-4.5 18h9v3l-4.5 4l-4.5 -4z"/>
-    <path fill="#d0b060" d="M-8 -17h16v12h-16z"/>
-    <path fill="#f0dca0" d="M-8 -18l-6 -3.5h-3v21h3l6 -3.5zM8 -18l6 -3.5h3v21h-3l-6 -3.5z"/>
-    <path fill="#b0302a" d="M0 -18l7 7l-7 7l-7 -7z"/>
+  <g transform="translate(0 0) scale(1)">
+    <path fill="#efdcaa" d="M12 10h40v44h-40z"/>
+    <path fill="#d0b060" d="M9 5h46v7h-46zM9 52h46v7h-46z"/>
+    <path fill="#8f6d34" d="M5 6h4v5h-4zM55 6h4v5h-4zM5 53h4v5h-4zM55 53h4v5h-4z"/>
+    <path fill="none" stroke="#b0302a" stroke-width="3.4" d="M16 20l3.5 3.5l6.5 -7.5"/>
+    <path fill="#3a2f22" d="M30 18.0h17v4h-17z"/>
+    <path fill="none" stroke="#b0302a" stroke-width="3.4" d="M16 32l3.5 3.5l6.5 -7.5"/>
+    <path fill="#3a2f22" d="M30 30.0h13v4h-13z"/>
+    <path fill="none" stroke="#8f6d34" stroke-width="2.4" d="M17.2 40.2h7.6v7.6h-7.6z"/>
+    <path fill="#8f6d34" d="M30 42.0h17v4h-17z"/>
   </g>
 </svg>
