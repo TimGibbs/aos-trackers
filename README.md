@@ -9,6 +9,7 @@ Static web pages that track faction mechanics for Warhammer Age of Sigmar 4th ed
 | `index.html` | Faction picker |
 | `core/picker.js` | Shows pinned trackers again at the top of the faction picker, above the grand alliances. Pins are saved by folder name, so don't rename a released faction folder. |
 | `core/` | Shared logic and styles. A change here reaches every faction. |
+| `core/icons/` | The site icon. `icon.svg` is for browser tabs and `home-screen.svg` for phone home screens. If you change one, export its PNG again: `icon-32.png` or `home-screen-180.png`. |
 | `factions/<name>/data.js` | Rules data, paraphrased |
 | `factions/<name>/faction.js` | The faction's own mechanic |
 | `factions/<name>/theme.css` | The faction's colours |

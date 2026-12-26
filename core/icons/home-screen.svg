@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1b1b1f"/>
+  <!-- Five battle rounds, three played -->
+  <g fill="none" stroke-width="4">
+    <path d="M35.70 7.27A25 25 0 0 1 54.37 20.85" stroke="#d0b060"/>
+    <path d="M56.66 27.87A25 25 0 0 1 49.52 49.83" stroke="#d0b060"/>
+    <path d="M43.54 54.18A25 25 0 0 1 20.46 54.18" stroke="#d0b060"/>
+    <path d="M14.48 49.83A25 25 0 0 1 7.34 27.87" stroke="#4b4538"/>
+    <path d="M9.63 20.85A25 25 0 0 1 28.30 7.27" stroke="#4b4538"/>
+  </g>
+  <g transform="translate(28.2 34.9) rotate(40) scale(0.7)">
+    <path fill="#8f6d34" d="M-2.8 -4h5.6v23h-5.6z"/>
+    <path fill="#d0b060" d="M-4.5 18h9v3l-4.5 4l-4.5 -4z"/>
+    <path fill="#d0b060" d="M-8 -17h16v12h-16z"/>
+    <path fill="#f0dca0" d="M-8 -18l-6 -3.5h-3v21h3l6 -3.5zM8 -18l6 -3.5h3v21h-3l-6 -3.5z"/>
+    <path fill="#b0302a" d="M0 -18l7 7l-7 7l-7 -7z"/>
+  </g>
+</svg>
