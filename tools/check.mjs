@@ -18,6 +18,19 @@ const fail = (f, msg) => {
 let seed = 1;
 const random = () => ((seed = (seed * 48271) % 2147483647) / 2147483647);
 
+// Every page has the site icon, and its files exist.
+for (const page of ["index.html", ...factions.map((f) => `factions/${f}/index.html`)]) {
+  const doc = new JSDOM(readFileSync(page, "utf8"), { url: `https://example.test/${page}` }).window.document;
+  for (const rel of ["icon", "apple-touch-icon"]) {
+    const links = [...doc.querySelectorAll(`link[rel="${rel}"]`)];
+    if (!links.length) fail(page, `no ${rel} link`);
+    for (const l of links) {
+      const path = new URL(l.href).pathname.slice(1);
+      if (!existsSync(path)) fail(page, `missing file ${path}`);
+    }
+  }
+}
+
 for (const f of factions) {
   const dir = `factions/${f}/`;
   if (f !== "_template" && !picker.includes(`${dir}index.html`)) fail(f, "not linked from index.html");
