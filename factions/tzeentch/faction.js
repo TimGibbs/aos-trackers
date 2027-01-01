@@ -413,12 +413,6 @@
 
   // ---------- Armies of Renown ----------
 
-  // One of the army's options is ticked and its holder is alive.
-  const has = (army, c, id) => {
-    const x = T.held(army.abilities.filter((a) => a.id === id))[0];
-    return !!c.opb.enabled[id] && !T.silenced(x, c);
-  };
-
   // Change-cult Uprising: c.fate is the fate points.
   function schemesPanel(army, c) {
     if (!c.turn) return "";
@@ -431,7 +425,7 @@
         <h2>Fate points</h2>
         <p class="hint">Gain 1 each time the target of Puppet on a String uses a CORE ability that turn, or the holder of the Spell-eater Pendant unbinds a spell or banishes an enemy MANIFESTATION. There is no other way to gain them.</p>
         ${counter("fate", c.fate, MAX_COUNT, "fate point")}
-        <div class="stack">${army.schemes.filter((x) => !x.needs || has(army, c, x.needs)).map(scheme).join("")}</div>
+        <div class="stack">${army.schemes.map(scheme).join("")}</div>
       </section>`;
   }
 

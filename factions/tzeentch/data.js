@@ -91,7 +91,7 @@
         name: "Heroic traits and artefacts",
         hint: "HEROES only.",
         items: [
-          { id: "summoner", kind: "turn", name: "Silver Summoner", source: "Heroic trait", timing: "Your movement phase, 1 fate point", effect: "Pick a friendly non-WARFLOCK ARCANITE unit that has been destroyed. Set up a replacement with half its models (rounding up) wholly within 12\" of a friendly Argent Shard that this HERO can see, and more than 9\" from all enemy units." },
+          { id: "summoner", kind: "turn", name: "Silver Summoner", source: "Heroic trait", timing: "Your movement phase, 1 command point", effect: "Pick a friendly non-WARFLOCK ARCANITE unit that has been destroyed. Set up a replacement with half its models (rounding up) wholly within 12\" of a friendly Argent Shard that this HERO can see, and more than 9\" from all enemy units." },
           { id: "illusionist", kind: "turn", name: "Grand Illusionist", source: "Heroic trait", timing: "Any hero phase", effect: "If this HERO was set up this turn, they can move D3\", but not through or into enemy combat ranges." },
           { id: "devolving", kind: "turn", name: "Devolving Aura", source: "Heroic trait", timing: "Any hero phase", effect: "Pick a visible enemy unit within 12\" and roll a dice, adding 1 if it was allocated any damage this phase. On a 3+, its control score can't be higher than 1 until the start of your next turn." },
           { id: "slicer", kind: "turn", name: "Fate Slicer", source: "Artefact", timing: "End of any turn", effect: "Gain 1 fate point if the bearer slew any models this turn." },
@@ -179,12 +179,10 @@
         short: "Change-cult",
         requirement: "ARCANITE units only, but no WARFLOCK units. No Regiments of Renown.",
         widget: "schemes",
-        // Paid for with 1 fate point. Those with `needs` are only there while
-        // that option is ticked and its holder is alive.
+        // Paid for with 1 fate point.
         schemes: [
           { id: "overtaken", name: "Overtaken by Events", timing: "Any hero phase", effect: "Pick an enemy unit within 24\" of a friendly CHANGE-CULT HERO and visible to them. It can't use commands for the rest of the turn." },
-          { id: "discord", name: "Seeds of Discord", timing: "End of any turn", effect: "Pick an enemy model within 24\" of a friendly CHANGE-CULT HERO and visible to them, then another enemy unit within that model's combat range. The model attacks that unit with one of its melee weapons, which you pick." },
-          { id: "call-anarchy", needs: "anarchy", name: "Call of Anarchy", timing: "Your movement phase", effect: "Bring back a unit within 3\" of a terrain feature." }
+          { id: "discord", name: "Seeds of Discord", timing: "End of any turn", effect: "Pick an enemy model within 24\" of a friendly CHANGE-CULT HERO and visible to them, then another enemy unit within that model's combat range. The model attacks that unit with one of its melee weapons, which you pick." }
         ],
         abilities: [
           { id: "simulacrum", name: "Silver Simulacrum", kind: "battle", timing: "Deployment phase", effect: SIMULACRUM },
@@ -194,7 +192,7 @@
           { id: "discord", name: "Seeds of Discord", kind: "other", timing: "Once per turn, end of any turn, 1 fate point", effect: "Pick an enemy model within 24\" of a friendly CHANGE-CULT HERO and visible to them, then another enemy unit within that model's combat range. The model attacks that unit with one of its melee weapons, which you pick." },
           { id: "strength", name: "Eldritch Strength", kind: "other", source: "Spell, casting value 6, unlimited", timing: "Your hero phase", effect: "Pick a visible friendly CHANGE-CULT unit wholly within 12\" of the caster. Add 1 to wound rolls for its attacks until the start of your next turn." },
           { id: "shifting", name: "Shifting Manifestations", kind: "other", source: "Spell, casting value 6, summon", timing: "Your hero phase", effect: SHIFTING, updates: [{ page: 42 }] },
-          { id: "anarchy", name: "Call of Anarchy", kind: "other", optional: true, source: "Heroic trait", timing: "Your movement phase, 1 fate point", effect: "Pick a terrain feature within 18\" of this HERO, and a friendly non-HERO CHANGE-CULT unit that is masked by illusion or has been destroyed. Set up the masked unit, or a replacement with half the destroyed unit's models (rounding up), wholly within 3\" of the terrain feature and more than 6\" from all enemy units." },
+          { id: "anarchy", name: "Call of Anarchy", kind: "other", optional: true, source: "Heroic trait", timing: "Your movement phase, 1 command point", effect: "Pick a terrain feature within 18\" of this HERO, and a friendly non-HERO CHANGE-CULT unit that is masked by illusion or has been destroyed. Set up the masked unit, or a replacement with half the destroyed unit's models (rounding up), wholly within 3\" of the terrain feature and more than 6\" from all enemy units." },
           { id: "pendant", name: "Spell-eater Pendant", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Gain 1 fate point each time the bearer unbinds a spell or banishes an enemy MANIFESTATION." }
         ]
       },
