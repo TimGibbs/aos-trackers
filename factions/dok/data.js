@@ -16,7 +16,7 @@ window.DOK_DATA = {
     { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "The Croneseer's Pariahs", where: "Free download from Warhammer Community", download: true, for: ["pariahs"] },
     { name: "Spearhead: Heartflayer Troupe", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
-    { name: "Spearhead: Khainite Shadow Coven", covers: "Boiling Blood", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+    { name: "Spearhead: Khainite Shadow Coven", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["coven"] }
   ],
 
   // Heroes that can be anointed (Anointed Ritualist needs a non-UNIQUE
@@ -365,9 +365,7 @@ window.DOK_DATA = {
         { id: "blessing", holder: false, name: "Blessing of Khaine", source: "Regiment ability", timing: "Once per turn, any combat phase", effect: "Pick a friendly unit, other than your general, wholly within 12\" of your general. Add 1 to its ward rolls this phase.", updates: [{ page: 16 }] },
         { id: "bathed", name: "Bathed in Blood", source: "Enhancement", timing: "Passive", effect: "Each time your general slays a model, Heal (1) your general." },
         { id: "revenge", name: "Fuelled by Revenge", source: "Enhancement", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly Blood Stalkers while they are wholly within 12\" of your general." },
-        { id: "orator", name: "Zealous Orator", source: "Enhancement", timing: "Your hero phase", effect: "Pick a friendly unit wholly within 9\" of your general that is not in combat and roll a dice for each of its slain models. For each 5+, return 1 slain model to it." },
-        // Kept here, with its old id, for players who use this tab for the Coven.
-        { id: "boiling-blood", name: "Boiling Blood", source: "Khainite Shadow Coven enhancement", timing: "Your shooting phase", effect: "Khainite Shadow Coven only. Pick a visible enemy unit within 12\" of your general and roll a dice. If the roll equals or beats its Save, halve its Move until the start of your next turn." }
+        { id: "orator", name: "Zealous Orator", source: "Enhancement", timing: "Your hero phase", effect: "Pick a friendly unit wholly within 9\" of your general that is not in combat and roll a dice for each of its slain models. For each 5+, return 1 slain model to it." }
       ]
     },
     oncePerBattle: [
@@ -379,6 +377,24 @@ window.DOK_DATA = {
         timing: "Once per battle, any combat phase",
         effect: "Until the end of the phase, subtract 1 from hit rolls for attacks that target friendly units wholly within 12\" of your general."
       }
+    ]
+  },
+
+  // Spearhead: Khainite Shadow Coven. The core makes its page.
+  coven: {
+    name: "Khainite Shadow Coven",
+    traits: [
+      { id: "shadowmasked", kind: "turn", name: "Shadowmasked", source: "Battle trait", timing: "Any charge phase", effect: "Pick a friendly Infantry unit that is in combat and did not charge this turn. Subtract 1 from hit rolls and wound rolls for combat attacks that target it for the rest of the turn." }
+    ],
+    regiment: [
+      { id: "bleed-pale", kind: "battle", name: "Bleed Them Pale", source: "Regiment ability", timing: "Any combat phase", effect: "Pick a friendly Infantry unit that is in combat and did not charge this turn. It can move 6\", but can't end that move in combat." },
+      { id: "murderous-strike", kind: "passive", name: "Murderous Strike", source: "Regiment ability", timing: "Passive", effect: "Add 1 to the Rend of melee weapons used by friendly Infantry units that charged this turn." }
+    ],
+    enhancements: [
+      { id: "shadow-avatar", kind: "battle", name: "Shadow Avatar", source: "Enhancement", timing: "Your combat phase", effect: "Add 1 to the Rend of your general's melee weapons for the rest of the turn." },
+      { id: "frenzied-exhortations", kind: "turn", name: "Frenzied Exhortations", source: "Enhancement", timing: "Your hero phase", effect: "Pick a visible friendly unit wholly within 12\" of your general and roll a dice. On a 3+, add 1 to its ward rolls for the rest of the turn." },
+      { id: "boiling-blood", kind: "turn", name: "Boiling Blood", source: "Enhancement", timing: "Your shooting phase", effect: "Pick a visible enemy unit within 12\" of your general and roll a dice. If the roll equals or beats its Save, halve its Move until the start of your next turn." },
+      { id: "bladed-impact", kind: "turn", name: "Bladed Impact", source: "Enhancement", timing: "Any charge phase", effect: "If your general charged this phase, pick an enemy unit within 1\" of them and roll a D3. On a 2+, it suffers mortal damage equal to the roll." }
     ]
   }
 };

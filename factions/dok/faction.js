@@ -1,5 +1,6 @@
 // Daughters of Khaine: anointed hero, blood rites and Blessings of Khaine
 // (battletome), Armies of Renown counters, and Heartflayer Troupe (Spearhead).
+// The Khainite Shadow Coven comes from data.js through the core.
 (function () {
   "use strict";
 
@@ -382,7 +383,8 @@
   const spearhead = {
     id: "spearhead",
     slot: "sp",
-    name: "Spearhead",
+    name: DATA.spearhead.name,
+    group: "Spearhead",
     fresh: (prev) => ({ deploy: true, round: 1, epiphanyRound: null, opb: T.freshOnce(prev) }),
     // Old saves: `used` held the round each ability was used in.
     upgrade(sp) {
@@ -464,6 +466,6 @@
         if (x) x.full = el.dataset.full === "1";
       }
     },
-    modes: [battletome, spearhead]
+    modes: [battletome, spearhead, T.spearheadMode(DATA.coven, { id: "coven", slot: "kc" })]
   });
 })();

@@ -472,6 +472,88 @@
     </section>`;
   }
 
+  // ---------- A Spearhead with its own regiment ability and enhancement ----------
+
+  const SPEARHEAD_TURNS = 8; // Spearhead battles last 4 battle rounds
+
+  // Makes a mode from data alone. `S` is { name, traits, regiment,
+  // enhancements }, three lists of rules with a `kind`: "battle", "turn" or
+  // "passive". The player picks one regiment ability and one enhancement,
+  // which their general holds. `opts` has `id` and `slot`, and optionally a
+  // counter of the faction's own: `fresh()` for its state, `panel(c)` for its
+  // HTML (also shown at deployment) and its `actions`.
+  function spearheadMode(S, opts) {
+    const REG = byId(S.regiment);
+    const ENH = byId(held(S.enhancements));
+    const picked = (c) => [REG[c.regiment], ENH[c.enhancement]].filter(Boolean);
+    const rules = (kind, c) => S.traits.concat(picked(c)).filter((x) => x.kind === kind);
+    const passives = S.traits.filter((x) => x.kind === "passive");
+    const panel = opts.panel || (() => "");
+
+    const choices = (action, list, now) =>
+      `<div class="segs wrap">${list.map((x) => seg(action, x.id, esc(x.name), now === x.id)).join("")}</div>`;
+    const choose = (c) => fold("army", "Your Spearhead", !!c.deploy,
+      `<h3>Regiment ability</h3>${choices("regiment", S.regiment, c.regiment)}
+      <h3>Enhancement for your general</h3>${choices("enhancement", S.enhancements, c.enhancement)}
+      <div class="options picked">${picked(c).map((x) => heldCard(x, c, { src: abilitySrc(x) })).join("")}</div>
+      ${passives.length ? `<div class="explain"><h3>Battle traits</h3><div class="options">${passives.map((x) => card(x, { src: x.timing })).join("")}</div></div>` : ""}`);
+
+    // Swapping a choice clears its ticks. Tapping it again takes it off.
+    const pick = (key, list) => (c, el) => {
+      list.forEach((x) => {
+        delete c.opb.used[x.id];
+        delete c.perTurn[x.id];
+        revive(c, x.id);
+      });
+      c[key] = c[key] === el.dataset.value ? "" : el.dataset.value;
+    };
+
+    const mode = {
+      id: opts.id,
+      slot: opts.slot,
+      name: S.name,
+      group: "Spearhead",
+      fresh: (prev) => Object.assign({
+        deploy: true,
+        turn: 1,
+        perTurn: {},
+        regiment: (prev && prev.regiment) || "",
+        enhancement: (prev && prev.enhancement) || "",
+        opb: freshOnce(prev)
+      }, opts.fresh ? opts.fresh() : {}),
+      turnLabel: (c) => turnLabel(c.deploy ? 0 : c.turn),
+      render(c) {
+        const once = rules("battle", c);
+        if (c.deploy) return deployPanel(once, c, mode, "Pick your regiment ability and enhancement below.") + choose(c) + panel(c);
+        return `${panel(c)}
+          <section class="panel turn">
+            <h2>Battle round ${roundOf(c.turn)} · Turn ${turnInRound(c.turn)} <small>(turn ${c.turn} of ${SPEARHEAD_TURNS})</small></h2>
+            ${pips(c.turn, SPEARHEAD_TURNS, true)}
+            ${onceReminder(once, c, mode)}
+            ${perTurnList(rules("turn", c), c)}
+            <div class="turn-nav">
+              <button data-action="turn" data-value="-1">${c.turn === 1 ? "Back to deployment" : "Previous turn"}</button>
+              <button class="primary" data-action="turn" data-value="1" ${c.turn >= SPEARHEAD_TURNS ? "disabled" : ""}>Next turn</button>
+            </div>
+          </section>
+          ${oncePanel(once, c, mode)}${choose(c)}`;
+      },
+      actions: Object.assign({
+        regiment: pick("regiment", S.regiment),
+        enhancement: pick("enhancement", S.enhancements),
+        turn(c, el) {
+          const step = Number(el.dataset.value);
+          const turn = Math.min(SPEARHEAD_TURNS, c.turn + step);
+          c.perTurn = {};
+          c.deploy = turn < 1;
+          c.turn = Math.max(1, turn);
+          return step > 0 ? "top" : undefined;
+        }
+      }, opts.actions)
+    };
+    return mode;
+  }
+
   // ---------- Where the latest rules are published ----------
 
   function sourceName(x) {
@@ -835,7 +917,7 @@
     ROUNDS, TURNS, start, esc, byId, d6, roundOf, turnInRound, turnLabel,
     seg, check, fold, card, dice, pips, history, phaseClass, ruleRef,
     freshOnce, oncePanel, onceReminder, deployPanel, perTurnList, pickList, pickedOf,
-    held, heldCard, silenced, revive,
+    held, heldCard, silenced, revive, spearheadMode,
     armyPicks, pickSection, formationTurn, formationOf, upgradeFormation, pickedRules, loresPanel
   };
 })();

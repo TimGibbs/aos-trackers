@@ -13,7 +13,8 @@ window.FEC_DATA = {
     { name: "Scourge of Aqshy: Flesh-eater Courts", covers: "Fool's Cap, Flayed Flags and Ring of Nightmarish Visions artefacts, and the Noble Pursuits", where: "Free download from Warhammer Community", download: true, for: ["matched"] },
     { name: "Scourge of Ghyran: Flesh-eater Courts", covers: "Impassioned Serfs and Questing Courtiers battle formations, Monstrous Traits, and Scourge of Ghyran warscrolls for the Abhorrant Ghoul King and Abhorrant Gorewarden", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["matched"] },
     { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["matched"] },
-    { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+    { name: "Spearhead: Charnel Watch", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
+    { name: "Spearhead: Carrion Retainers", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["retainers"] }
   ],
 
   // Battle formations. `perTurn` ones join the once-per-turn list. `was` is
@@ -331,5 +332,38 @@ window.FEC_DATA = {
         { id: "choirmaster", kind: "battle", name: "Choirmaster", source: "Enhancement", timing: "Your shooting phase", effect: "Pick a visible enemy unit within 6\" of your general. For the rest of the turn, add 1 to the Damage of friendly units' ranged weapons for attacks that target it." }
       ]
     }
+  },
+
+  // Spearhead: Carrion Retainers. The core makes its page, and faction.js adds
+  // the noble deeds points.
+  retainers: {
+    name: "Carrion Retainers",
+    traits: [
+      { id: "cr-frenzy", kind: "passive", name: "Feeding Frenzy", source: "Battle trait", timing: "Passive", effect: "Add 1 to the Attacks of melee weapons used by friendly units wholly within 12\" of a friendly HERO with 6 noble deeds points." }
+    ],
+    deeds: {
+      max: 6,
+      hint: "After a friendly HERO's FIGHT ability, give them 1 noble deeds point for each damage point it allocated, up to 6.",
+      heroes: [
+        { id: "archregent", name: "Abhorrant Archregent (general)" },
+        { id: "varghulf", name: "Varghulf Courtier" }
+      ],
+      // Summon Loyal Subjects: what a HERO can spend points on.
+      summon: { name: "Summon Loyal Subjects", timing: "Your movement phase", effect: "Spend any number of a HERO's noble deeds points to return slain models to units within 9\" of them: 1 point for each Cryptguard model, and 2 points for each Morbheg Knight." },
+      spends: [
+        { name: "1 Cryptguard", cost: 1 },
+        { name: "1 Morbheg Knight", cost: 2 }
+      ]
+    },
+    regiment: [
+      { id: "cr-defenders", kind: "passive", name: "Defenders of the Realm", source: "Regiment ability", timing: "Passive", effect: "Add 1 to save rolls for friendly units that are contesting an objective you control." },
+      { id: "cr-crusading", kind: "passive", name: "Crusading Army", source: "Regiment ability", timing: "Passive", effect: "Add 1 to run rolls and charge rolls for friendly units." }
+    ],
+    enhancements: [
+      { id: "cr-chalice", kind: "battle", name: "Blood-river Chalice", source: "Enhancement", timing: "Your hero phase", effect: "Heal (2D3) your general." },
+      { id: "cr-oration", kind: "turn", name: "Rousing Oration", source: "Enhancement", timing: "Your hero phase", effect: "Roll a dice for each other friendly unit wholly within 12\" of your general. For each 5+, give your general 1 noble deeds point." },
+      { id: "cr-victuals", kind: "turn", name: "Crimson Victuals", source: "Enhancement", timing: "Your hero phase", effect: "Pick a visible enemy unit within 18\" of your general and make a casting roll of 2D6. On a 6+, inflict D3 mortal damage on it. Then, if your Cryptguard are within 6\" of it, you can return 1 slain model to them for each damage point allocated." },
+      { id: "cr-cloak", kind: "passive", name: "Ulguan Cloak", source: "Enhancement", timing: "Passive", effect: "Your general is not visible to enemy models more than 12\" away from them." }
+    ]
   }
 };
