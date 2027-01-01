@@ -215,6 +215,9 @@ window.FACTION_DATA = {
     },
     spitewing: {
       name: "Spitewing Flight",
+      passives: [
+        { id: "cohesion", name: "Airborne Cohesion", source: "Battle trait", timing: "Passive", effect: "Friendly units have a coherency range of 2\"." }
+      ],
       roundStart: [
         { id: "vengeance", name: "Target of Vengeance", source: "Battle trait", timing: "Start of each battle round", effect: "If there is no enemy quarry on the battlefield, pick an enemy unit. It is the quarry for the rest of the battle." }
       ],

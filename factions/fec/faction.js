@@ -1,4 +1,5 @@
-// Flesh-eater Courts: delusions (battletome) and Delusions and Madness (Spearhead).
+// Flesh-eater Courts: delusions (battletome) and the Spearheads: Delusions and
+// Madness (Charnel Watch) and noble deeds points (Carrion Retainers).
 (function () {
   "use strict";
 
@@ -288,7 +289,8 @@
   const spearhead = {
     id: "spearhead",
     slot: "spearhead",
-    name: "Spearhead",
+    name: "Charnel Watch",
+    group: "Spearhead",
     fresh: (prev) => ({
       deploy: true,
       available: prev ? prev.available : DATA.spearhead.defaultAvailable.slice(),
@@ -362,6 +364,42 @@
     s.selected = null;
   }
 
+  // ---------- Spearhead: Carrion Retainers ----------
+
+  const DEEDS = DATA.retainers.deeds;
+
+  // c.deeds maps a HERO's id to their noble deeds points.
+  function deedsPanel(c) {
+    if (c.deploy) return "";
+    const hero = (h) => {
+      const n = c.deeds[h.id] || 0;
+      const step = (by, label, name) =>
+        `<button class="small" data-action="deeds" data-id="${h.id}" data-value="${by}" ${n + by < 0 || n + by > DEEDS.max ? "disabled" : ""}${name ? ` aria-label="${name}"` : ""}>${label}</button>`;
+      return `<h3>${esc(h.name)}: ${n} of ${DEEDS.max}</h3>
+        ${n >= DEEDS.max ? '<p class="hint status">Feeding Frenzy: +1 Attacks for melee weapons used by friendly units wholly within 12".</p>' : ""}
+        <div class="segs wrap">${step(-1, "−1", "Remove one noble deeds point")}${step(1, "+1", "Add one noble deeds point")}
+          ${DEEDS.spends.map((x) => step(-x.cost, `Return ${esc(x.name)} (−${x.cost})`)).join("")}</div>`;
+    };
+    return `<section class="feature">
+        <h2>Noble deeds points</h2>
+        <p class="hint">${esc(DEEDS.hint)}</p>
+        ${DEEDS.heroes.map(hero).join("")}
+        <div class="stack explain">${card(DEEDS.summon, { src: DEEDS.summon.timing })}</div>
+      </section>`;
+  }
+
+  const retainers = T.spearheadMode(DATA.retainers, {
+    id: "retainers",
+    slot: "cr",
+    fresh: () => ({ deeds: {} }),
+    panel: deedsPanel,
+    actions: {
+      deeds(c, el) {
+        c.deeds[el.dataset.id] = Math.max(0, Math.min(DEEDS.max, (c.deeds[el.dataset.id] || 0) + Number(el.dataset.value)));
+      }
+    }
+  });
+
   T.start({
     faction: "Flesh-eater Courts",
     key: "fec-delusion-tracker-v1", // same as the old site, so saved battles carry over
@@ -370,6 +408,6 @@
     sources: DATA.sources,
     rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown replaces the Flesh-eater Courts battle traits, so there are no delusions to roll for. That also means no Feeding Frenzy.",
-    modes: [matched, spearhead]
+    modes: [matched, spearhead, retainers]
   });
 })();

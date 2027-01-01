@@ -16,7 +16,8 @@ window.FACTION_DATA = {
 
   sources: [
     { name: "Battletome: Example Faction (2026)", covers: "Battle traits, warscrolls and the Example Host Army of Renown", where: "Printed book", for: ["battletome", "example-host"] },
-    { name: "Spearhead: Example Spearhead", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+    { name: "Spearhead: Example Spearhead", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
+    { name: "Spearhead: Second Example", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["second"] }
   ],
 
   // Signature mechanic (example: a resource that unlocks bonuses).
@@ -108,6 +109,23 @@ window.FACTION_DATA = {
     ],
     oncePerBattle: [
       { id: "sp-ability", name: "Example Regiment Ability", source: "Regiment ability", timing: "Your charge phase", effect: "What it does." }
+    ]
+  },
+
+  // A Spearhead that needs no code of its own. `kind` is "battle" (once per
+  // battle), "turn" (once per turn) or "passive".
+  secondSpearhead: {
+    name: "Second Example",
+    traits: [
+      { id: "s2-trait", kind: "passive", name: "Example Trait", source: "Battle trait", timing: "Passive", effect: "What it does." }
+    ],
+    regiment: [
+      { id: "s2-drill", kind: "turn", name: "Example Drill", source: "Regiment ability", timing: "Any charge phase", effect: "What it does." },
+      { id: "s2-ambush", kind: "battle", name: "Example Ambush", source: "Regiment ability", timing: "Deployment phase", effect: "What it does." }
+    ],
+    enhancements: [
+      { id: "s2-blade", kind: "passive", name: "Example Blade", source: "Enhancement", timing: "Passive", effect: "What it does." },
+      { id: "s2-horn", kind: "battle", name: "Example Horn", source: "Enhancement", timing: "Your hero phase", effect: "What it does." }
     ]
   }
 };

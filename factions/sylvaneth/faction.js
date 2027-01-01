@@ -157,7 +157,8 @@
       <div class="segs wrap">${S.regiment.map((x) => seg("regiment", x.id, esc(x.name), c.regiment === x.id)).join("")}</div>
       <h3>Enhancement for your general</h3>
       <div class="segs wrap">${S.enhancements.map((x) => seg("enhancement", x.id, esc(x.name), c.enhancement === x.id)).join("")}</div>
-      <div class="options">${picked(c).map((x) => T.heldCard(x, c, { src: `${x.source} · ${x.timing}` })).join("")}</div>`);
+      <div class="options">${picked(c).map((x) => T.heldCard(x, c, { src: `${x.source} · ${x.timing}` })).join("")}</div>
+      ${S.passives ? `<div class="explain"><h3>Battle trait</h3><div class="options">${S.passives.map((x) => card(x, { src: x.timing })).join("")}</div></div>` : ""}`);
 
     const song = (c) => (S.song
       ? `<section class="feature">

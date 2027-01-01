@@ -1,5 +1,5 @@
 // Faction mechanic data for Gloomspite Gitz, Age of Sigmar 4th edition
-// (Battletome: Gloomspite Gitz, and the Bad Moon Madmob Spearhead rules).
+// (Battletome: Gloomspite Gitz, and the Bad Moon Madmob and Snarlpack Huntaz Spearhead rules).
 // Effects are paraphrased summaries. Always check your battletome, warscrolls
 // and the latest errata/battle profiles for the exact wording.
 
@@ -15,7 +15,8 @@ window.GG_DATA = {
     { name: "Scourge of Ghyran: Gloomspite Gitz", covers: "Sunbiter Pack and Gittish Tide battle formations, the Lore of Frazzlegit spell lore, and the Loonsmasha Fanatics and Sporesplatta Fanatics warscrolls", where: "Free download from Warhammer Community. Not current: it was for the General's Handbook 2025-26 season", download: true, for: ["battletome"] },
     { name: "General's Handbook 2026-27", covers: "The Sparks of Aqshy artefacts", where: "Printed book", for: ["battletome"] },
     { name: "Rules of Renown: Armies of Renown", covers: "Trugg's Troggherd", where: "Free download from Warhammer Community", download: true, for: ["trugg"] },
-    { name: "Spearhead: Bad Moon Madmob", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] }
+    { name: "Spearhead: Bad Moon Madmob", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["spearhead"] },
+    { name: "Spearhead: Snarlpack Huntaz", covers: "Spearhead rules", where: "Free download from Warhammer Community", download: true, for: ["snarlpack"] }
   ],
 
   // The Faces of the Bad Moon (once per battle round, army, start of the
@@ -143,17 +144,6 @@ window.GG_DATA = {
         { id: "soa-fizzcap", kind: "battle", name: "Fizzcap", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Any hero phase", effect: "This unit can use a Summon spell from your manifestation lore as if it had WIZARD (1). The casting roll counts as an unmodifiable 12 and can't be unbound. Then, if this unit isn't MOONCLAN, roll a dice: on a 1–4, 1 model in it is slain." },
         { id: "soa-spoofshrooms", name: "Spoofshrooms", source: "Special Knick-knack (Scourge of Aqshy)", timing: "End of any turn", effect: "Roll a dice, or D3+3 if this unit is GITMOB. The unit can move up to that many inches, through enemy combat ranges but not ending in combat." },
         { id: "soa-rolla", name: "Glitzy Bitz Rolla", source: "Special Knick-knack (Scourge of Aqshy)", timing: "Start of any turn, 1 rage dice", effect: "A non-TROGGOTH unit adds 1 to wound rolls for its attacks this turn. A TROGGOTH unit picks one for the turn: Colossal Boulder Club has Damage 6, Throwin' Boulders has Damage 3, or Noxious Vomit has Attacks 3. If your opponent's fury level is lower than yours, theirs goes up by 1 (to a maximum of 7)." }
-      ]
-    },
-    {
-      name: "Snarlpack Huntaz (Spearhead)",
-      whole: true,
-      hint: "These belong to the Snarlpack Huntaz Spearhead, not to battletome armies.",
-      items: [
-        { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "For the rest of the turn, friendly units wholly within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 47 }] },
-        { id: "kunnin-snarlfang", kind: "battle", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "For the rest of the turn, add 1 to the Rend of melee weapons used by friendly units wholly within 12\" of the bearer." },
-        { id: "glare-frazzlegit", kind: "battle", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Pick an enemy unit in combat with your general. Subtract 1 from its hit rolls for the rest of the turn." },
-        { id: "flankin-force", kind: "battle", holder: false, name: "Flankin' Force", source: "Snarlpack Huntaz regiment", timing: "Deployment phase", effect: "Pick up to 2 friendly units and set them up again more than 6\" from all enemy units.", updates: [{ page: 47 }] }
       ]
     }
   ],
@@ -293,6 +283,24 @@ window.GG_DATA = {
     regiment: [
       { id: "hordes", name: "The Lunatic Hordes", effect: "Pick a friendly Moonclan Stabbas unit and return up to D3 slain models to it." },
       { id: "gork", name: "The Hand of Gork", effect: "Once per battle, your movement phase: remove a friendly unit that isn't in combat and set it up again more than 9\" from all enemy units.", updates: [{ page: 15 }] }
+    ]
+  },
+
+  // Spearhead: Snarlpack Huntaz. The core makes its page.
+  snarlpack: {
+    name: "Snarlpack Huntaz",
+    traits: [
+      { id: "fast-frazzlegit", kind: "passive", name: "Fast as Frazzlegit", source: "Battle trait", timing: "Passive", effect: "Friendly units can charge in the same turn that they retreated, and suffer no mortal damage for retreating." }
+    ],
+    regiment: [
+      { id: "flankin-force", kind: "battle", name: "Flankin' Force", source: "Regiment ability", timing: "Deployment phase", effect: "Pick up to 2 friendly units and set them up again more than 6\" from all enemy units.", updates: [{ page: 47 }] },
+      { id: "frazzleboom", kind: "passive", name: "Frazzleboom", source: "Regiment ability", timing: "Passive", effect: "When a friendly War Machine is destroyed, before you remove it, pick an enemy unit within 3\" of it and roll a D3. On a 2+, that unit suffers mortal damage equal to the roll." }
+    ],
+    enhancements: [
+      { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "For the rest of the turn, friendly units wholly within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 47 }] },
+      { id: "glare-frazzlegit", kind: "battle", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Pick an enemy unit in combat with your general. Subtract 1 from its hit rolls for the rest of the turn." },
+      { id: "kunnin-snarlfang", kind: "battle", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "For the rest of the turn, add 1 to the Rend of melee weapons used by friendly units wholly within 12\" of the bearer." },
+      { id: "devious-backstabba", kind: "turn", name: "Devious Backstabba", source: "Enhancement", timing: "End of any turn", effect: "Pick an enemy Hero in combat with your general and roll a D3. On a 2+, it suffers mortal damage equal to the roll." }
     ]
   }
 };

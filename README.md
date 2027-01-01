@@ -45,6 +45,8 @@ Mode tabs, saving, undo, New battle, the deployment step, Armies of Renown, once
 
 A mode has `id`, `slot`, `name`, `fresh(prev)`, `turnLabel(c)`, `render(c)` and `actions`, and optionally `upgrade(c)` to fix up old saves, `usedLabel(c, ability)`, and `group` (such as "Spearhead"): modes with the same group share one tab with a dropdown, like the Armies of Renown. The template shows each one in use.
 
+Most Spearheads need only data: `T.spearheadMode(S, { id, slot })` makes the mode from `{ name, traits, regiment, enhancements }`, with the player picking one regiment ability and one enhancement. Each rule has a `kind`: "battle", "turn" or "passive". If the Spearhead has a counter of its own, also pass `fresh()`, `panel(c)` and `actions`.
+
 A mode can also list once-per-turn abilities with `T.perTurnList(items, c)`. Give its state `perTurn: {}`; the core's `turn-toggle` action ticks them, and the mode clears `c.perTurn` when the turn moves on.
 
 Everything an army can take that isn't on a warscroll goes in `data.js`:

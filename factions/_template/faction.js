@@ -70,7 +70,8 @@
   const spearhead = {
     id: "spearhead",
     slot: "sp",
-    name: "Spearhead",
+    name: DATA.spearhead.name,
+    group: "Spearhead",
     fresh: (prev) => ({ deploy: true, round: 1, opb: T.freshOnce(prev) }),
     turnLabel: (c) => (c.deploy ? "Deployment" : `Round ${c.round}`),
     render(c) {
@@ -97,6 +98,7 @@
     sources: DATA.sources,
     rulesUpdates: DATA.rulesUpdates, // the Rules Updates the `updates` notes were checked against
     armyNote: "This Army of Renown replaces the usual battle traits, so there are no Example Points.",
-    modes: [battletome, spearhead]
+    // The second Spearhead comes from data.js through the core.
+    modes: [battletome, spearhead, T.spearheadMode(DATA.secondSpearhead, { id: "second", slot: "s2" })]
   });
 })();

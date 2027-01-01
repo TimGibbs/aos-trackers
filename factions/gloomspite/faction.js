@@ -1,5 +1,6 @@
 // Gloomspite Gitz: the Faces of the Bad Moon (battletome) and the Bad Moon
-// Madmob (Spearhead). Armies of Renown come from data.js through the core.
+// Madmob (Spearhead). Armies of Renown and the Snarlpack
+// Huntaz come from data.js through the core.
 (function () {
   "use strict";
 
@@ -460,7 +461,8 @@
   const spearhead = {
     id: "spearhead",
     slot: "sp",
-    name: "Spearhead",
+    name: SP.name,
+    group: "Spearhead",
     fresh: () => ({ round: 0, lit: null, enhancement: null, regiment: null, squigIn: null, nightshade: null, opb: T.freshOnce() }),
     // Fight Another Day used to be listed as a regiment ability.
     upgrade(s) {
@@ -501,6 +503,6 @@
     sources: DATA.sources,
     rulesUpdates: DATA.rulesUpdates,
     armyNote: "This Army of Renown replaces the Gloomspite Gitz battle traits, so the Faces of the Bad Moon don't apply. That also means no Creeping Gloom.",
-    modes: [battletome, spearhead]
+    modes: [battletome, spearhead, T.spearheadMode(DATA.snarlpack, { id: "snarlpack", slot: "sh" })]
   });
 })();
