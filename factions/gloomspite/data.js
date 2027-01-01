@@ -150,9 +150,9 @@ window.GG_DATA = {
       whole: true,
       hint: "These belong to the Snarlpack Huntaz Spearhead, not to battletome armies.",
       items: [
-        { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "Friendly units within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 47 }] },
-        { id: "kunnin-snarlfang", kind: "battle", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "Add 1 to the Rend of friendly melee weapons within 12\" of the bearer for the rest of the turn." },
-        { id: "glare-frazzlegit", kind: "battle", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Subtract 1 from the target's hit rolls for the rest of the turn." },
+        { id: "sunsteala-shard", kind: "battle", name: "Sunsteala Shard", source: "Enhancement", timing: "Enemy movement phase", effect: "For the rest of the turn, friendly units wholly within 6\" of the bearer can't be targeted by shooting attacks unless the attacker is in combat with them.", updates: [{ page: 47 }] },
+        { id: "kunnin-snarlfang", kind: "battle", name: "Kunnin' as a Snarlfang", source: "Enhancement", timing: "Any combat phase", effect: "For the rest of the turn, add 1 to the Rend of melee weapons used by friendly units wholly within 12\" of the bearer." },
+        { id: "glare-frazzlegit", kind: "battle", name: "Glare of Frazzlegit", source: "Enhancement", timing: "Any combat phase", effect: "Pick an enemy unit in combat with your general. Subtract 1 from its hit rolls for the rest of the turn." },
         { id: "flankin-force", kind: "battle", holder: false, name: "Flankin' Force", source: "Snarlpack Huntaz regiment", timing: "Deployment phase", effect: "Pick up to 2 friendly units and set them up again more than 6\" from all enemy units.", updates: [{ page: 47 }] }
       ]
     }
@@ -211,14 +211,14 @@ window.GG_DATA = {
         { id: "moon-and-loon", name: "The Moon and the Loon", kind: "passive", timing: "Passive", effect: "While a friendly unit is wholly within 9\" of a friendly Skragrott, Malevolent Moon or Bad Moon Loonshrine: non-Squig Moonclan units add 5 to their control scores, and Squig units can use a Move of 4 instead of rolling.", updates: [{ page: 47 }, { page: 48, faq: true }] },
         { id: "kings-guards", name: "Da King's Guards", kind: "passive", timing: "Passive", effect: "A friendly Hero with a friendly Troggoth unit in its combat range has Ward (4+). For each successful ward roll, you can allocate 1 damage to that Troggoth unit instead." },
         { id: "loonkings-court", name: "Da Loonking's Court", kind: "battle", extraPicks: { count: 3 }, timing: "Deployment phase", effect: "Up to D3 non-Unique King's Gitz Heroes without an enhancement each get an enhancement." },
-        { id: "kings-adjutant", name: "Da King's Adjutant", kind: "battle", optional: true, source: "Heroic trait", timing: "End of your turn", effect: "If this unit is within 12\" of a friendly Bad Moon Loonshrine, replace a destroyed non-reinforced, non-Hero, non-Monster King's Gitz unit. Can't be used in the same turn as the Loonshrine's Moonclan Lairs.", updates: [{ page: 47 }] },
-        { id: "glarejester", name: "Glarejester", kind: "other", optional: true, source: "Heroic trait", timing: "Your movement phase", effect: "Roll a D3 and add it to a friendly Infantry unit's Move. If it ends within 3\" of this Hero, the Hero takes mortal damage equal to the roll." },
-        { id: "moonhoned-shiv", name: "Moonhoned Shiv", kind: "other", optional: true, source: "Artefact", timing: "Deployment phase", effect: "Add 1 to the Attacks of one of the bearer's melee weapons, plus 1 more each time the bearer Retreats. The effects stack.", updates: [{ page: 47 }] },
+        { id: "kings-adjutant", name: "Da King's Adjutant", kind: "battle", optional: true, source: "Heroic trait", timing: "End of your turn", effect: "If this unit is within 12\" of a friendly Bad Moon Loonshrine, replace a destroyed non-reinforced, non-Hero, non-Monster King's Gitz unit. Set the replacement up wholly within 12\" of a friendly Bad Moon Loonshrine and more than 3\" from all enemy units. Can't be used in the same turn as the Loonshrine's Moonclan Lairs.", updates: [{ page: 47 }] },
+        { id: "glarejester", name: "Glarejester", kind: "other", optional: true, source: "Heroic trait", timing: "Your movement phase", effect: "Pick a friendly Infantry unit within 3\" of this Hero that is not in combat. Roll a D3 and add it to the distance it can move this phase. If it ends a move this phase within 3\" of this Hero, the Hero takes mortal damage equal to the roll." },
+        { id: "moonhoned-shiv", name: "Moonhoned Shiv", kind: "other", optional: true, source: "Artefact", timing: "Deployment phase", effect: "Add 1 to the Attacks of one of the bearer's non-Companion melee weapons for the rest of the battle, plus 1 more each time the bearer Retreats. The effects stack.", updates: [{ page: 47 }] },
         { id: "loonstone-medallion", name: "Loonstone Medallion", kind: "passive", optional: true, source: "Artefact", timing: "Passive", effect: "Ward (6+), or Ward (5+) while the bearer is the only friendly unit contesting an objective." },
-        { id: "wotnot", name: "Wotnot of Prestige", kind: "other", optional: true, source: "Artefact", timing: "End of any turn", effect: "Pick a point within 9\" of the bearer. Roll a dice for each enemy unit within 3\" of it: on a 2+, D3 mortal damage." },
-        { id: "loonkings-command", name: "Da Loonking's Command", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "Champions in the target unit get +1 Attacks. The unit gets an extra rally roll and +1 control.", updates: [{ page: 47 }] },
-        { id: "summon-malevolent", name: "Summon Malevolent Moon", kind: "other", source: "Spell", timing: "Your hero phase, casting value 7", effect: "Set up a Malevolent Moon if there isn't one on the battlefield. Friendly units within 9\" of it get The Moon and the Loon." },
-        { id: "right-gitz", name: "Right Gitz in Da Right Place", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "The target's weapons have Anti-Hero (+1 Rend).", updates: [{ page: 47 }] }
+        { id: "wotnot", name: "Wotnot of Prestige", kind: "other", optional: true, source: "Artefact", timing: "End of any turn", effect: "Pick a point within 9\" of the bearer. Roll a D3 for each visible enemy unit within 3\" of it. On a 2+, it suffers mortal damage equal to the roll." },
+        { id: "loonkings-command", name: "Da Loonking's Command", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "Pick a visible friendly unit wholly within 18\" of the caster. Until the start of your next turn, add 1 to the Attacks of its champions' melee weapons, add 1 to its control score, and make 1 extra rally roll if it uses Rally.", updates: [{ page: 47 }] },
+        { id: "summon-malevolent", name: "Summon Malevolent Moon", kind: "other", source: "Spell", timing: "Your hero phase, casting value 7", effect: "If you have no Malevolent Moon on the battlefield, set one up wholly within 12\" of the caster, visible to them and more than 9\" from all enemy units. Friendly units within 9\" of it get The Moon and the Loon." },
+        { id: "right-gitz", name: "Right Gitz in Da Right Place", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "Pick a visible friendly unit wholly within 18\" of the caster. Its weapons have Anti-Hero (+1 Rend) until the start of your next turn.", updates: [{ page: 47 }] }
       ]
     },
     {
@@ -228,13 +228,13 @@ window.GG_DATA = {
       requirement: "Droggz da Sunchompa is your general. Any Gitmob units. No Regiments of Renown.",
       abilities: [
         { id: "get-around-em", name: "Get Around 'Em", kind: "other", timing: "Deployment phase", effect: "Instead of setting up a unit, place it in reserve outflanking the enemy." },
-        { id: "surprise", name: "Surprise, Ya Gitz!", kind: "other", timing: "Your movement phase", effect: "Set up an outflanking unit within 6\" of a battlefield edge and more than 9\" from all enemy units." },
+        { id: "surprise", name: "Surprise, Ya Gitz!", kind: "other", timing: "Your movement phase", effect: "Set up an outflanking unit wholly within 6\" of a battlefield edge and more than 9\" from all enemy units." },
         { id: "glowering-light", name: "Glowering Light", kind: "turn", timing: "Any combat phase", effect: "Pick an enemy unit in combat with a friendly unit that charged this turn. On a 3+, it can't pile in when it fights." },
         { id: "dis-fight", name: "Dis Fight's Not Fer Me", kind: "turn", timing: "Enemy combat phase", effect: "Pick a friendly unit in combat only with enemy units that charged this turn. On a 4+, it can Retreat." },
         { id: "stick-em", name: "Stick 'Em and Run", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "When this unit Retreats or uses Frazzlegit's Flame Stream, roll a D3 for an enemy unit in combat with it: on a 2+, it takes mortal damage equal to the roll.", updates: [{ page: 46 }] },
-        { id: "plucky-git", name: "Plucky Git", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "While this unit has no damage points, friendly Gitmob units within 9\" have Ward (6+)." },
+        { id: "plucky-git", name: "Plucky Git", kind: "passive", optional: true, source: "Heroic trait", timing: "Passive", effect: "While this unit has no damage points, friendly Droggz's Gitmob units wholly within 9\" of it have Ward (6+)." },
         { id: "glarefaces-grin", name: "Glareface's Grin", kind: "battle", optional: true, source: "Artefact", timing: "Your shooting phase", effect: "Pick a point within 9\" of the bearer. Roll a dice for each visible enemy unit within 3\" of it: on a 2+, D3 mortal damage." },
-        { id: "frazzleblast", name: "Frazzleblast", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "The target's melee weapons have Crit (2 Hits) until your next turn." },
+        { id: "frazzleblast", name: "Frazzleblast", kind: "other", source: "Spell", timing: "Your hero phase, casting value 5", effect: "Pick a visible friendly Droggz's Gitmob unit wholly within 12\" of the caster. Its melee weapons have Crit (2 Hits) until your next turn." },
         { id: "d-mushroom", name: "Summon Mork's Mighty Mushroom", kind: "other", source: "Spell", timing: "Your hero phase, casting value 6", effect: "If you have no Mork's Mighty Mushroom on the battlefield, set one up wholly within 12\" of the caster and visible to them." }
       ]
     },
@@ -245,10 +245,10 @@ window.GG_DATA = {
       requirement: "Trugg the Troggoth King is your general. Dankhold Troggboss, Dankhold Troggoths, Fellwater Troggoths and Rockgut Troggoths. No Regiments of Renown or faction terrain.",
       abilities: [
         { id: "herd-healing", name: "Herd Healing", kind: "passive", timing: "Passive", effect: "After a friendly Troggoth unit uses a Fight ability, Heal (D3) it." },
-        { id: "haywire", name: "Aura of Haywire Magic", kind: "passive", timing: "Passive", effect: "Trugg's Malfunctioning Leystone affects Trugg's Troggherd units anywhere on the battlefield, not just within 12\"." },
+        { id: "haywire", name: "Aura of Haywire Magic", kind: "passive", timing: "Passive", effect: "Trugg's Malfunctioning Leystone affects Trugg's Troggherd units anywhere on the battlefield, not just wholly within 12\" of him." },
         { id: "moon-hide", name: "Moon-Toughened Hide", kind: "passive", timing: "Passive, battle rounds 2 and 3", rounds: [2, 3], effect: "Subtract 1 from the Rend of melee attacks that target friendly units." },
         { id: "living-landmark", name: "Living Landmark", kind: "battle", timing: "Deployment phase", effect: "Instead of setting up a unit, place it in reserve as a living landmark." },
-        { id: "broken-slumber", name: "Broken Slumber", kind: "other", timing: "Your movement phase", effect: "Set up a living landmark unit within 3\" of a terrain feature and more than 9\" from all enemy units." },
+        { id: "broken-slumber", name: "Broken Slumber", kind: "other", timing: "Your movement phase", effect: "Set up a living landmark unit wholly within 3\" of a terrain feature and more than 9\" from all enemy units." },
         { id: "loonstone-teef", name: "Loonstone Teef", kind: "battle", optional: true, source: "Heroic trait", timing: "Any combat phase", effect: "The bearer can use 2 Fight abilities this phase. After the first, it has Strike-last for the rest of the turn." },
         { id: "crunchy-shinies", name: "Crunchy Shinies", kind: "battle", optional: true, source: "Artefact", timing: "Any movement phase", effect: "Add 3 to run and charge rolls for the bearer for the rest of the turn." }
       ]
@@ -287,7 +287,7 @@ window.GG_DATA = {
     enhancements: [
       { id: "fight", name: "Fight Another Day", timing: "End of any turn", effect: "If your general used a Fight ability this turn, they can move 2D6\" but can't end in combat." },
       { id: "cowl", name: "The Clammy Cowl", timing: "Passive", effect: "Subtract 1 from hit rolls for attacks that target your general." },
-      { id: "brew", name: "Hallucinogenic Fungus Brew", timing: "Passive", effect: "Your general has a Ward that weakens each round." },
+      { id: "brew", name: "Hallucinogenic Fungus Brew", timing: "Passive", effect: "Your general has Ward (4+) in round 1, Ward (5+) in round 2, and Ward (6+) in rounds 3 and 4." },
       { id: "nightshade", name: "Nightshade Mushroom", timing: "Enemy movement phase", effect: "Once per battle: protect a unit from shooting for a phase." }
     ],
     regiment: [

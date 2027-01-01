@@ -374,7 +374,7 @@
   // ---------- Armies of Renown ----------
 
   // Aelementiri Conclave. c.library is what World Runes put in the library,
-  // c.depicted maps a battle round, and c.spent a turn (Entreat Spirit), to
+  // c.depicted maps a battle round, and c.spent a turn (Entreat Spirits), to
   // the runes taken out in it: { rune id: number }.
   const LIBRARY = [
     { id: "alaithi", unit: "ALARITH" },

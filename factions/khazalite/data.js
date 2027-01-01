@@ -352,7 +352,7 @@
         traits: [
           { id: "t-berserk", kind: "battle", name: "Berserk Charge", source: "Battle trait", timing: "Reaction: you declared a CHARGE ability for a friendly unit", effect: "You can re-roll the charge roll. If you do, that unit has STRIKE-FIRST until the start of your next turn, in a turn it charged." }
         ],
-        fallen: { name: "Fury for the Fallen", timing: "Passive", effect: "A unit that is hurt enough has +1 Attacks for its melee weapons." },
+        fallen: { name: "Fury for the Fallen", timing: "Passive", effect: "Add 1 to the Attacks of a unit's melee weapons while it is hurt enough: your general with 8 or more damage points, your Auric Runesmiter with 3 or more, and your Vulkyn Flameseekers and Auric Hearthguard with half or fewer of their starting models." },
         reserves: { name: "Fiery Reinforcements", timing: "Start of your turn", effect: "From battle round 3, set up your Auric Hearthguard within 1\" of a battlefield edge and more than 6\" from all enemy units." },
         reservesRound: 3,
         units: [

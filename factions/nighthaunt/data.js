@@ -32,7 +32,7 @@
       apparitions: { name: "Sepulchral Apparitions", timing: "Deployment phase, once per battle", effect: "If you have a Nexus of Grief on the battlefield, set up to 2 more. Each must be wholly outside enemy territory, more than 3\" from all objectives and other terrain features, and more than 12\" from your other Nexuses of Grief." }
     },
 
-    translocation: { id: "translocation", name: "Ethereal Translocation", timing: "Your movement phase", effect: "Pick a friendly NIGHTHAUNT unit that isn't in combat. Set it up again more than 9\" from all enemy units." },
+    translocation: { id: "translocation", name: "Ethereal Translocation", timing: "Your movement phase, 1 command point", effect: "Pick a friendly NIGHTHAUNT unit that isn't in combat. Set it up again more than 9\" from all enemy units." },
 
     // ---------- Nexuses of Grief (faction terrain) ----------
 
